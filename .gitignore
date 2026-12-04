@@ -236,3 +236,11 @@ qdrant_storage/
 model_cache/
 logs/
 *.log
+
+# Processed datasets
+datasets/processed/*
+!datasets/processed/.gitkeep
+
+# IDE
+.vscode/
+.idea/

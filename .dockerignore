@@ -1,0 +1,17 @@
+.git
+.venv
+.env
+.env.*
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+datasets/raw
+datasets/processed
+qdrant_storage
+model_cache
+logs
+evaluation/results
+load-testing/results
+.vscode
+.idea
