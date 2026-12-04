@@ -221,3 +221,18 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+datasets/raw/*
+!datasets/raw/.gitkeep
+qdrant_storage/
+model_cache/
+logs/
+*.log
