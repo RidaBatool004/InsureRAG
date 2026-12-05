@@ -1,0 +1,403 @@
+from contextlib import asynccontextmanager
+from pathlib import Path
+from time import perf_counter
+from uuid import uuid4
+
+import httpx
+import structlog
+
+from fastapi import (
+    FastAPI,
+    HTTPException,
+    Request,
+    Response
+)
+
+from fastapi.responses import FileResponse
+
+from prometheus_client import (
+    Counter,
+    Histogram,
+    generate_latest,
+    CONTENT_TYPE_LATEST
+)
+
+from .config import settings
+
+from .schemas import (
+    QueryRequest,
+    QueryResponse,
+    Citation
+)
+
+from .clients import (
+    embed_query,
+    retrieve_contexts,
+    generate_response
+)
+
+from .mock_data import (
+    retrieve_mock_contexts
+)
+
+
+structlog.configure(
+    processors=[
+        structlog.processors.TimeStamper(
+            fmt="iso"
+        ),
+        structlog.processors.JSONRenderer()
+    ]
+)
+
+logger = structlog.get_logger()
+
+
+REQUESTS = Counter(
+    "rag_gateway_requests_total",
+    "Gateway query requests",
+    ["status", "mode"]
+)
+
+LATENCY = Histogram(
+    "rag_query_duration_seconds",
+    "End-to-end query latency",
+    buckets=(
+        0.1, 0.25, 0.5, 1,
+        2, 3, 5, 10, 20, 30,
+        60, 120, 240
+    )
+)
+
+RETRIEVED = Histogram(
+    "rag_retrieved_chunks",
+    "Number of retrieved chunks",
+    buckets=(0, 1, 3, 5, 10, 20)
+)
+
+ABSTENTIONS = Counter(
+    "rag_gateway_abstentions_total",
+    "Query abstentions"
+)
+
+
+@asynccontextmanager
+async def lifespan(app):
+
+    async with httpx.AsyncClient(
+        timeout=settings.upstream_timeout_seconds
+    ) as client:
+
+        app.state.http_client = client
+
+        yield
+
+
+app = FastAPI(
+    title="InsureRAG API Gateway",
+    version="0.1.0",
+    lifespan=lifespan
+)
+
+
+@app.get("/health/live")
+async def liveness():
+
+    return {
+        "status": "alive",
+        "service": "gateway"
+    }
+
+
+@app.get("/health/ready")
+async def readiness():
+
+    dependencies = [
+        settings.generation_url
+    ]
+
+    if settings.pipeline_mode == "real":
+
+        dependencies.extend([
+            settings.query_embedding_url,
+            settings.retrieval_url
+        ])
+
+    try:
+
+        for dependency in dependencies:
+
+            response = await (
+                app.state.http_client.get(
+                    dependency + "/health/ready",
+                    timeout=2
+                )
+            )
+
+            response.raise_for_status()
+
+    except httpx.HTTPError:
+
+        raise HTTPException(
+            status_code=503,
+            detail="Downstream service unavailable"
+        )
+
+    return {
+        "status": "ready",
+        "pipeline_mode": settings.pipeline_mode
+    }
+
+
+@app.get("/metrics")
+async def metrics():
+
+    return Response(
+        content=generate_latest(),
+        headers={
+            "Content-Type": CONTENT_TYPE_LATEST
+        }
+    )
+
+
+@app.get("/")
+async def homepage():
+
+    frontend = Path("frontend/index.html")
+
+    if frontend.exists():
+
+        return FileResponse(frontend)
+
+    return {
+        "message": "InsureRAG API Gateway"
+    }
+
+
+@app.post(
+    "/api/v1/query",
+    response_model=QueryResponse
+)
+async def query(
+    body: QueryRequest,
+    request: Request,
+    response: Response
+):
+
+    start = perf_counter()
+
+    request_id = str(uuid4())
+
+    response.headers["X-Request-ID"] = (
+        request_id
+    )
+
+    client = request.app.state.http_client
+
+    status = "error"
+
+    try:
+
+        if settings.pipeline_mode == "mock":
+
+            contexts = retrieve_mock_contexts(
+                body.question
+            )
+
+        else:
+
+            vector = await embed_query(
+                client,
+                body.question,
+                request_id
+            )
+
+            contexts = await retrieve_contexts(
+                client,
+                vector,
+                request_id
+            )
+
+        RETRIEVED.observe(
+            len(contexts)
+        )
+
+        generated = await generate_response(
+            client,
+            body.question,
+            contexts,
+            request_id
+        )
+
+        chunk_map = {
+            chunk["chunk_id"]: chunk
+            for chunk in contexts
+        }
+
+        citations = []
+
+        citation_ids = generated[
+            "cited_chunk_ids"
+        ]
+
+        invalid_ids = any(
+            chunk_id not in chunk_map
+            for chunk_id in citation_ids
+        )
+
+        abstained = (
+            generated["abstained"]
+            or invalid_ids
+            or not citation_ids
+        )
+
+        if not abstained:
+
+            for chunk_id in dict.fromkeys(
+                citation_ids
+            ):
+
+                chunk = chunk_map[chunk_id]
+
+                citations.append(
+                    Citation(
+                        chunk_id=chunk_id,
+                        document_id=chunk[
+                            "document_id"
+                        ],
+                        document_name=chunk[
+                            "document_name"
+                        ],
+                        page=chunk["page"],
+                        section=chunk.get(
+                            "section"
+                        ),
+                        source_url=chunk.get(
+                            "source_url"
+                        )
+                    )
+                )
+
+        answer = generated["answer"]
+
+        if abstained:
+
+            ABSTENTIONS.inc()
+
+            answer = (
+                "The available insurance policies "
+                "do not provide sufficient "
+                "information to answer this question."
+            )
+
+        elapsed = (
+            perf_counter() - start
+        ) * 1000
+
+        simulated = (
+            settings.pipeline_mode == "mock"
+            or generated.get(
+                "simulated",
+                False
+            )
+        )
+
+        status = "success"
+
+        logger.info(
+            "query_completed",
+            service="gateway",
+            request_id=request_id,
+            duration_ms=elapsed,
+            retrieved_count=len(contexts),
+            retrieved_chunk_ids=list(chunk_map),
+            abstained=abstained,
+            simulated=simulated
+        )
+
+        return QueryResponse(
+            request_id=request_id,
+            question=body.question,
+            answer=answer,
+            abstained=abstained,
+            citations=citations,
+            latency_ms=elapsed,
+            retrieved_count=len(contexts),
+            simulated=simulated,
+            pipeline_mode=settings.pipeline_mode
+        )
+
+    except httpx.TimeoutException:
+
+        logger.error(
+            "upstream_timeout",
+            request_id=request_id,
+            service="gateway"
+        )
+
+        raise HTTPException(
+            status_code=504,
+            detail="Downstream service timed out"
+        )
+
+    except httpx.HTTPStatusError as error:
+
+        upstream_status = (
+            error.response.status_code
+        )
+
+        logger.error(
+            "upstream_error",
+            request_id=request_id,
+            service="gateway",
+            upstream_status=upstream_status
+        )
+
+        status_code = (
+            upstream_status
+            if upstream_status in (503, 504)
+            else 502
+        )
+
+        raise HTTPException(
+            status_code=status_code,
+            detail="Downstream service failed"
+        )
+
+    except httpx.RequestError:
+
+        logger.error(
+            "upstream_unavailable",
+            request_id=request_id,
+            service="gateway"
+        )
+
+        raise HTTPException(
+            status_code=503,
+            detail="Downstream service unavailable"
+        )
+
+    except Exception as error:
+
+        logger.error(
+            "query_failed",
+            request_id=request_id,
+            service="gateway",
+            error_type=type(error).__name__
+        )
+
+        raise HTTPException(
+            status_code=502,
+            detail="Query processing failed"
+        )
+
+    finally:
+
+        REQUESTS.labels(
+            status,
+            settings.pipeline_mode
+        ).inc()
+
+        LATENCY.observe(
+            perf_counter() - start
+        )
