@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/rida/Projects/InsureRAG/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/rida/Projects/InsureRAG
+configfile: pyproject.toml
+plugins: asyncio-1.5.0, anyio-4.16.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 5 items
+
+tests/unit/test_retrieval_contract.py::test_invalid_vector PASSED        [ 20%]
+tests/unit/test_retrieval_contract.py::test_invalid_budget PASSED        [ 40%]
+tests/unit/test_retrieval_contract.py::test_router PASSED                [ 60%]
+tests/unit/test_retrieval_contract.py::test_dense_compatibility PASSED   [ 80%]
+tests/unit/test_retrieval_contract.py::test_advanced_neighbor_nullable_score PASSED [100%]
+
+============================== 5 passed in 1.06s ===============================

@@ -1,0 +1,40 @@
+0.87966794 Policy-Wording-ScheduleEx.-Countries.pdf 9 Permanent total disability due to accident (Common Carrier) 
+ Source page(s): [9]
+Policy: Policy-Wording-ScheduleEx.-Countries.pdf
+Benefit: Permanent total disability due to accident (Common Carrier)
+Injury category: Upper Limbs
+Injury: Amputation of an arm at the level of, or above, the elbow
+Indemnity percentage: 65% 
+
+0.8714615 Policy-Wording-ScheduleEx.-Countries.pdf 9 Permanent total disability due to accident (Common Carrier) 
+ Source page(s): [9]
+Policy: Policy-Wording-ScheduleEx.-Countries.pdf
+Benefit: Permanent total disability due to accident (Common Carrier)
+Injury category: Upper Limbs
+Injury: Amputation of an arm below the elbow
+Indemnity percentage: 60% 
+
+0.84606504 Policy-Wording-ScheduleEx.-Countries.pdf 9 Permanent total disability due to accident (Common Carrier) 
+ Source page(s): [9]
+Policy: Policy-Wording-ScheduleEx.-Countries.pdf
+Benefit: Permanent total disability due to accident (Common Carrier)
+Injury category: Upper Limbs
+Injury: Amputation of a hand at the level of, or below,the wrist
+Indemnity percentage: 55% 
+
+0.84399694 Policy-Wording-ScheduleEx.-Countries.pdf 9 Permanent total disability due to accident (Common Carrier) 
+ Source page(s): [9]
+Policy: Policy-Wording-ScheduleEx.-Countries.pdf
+Benefit: Permanent total disability due to accident (Common Carrier)
+Injury category: Upper Limbs
+Injury: Amputation of an arm from the articulation of the humerus
+Indemnity percentage: 100% 
+
+0.82830375 Policy-Wording-ScheduleEx.-Countries.pdf 9 Permanent total disability due to accident (Common Carrier) 
+ Source page(s): [9]
+Policy: Policy-Wording-ScheduleEx.-Countries.pdf
+Benefit: Permanent total disability due to accident (Common Carrier)
+Injury category: Upper Limbs
+Injury: Total amputation of an index finger or twojoints thereof
+Indemnity percentage: 15% 
+
