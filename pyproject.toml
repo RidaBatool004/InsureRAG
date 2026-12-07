@@ -17,6 +17,9 @@ dependencies = [
 ]
 
 [dependency-groups]
+benchmark = [
+    "locust>=2.48.0",
+]
 dev = [
     "pytest>=9.2.0",
     "pytest-asyncio>=1.5.0",

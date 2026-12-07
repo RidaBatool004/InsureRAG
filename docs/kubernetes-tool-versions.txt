@@ -1,0 +1,9 @@
+kubectl:
+Client Version: v1.35.11
+Kustomize Version: v5.7.1
+
+kind:
+kind v0.33.0 go1.26.7 linux/amd64
+
+helm:
+version.BuildInfo{Version:"v3.22.1", GitCommit:"d6c1a0e4027caa6abc7892e7ea9f0cda7447baa3", GitTreeState:"clean", GoVersion:"go1.26.9"}
