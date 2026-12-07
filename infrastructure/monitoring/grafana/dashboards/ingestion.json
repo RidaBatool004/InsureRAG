@@ -1,0 +1,31 @@
+{
+  "uid": "ingestion",
+  "title": "Ingestion",
+  "tags": [
+    "insurerag"
+  ],
+  "schemaVersion": 41,
+  "editable": false,
+  "refresh": "30s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "type": "text",
+      "title": "No ingestion data",
+      "options": {
+        "mode": "markdown",
+        "content": "## Ingestion is not implemented\n\n`services/ingestion` has no code and exposes no metrics.\n\n**Instrumentation needed in the ingestion service:**\n\n| Information | Needed |\n|---|---|\n| Documents processed | counter, labelled by result |\n| OCR failures | counter |\n| Indexed documents | gauge or counter |\n\nAdd a `/metrics` endpoint and an `ingestion` scrape job, then add the panels."
+      },
+      "id": 1,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 11
+      }
+    }
+  ]
+}

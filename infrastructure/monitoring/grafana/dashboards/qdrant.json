@@ -1,0 +1,31 @@
+{
+  "uid": "qdrant",
+  "title": "Qdrant",
+  "tags": [
+    "insurerag"
+  ],
+  "schemaVersion": 41,
+  "editable": false,
+  "refresh": "30s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "type": "text",
+      "title": "No Qdrant data",
+      "options": {
+        "mode": "markdown",
+        "content": "## Qdrant is not deployed\n\nThere is no Qdrant service in Docker Compose, so availability, collections and indexed points cannot be shown, and no panels have been made up.\n\n**To enable this dashboard:** add Qdrant (it serves Prometheus metrics itself on `:6333/metrics`, so no exporter is needed), add a `qdrant` scrape job, then build panels from the metric names that endpoint actually returns."
+      },
+      "id": 1,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 9
+      }
+    }
+  ]
+}
