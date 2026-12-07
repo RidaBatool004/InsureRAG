@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: gateway
+  namespace: insurerag
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: gateway
+
+  template:
+    metadata:
+      labels:
+        app: gateway
+
+    spec:
+      containers:
+        - name: gateway
+
+          image: insurerag/gateway:dev
+
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - containerPort: 8000
+
+          env:
+            - name: PIPELINE_MODE
+              value: "mock"
+
+            # Kubernetes Service DNS. Without this the Gateway falls back to
+            # http://localhost:8004 and never becomes ready.
+            - name: GENERATION_URL
+              value: "http://generation:8000"
+
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+
+            limits:
+              cpu: 300m
+              memory: 256Mi
+
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: 8000
+
+            initialDelaySeconds: 10
+            periodSeconds: 10
+
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: 8000
+
+            initialDelaySeconds: 15
+            periodSeconds: 20

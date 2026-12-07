@@ -11,7 +11,7 @@ import structlog
 from .ocr import extract_ocr
 from .table_extractor import tables_for,table_chunks
 load_dotenv()
-MODEL=os.getenv('EMBEDDING_MODEL','BAAI/bge-small-en-v1.5'); COLLECTION=os.getenv('QDRANT_COLLECTION','insurance_policies')
+MODEL=os.getenv('EMBEDDING_MODEL','BAAI/bge-small-en-v1.5'); COLLECTION=os.getenv('QDRANT_COLLECTION','insurance_policies_v1')
 SIZE=int(os.getenv('CHUNK_SIZE','256')); OVERLAP=int(os.getenv('CHUNK_OVERLAP','26'))
 assert 0<=OVERLAP<SIZE<=480
 URL=os.getenv('DOCUMENT_EMBEDDING_URL','http://localhost:8002')
@@ -61,6 +61,9 @@ def native_without_tables(page,tables):
             if not any(center in r for r in regions):lines.append(''.join(s['text'] for s in line['spans']))
     return '\n'.join(lines)
 
+def manifest_entry(digest):
+    return next((d for d in json.loads(MANIFEST.read_text())['documents'] if d['sha256']==digest),None)
+
 def build_pages(path,filename,digest,allow_review):
     tables=tables_for(filename,digest); manifest=json.loads(MANIFEST.read_text()); entry=next((d for d in manifest['documents'] if d['filename']==filename and d['sha256']==digest),None)
     cache_dir=CACHE/Path(filename).stem; report=cache_dir/'report.json'
@@ -106,7 +109,11 @@ def ingest(request:Request,file:UploadFile=File(...),document_id:str|None=Form(N
                     sha.update(block);f.write(block)
             with path.open('rb') as f:
                 if b'%PDF-' not in f.read(1024):raise HTTPException(400,'Invalid PDF')
-            digest=sha.hexdigest(); docid=document_id or digest; db=request.app.state.db; tok=request.app.state.tokenizer
+            digest=sha.hexdigest(); known=manifest_entry(digest)
+            # A corpus PDF keeps its manifest identity whatever it is called on
+            # upload, so table binding and document routing still apply.
+            if known:filename=known['filename']
+            docid=document_id or (known['document_id'] if known else digest); db=request.app.state.db; tok=request.app.state.tokenizer
             # Version-specific deterministic IDs. Use separate collections for experiments.
             pages,tables,review=build_pages(path,filename,digest,allow_review)
             items=[]

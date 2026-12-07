@@ -1,0 +1,31 @@
+{
+  "uid": "ingestion",
+  "title": "Ingestion",
+  "tags": [
+    "insurerag"
+  ],
+  "schemaVersion": 41,
+  "editable": false,
+  "refresh": "30s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "type": "text",
+      "title": "No ingestion data",
+      "options": {
+        "mode": "markdown",
+        "content": "## No ingestion panels yet\n\nThe ingestion service runs from `docker-compose.data.yml` and Prometheus scrapes it as job `ingestion`. Panels have not been built.\n\nMetrics it exposes: `rag_ingestion_documents_total`, `rag_ingestion_chunks_total`, `rag_ingestion_duration_seconds`, `rag_ocr_pages_total`, `rag_extraction_failures_total`."
+      },
+      "id": 1,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 11
+      }
+    }
+  ]
+}

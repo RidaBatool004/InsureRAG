@@ -1,0 +1,63 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+scrape_configs:
+  - job_name: gateway
+
+    metrics_path: /metrics
+
+    static_configs:
+      - targets:
+          - gateway:8000
+
+  - job_name: generation
+
+    metrics_path: /metrics
+
+    static_configs:
+      - targets:
+          - generation:8000
+
+  # Host CPU and memory, from the exporter built into Alloy.
+  - job_name: host
+
+    metrics_path: /api/v0/component/prometheus.exporter.unix.host/metrics
+
+    static_configs:
+      - targets:
+          - alloy:12345
+
+  # Data pipeline (docker-compose.data.yml). Down when that stack is stopped.
+  - job_name: query-embedding
+
+    static_configs:
+      - targets:
+          - query-embedding:8000
+
+  - job_name: document-embedding
+
+    static_configs:
+      - targets:
+          - document-embedding:8000
+
+  - job_name: ingestion
+
+    static_configs:
+      - targets:
+          - ingestion:8000
+
+  - job_name: retrieval
+
+    static_configs:
+      - targets:
+          - retrieval:8000
+
+  - job_name: qdrant
+
+    static_configs:
+      - targets:
+          - qdrant:6333

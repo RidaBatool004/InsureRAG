@@ -1,0 +1,31 @@
+{
+  "uid": "qdrant",
+  "title": "Qdrant",
+  "tags": [
+    "insurerag"
+  ],
+  "schemaVersion": 41,
+  "editable": false,
+  "refresh": "30s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "type": "text",
+      "title": "No Qdrant data",
+      "options": {
+        "mode": "markdown",
+        "content": "## No Qdrant panels yet\n\nQdrant runs from `docker-compose.data.yml` and Prometheus scrapes it as job `qdrant`. Panels have not been built.\n\nQuery its metrics in **Explore** with the Prometheus data source, for example `up{job=\"qdrant\"}`."
+      },
+      "id": 1,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 9
+      }
+    }
+  ]
+}

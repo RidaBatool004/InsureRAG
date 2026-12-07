@@ -69,3 +69,83 @@ The fallback strategy also successfully processed pages 8, 9 and 10 of the Home 
 All five original insurance documents were retained, preserving the original dataset snapshot.
 
 The system achieved 100% page extraction coverage. However, this result does not establish perfect OCR accuracy. Manual verification of policy clauses, numerical values, exclusions and table relationships remains necessary before final indexing and evaluation.
+
+## Evaluation questions
+
+Each of the two members contributes 25 questions in `datasets/evaluation/`.
+
+**Status:** `member_b.jsonl` holds Member B's 25 questions. `member_a.jsonl` and
+`all_questions.jsonl` do not exist yet.
+
+### Source documents
+
+The PDFs go in `datasets/raw/` (gitignored, so each member needs a local copy).
+They must be byte-identical to the files in `datasets/manifest.json` (SHA-256),
+because structured tables are bound to those hashes. `document_id` is the ID in
+the manifest.
+
+| `document_id` | Content | Pages | Text layer |
+|---|---|---:|---|
+| `domestic_travel` | Domestic air travel | 19 | Yes |
+| `motor` | Private car | 3 | No (scanned) |
+| `personal_accident` | 24/7 Muhafiz accident | 3 | No (scanned) |
+| `international_travel` | International travel | 23 | Yes |
+| `home` | Home | 14 | No (scanned) |
+
+Member B's questions do not use `home`.
+
+`page` is the PDF page number, counting from 1. `section` is the heading as
+printed, including its typos, without list numbering.
+
+### Member B distribution
+
+| IDs | Category | Count |
+|---|---|---:|
+| B001–B007 | `simple_factual` | 7 |
+| B008–B012 | `complex_conditional` | 5 |
+| B013–B017 | `cross_document` | 5 |
+| B018–B020 | `exclusions_limitations` | 3 |
+| B021–B022 | `unanswerable` | 2 |
+| B023–B025 | `irrelevant` | 3 |
+
+### Format
+
+JSONL: one JSON object per line, not a JSON array. Shown here on several lines
+for readability, with placeholder values:
+
+```json
+{
+  "question_id": "B001",
+  "category": "simple_factual",
+  "question": "<question>",
+  "reference_answer": "<manually verified answer>",
+  "source_references": [
+    {"document_id": "<document id>", "page": 1, "section": "<section>"}
+  ],
+  "answerable": true
+}
+```
+
+`unanswerable` and `irrelevant` records have `"answerable": false` and
+`"source_references": []`.
+
+### Validation
+
+```bash
+uv run python scripts/validate_evaluation.py
+```
+
+The script checks structure, consistency and that each `document_id` is in the
+manifest. Every reference answer, page number and section must be verified
+manually against the source PDFs.
+
+### Combining both members' files
+
+Once `member_a.jsonl` exists, check its format and IDs, then run:
+
+```bash
+cat datasets/evaluation/member_a.jsonl datasets/evaluation/member_b.jsonl > datasets/evaluation/all_questions.jsonl
+```
+
+The combined file must contain 50 questions with unique IDs. Make sure
+`member_a.jsonl` ends with a newline, or `cat` will join two records on one line.

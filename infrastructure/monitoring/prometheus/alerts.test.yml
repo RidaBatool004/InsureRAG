@@ -1,0 +1,93 @@
+# Unit tests for alerts.yml, using synthetic series (no load is generated).
+# promtool test rules alerts.test.yml
+rule_files:
+  - alerts.yml
+
+evaluation_interval: 15s
+
+tests:
+  # Slow queries: every request lands in the 10s-20s bucket.
+  - name: high latency fires
+    interval: 15s
+    input_series:
+      - series: 'rag_query_duration_seconds_bucket{le="10"}'
+        values: "0x60"
+      - series: 'rag_query_duration_seconds_bucket{le="20"}'
+        values: "0+10x60"
+      - series: 'rag_query_duration_seconds_bucket{le="+Inf"}'
+        values: "0+10x60"
+    alert_rule_test:
+      - eval_time: 3m
+        alertname: HighQueryLatency
+        exp_alerts: []
+      - eval_time: 10m
+        alertname: HighQueryLatency
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+            exp_annotations:
+              summary: P95 query latency is above 10 seconds
+              description: "P95 query latency has been 19.5s for 5 minutes."
+
+  # 10% of requests fail.
+  - name: high error rate fires
+    interval: 15s
+    input_series:
+      - series: 'rag_gateway_requests_total{status="success", mode="mock"}'
+        values: "0+9x60"
+      - series: 'rag_gateway_requests_total{status="error", mode="mock"}'
+        values: "0+1x60"
+    alert_rule_test:
+      - eval_time: 3m
+        alertname: HighErrorRate
+        exp_alerts: []
+      - eval_time: 10m
+        alertname: HighErrorRate
+        exp_alerts:
+          - exp_labels:
+              severity: critical
+            exp_annotations:
+              summary: Gateway query error rate is above 5%
+              description: "Error rate has been 10% for 5 minutes."
+
+  # No traffic must not fire or divide by zero.
+  - name: idle service stays quiet
+    interval: 15s
+    input_series:
+      - series: 'rag_gateway_requests_total{status="success", mode="mock"}'
+        values: "5x60"
+      - series: 'rag_gateway_requests_total{status="error", mode="mock"}'
+        values: "5x60"
+      - series: 'rag_query_duration_seconds_bucket{le="10"}'
+        values: "10x60"
+      - series: 'rag_query_duration_seconds_bucket{le="+Inf"}'
+        values: "10x60"
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: HighErrorRate
+        exp_alerts: []
+      - eval_time: 10m
+        alertname: HighQueryLatency
+        exp_alerts: []
+
+  - name: unavailable target fires after 2 minutes
+    interval: 15s
+    input_series:
+      - series: 'up{job="generation", instance="generation:8000"}'
+        values: "0x40"
+      - series: 'up{job="gateway", instance="gateway:8000"}'
+        values: "1x40"
+    alert_rule_test:
+      - eval_time: 1m
+        alertname: ServiceUnavailable
+        exp_alerts: []
+      - eval_time: 3m
+        alertname: ServiceUnavailable
+        exp_alerts:
+          - exp_labels:
+              severity: critical
+              job: generation
+              instance: generation:8000
+            exp_annotations:
+              summary: generation is unavailable
+              description: "Prometheus has not been able to scrape generation for 2 minutes."

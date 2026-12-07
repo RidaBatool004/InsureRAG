@@ -1,0 +1,55 @@
+services:
+
+  generation:
+
+    build:
+      context: .
+      dockerfile: services/generation/Dockerfile
+
+    environment:
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-20b}
+      LLM_MODE: ${LLM_MODE:-mock}
+      LLM_TIMEOUT_SECONDS: "30"
+      LLM_MAX_RETRIES: "2"
+
+    ports:
+      - "127.0.0.1:8004:8000"
+
+    restart: unless-stopped
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/ready', timeout=3)"
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  gateway:
+
+    build:
+      context: .
+      dockerfile: services/gateway/Dockerfile
+
+    environment:
+      # "real" needs the services in docker-compose.data.yml to be running.
+      PIPELINE_MODE: ${PIPELINE_MODE:-mock}
+      GENERATION_URL: http://generation:8000
+      QUERY_EMBEDDING_URL: http://query-embedding:8000
+      RETRIEVAL_URL: http://retrieval:8000
+      INGESTION_URL: http://ingestion:8000
+      UPSTREAM_TIMEOUT_SECONDS: "120"
+      TOP_K: "5"
+
+    ports:
+      - "127.0.0.1:8000:8000"
+
+    depends_on:
+      generation:
+        condition: service_healthy
+
+    restart: unless-stopped
