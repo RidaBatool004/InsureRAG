@@ -28,6 +28,15 @@ spec:
           ports:
             - containerPort: 8000
 
+          env:
+            - name: PIPELINE_MODE
+              value: "mock"
+
+            # Kubernetes Service DNS. Without this the Gateway falls back to
+            # http://localhost:8004 and never becomes ready.
+            - name: GENERATION_URL
+              value: "http://generation:8000"
+
           resources:
             requests:
               cpu: 50m

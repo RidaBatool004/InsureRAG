@@ -1,0 +1,87 @@
+{
+  "run_id": "20261207T145325Z-588c77",
+  "timestamp": "2026-12-07T14:53:25.155831+00:00",
+  "deployment": "kubernetes",
+  "users": 1,
+  "spawn_rate": 1.0,
+  "duration_seconds": 60,
+  "gateway_replicas": 1,
+  "generation_replicas": 1,
+  "llm_mode": "mock",
+  "llm_mode_verified": true,
+  "pipeline_mode": "mock",
+  "requests_per_second": 0.4876257526920883,
+  "average_response_time_ms": 5.852519621337956,
+  "p95_response_time_ms": 8.0,
+  "error_rate_percent": 0.0,
+  "cpu_utilization_percent": 0.31,
+  "memory_utilization_mb": 52.2,
+  "status": "completed",
+  "failure_reason": null,
+  "notes": [
+    "Only the Gateway replica count is varied. Generation and other downstream services stay at their configured replica counts, so this measures Gateway scaling, not scaling of the whole RAG pipeline.",
+    "Host was short of memory at the start (see host.*); latency results may be distorted by swapping."
+  ],
+  "settings": {
+    "users": 1,
+    "replicas": 1,
+    "duration": 60,
+    "spawn_rate": 1.0,
+    "mode": "mock",
+    "pipeline_mode": "mock",
+    "deployment": "kubernetes",
+    "url": null,
+    "scale": true,
+    "allow_high_load": false,
+    "allow_hpa": false,
+    "namespace": "insurerag",
+    "kube_context": null,
+    "compose_project": "insurerag",
+    "prometheus_url": "http://localhost:9090",
+    "min_wait": 1.0,
+    "max_wait": 3.0,
+    "keepalive": false,
+    "sample_interval": 10.0,
+    "rollout_timeout": 180
+  },
+  "git_commit": "0f08597",
+  "git_uncommitted_changes": true,
+  "hpa_present": false,
+  "kube_context": "kind-insurerag-dev",
+  "kubernetes_version": "v1.37.0",
+  "images": {
+    "gateway": {
+      "image": "docker.io/insurerag/gateway:dev",
+      "image_id": "docker.io/library/import-2026-12-05@sha256:9b8d4c94773789969a626e32dec822ccf5df8205c5fd1df2a413cb223e663132"
+    },
+    "generation": {
+      "image": "docker.io/insurerag/generation:dev",
+      "image_id": "docker.io/library/import-2026-12-05@sha256:0148d98bf472774b88b9dd163ed1bfbd7c55b6856d872633b1eab19fd3b5a1ea"
+    }
+  },
+  "target_url": "http://172.18.0.2:30080",
+  "host": {
+    "os": "Linux-7.0.0-30-generic-x86_64-with-glibc2.43",
+    "python": "3.12.16",
+    "logical_cpus": 12,
+    "cpu": "AMD Ryzen 5 7430U with Radeon Graphics",
+    "memory_total_mb": 6816,
+    "memory_available_mb": 861,
+    "swap_total_mb": 4095,
+    "swap_free_mb": 0
+  },
+  "locust_exit_code": 0,
+  "request_count": 29,
+  "failure_count": 0,
+  "median_response_time_ms": 6.0,
+  "cpu_source": "gateway process_cpu_seconds_total over the run",
+  "generation_cpu_utilization_percent": 0.2,
+  "memory_source": "mean of kubectl top (Metrics Server) samples (MiB)",
+  "llm_input_tokens": 0,
+  "llm_output_tokens": 0,
+  "abstentions": 3,
+  "gateway_requests_by_instance": {
+    "gateway-86bcd59bc6-h68jt": 29.0
+  },
+  "result_prefix": "mock/replica1_users1_kubernetes_20261207T145325Z-588c77"
+}
