@@ -5,6 +5,10 @@ documents with page-level citations. Docker Compose is the deployment target.
 
 ## 1. Overview
 
+![InsureRAG system architecture: application, data and monitoring services](images/architecture.svg)
+
+The same system as two data flows:
+
 ```mermaid
 flowchart LR
     subgraph offline["Offline: ingestion"]
