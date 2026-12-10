@@ -28,7 +28,16 @@ groups:
           description: "Error rate has been {{ $value | humanizePercentage }} for 5 minutes."
 
       - alert: ServiceUnavailable
-        expr: up{job=~"gateway|generation"} == 0
+        # absent() covers a discovered service with no replica left.
+        expr: |
+          up{job=~"gateway|generation|query-embedding|document-embedding|retrieval|ingestion|qdrant"} == 0
+          or absent(up{job="gateway"})
+          or absent(up{job="generation"})
+          or absent(up{job="query-embedding"})
+          or absent(up{job="document-embedding"})
+          or absent(up{job="retrieval"})
+          or absent(up{job="ingestion"})
+          or absent(up{job="qdrant"})
         for: 2m
         labels:
           severity: critical

@@ -6,58 +6,52 @@ rule_files:
   - /etc/prometheus/alerts.yml
 
 scrape_configs:
+  # Scalable services are discovered through DNS, one target per replica.
   - job_name: gateway
-
-    metrics_path: /metrics
-
-    static_configs:
-      - targets:
-          - gateway:8000
+    dns_sd_configs:
+      - names: [gateway]
+        type: A
+        port: 8000
 
   - job_name: generation
+    dns_sd_configs:
+      - names: [generation]
+        type: A
+        port: 8000
 
-    metrics_path: /metrics
+  - job_name: query-embedding
+    dns_sd_configs:
+      - names: [query-embedding]
+        type: A
+        port: 8000
 
+  - job_name: retrieval
+    dns_sd_configs:
+      - names: [retrieval]
+        type: A
+        port: 8000
+
+  - job_name: document-embedding
     static_configs:
-      - targets:
-          - generation:8000
+      - targets: ['document-embedding:8000']
+
+  - job_name: ingestion
+    static_configs:
+      - targets: ['ingestion:8000']
+
+  - job_name: qdrant
+    static_configs:
+      - targets: ['qdrant:6333']
 
   # Host CPU and memory, from the exporter built into Alloy.
   - job_name: host
-
     metrics_path: /api/v0/component/prometheus.exporter.unix.host/metrics
-
     static_configs:
-      - targets:
-          - alloy:12345
+      - targets: ['alloy:12345']
 
-  # Data pipeline (docker-compose.data.yml). Down when that stack is stopped.
-  - job_name: query-embedding
-
-    static_configs:
-      - targets:
-          - query-embedding:8000
-
-  - job_name: document-embedding
-
-    static_configs:
-      - targets:
-          - document-embedding:8000
-
-  - job_name: ingestion
-
-    static_configs:
-      - targets:
-          - ingestion:8000
-
-  - job_name: retrieval
-
-    static_configs:
-      - targets:
-          - retrieval:8000
-
-  - job_name: qdrant
-
-    static_configs:
-      - targets:
-          - qdrant:6333
+  # Present only while docker-compose.scale.yml is in use.
+  - job_name: loadbalancer
+    dns_sd_configs:
+      - names: [lb]
+        type: A
+        port: 8404

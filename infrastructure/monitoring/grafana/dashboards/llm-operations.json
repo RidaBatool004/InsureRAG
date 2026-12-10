@@ -361,19 +361,247 @@
       }
     },
     {
-      "type": "text",
-      "title": "LLM cost",
-      "options": {
-        "mode": "markdown",
-        "content": "**No cost panel.** The application records token counts only. Estimating cost would need per-model input and output prices to be configured."
+      "type": "stat",
+      "title": "Estimated cost since service start",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
       },
-      "id": 9,
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 8,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "(sum(rag_llm_tokens_total{direction=\"input\",model=\"openai/gpt-oss-20b\"}) or vector(0)) * $input_price / 1e6 + (sum(rag_llm_tokens_total{direction=\"output\",model=\"openai/gpt-oss-20b\"}) or vector(0)) * $output_price / 1e6",
+          "legendFormat": "",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "id": 9
+    },
+    {
+      "type": "stat",
+      "title": "Estimated cost in the selected range",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
       "gridPos": {
         "x": 8,
-        "y": 20,
-        "w": 16,
+        "y": 24,
+        "w": 8,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "(sum(increase(rag_llm_tokens_total{direction=\"input\",model=\"openai/gpt-oss-20b\"}[$__range])) or vector(0)) * $input_price / 1e6 + (sum(increase(rag_llm_tokens_total{direction=\"output\",model=\"openai/gpt-oss-20b\"}[$__range])) or vector(0)) * $output_price / 1e6",
+          "legendFormat": "",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "id": 10
+    },
+    {
+      "type": "stat",
+      "title": "Estimated cost per generation request (since start)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 24,
+        "w": 8,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "((sum(rag_llm_tokens_total{direction=\"input\",model=\"openai/gpt-oss-20b\"}) or vector(0)) * $input_price / 1e6 + (sum(rag_llm_tokens_total{direction=\"output\",model=\"openai/gpt-oss-20b\"}) or vector(0)) * $output_price / 1e6) / clamp_min(sum(rag_generation_requests_total{status=\"success\",mode=\"real\"}) or vector(0), 1)",
+          "legendFormat": "",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "id": 11
+    },
+    {
+      "type": "text",
+      "title": "",
+      "gridPos": {
+        "x": 0,
+        "y": 29,
+        "w": 24,
         "h": 4
-      }
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "**How cost is estimated.** Token counts reported by the provider \u00d7 the list price of `openai/gpt-oss-20b` on Groq: USD 0.17 per million input and USD 0.36 per million output tokens ([Groq model page](https://console.groq.com/docs/model/openai/gpt-oss-20b), read 2026-12-10). Change the price variables above if it moves. It ignores the cached-input discount and excludes the evaluation judge, which runs outside the application. It is an estimate, not a bill; the free tier charges nothing."
+      },
+      "id": 12
+    },
+    {
+      "type": "timeseries",
+      "title": "Generation errors per second",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 33,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(rag_generation_requests_total{status=\"error\"}[5m])) or vector(0)",
+          "legendFormat": "errors",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps"
+        },
+        "overrides": []
+      },
+      "id": 13
+    },
+    {
+      "type": "timeseries",
+      "title": "Generation latency percentiles",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 33,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.5, sum by (le) (rate(rag_generation_duration_seconds_bucket[5m])))",
+          "legendFormat": "p50",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        },
+        {
+          "refId": "B",
+          "expr": "histogram_quantile(0.99, sum by (le) (rate(rag_generation_duration_seconds_bucket[5m])))",
+          "legendFormat": "p99",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "id": 14
     }
-  ]
+  ],
+  "templating": {
+    "list": [
+      {
+        "type": "textbox",
+        "name": "input_price",
+        "label": "USD per 1M input tokens",
+        "query": "0.17",
+        "current": {
+          "text": "0.17",
+          "value": "0.17"
+        },
+        "options": [
+          {
+            "text": "0.17",
+            "value": "0.17",
+            "selected": true
+          }
+        ]
+      },
+      {
+        "type": "textbox",
+        "name": "output_price",
+        "label": "USD per 1M output tokens",
+        "query": "0.36",
+        "current": {
+          "text": "0.36",
+          "value": "0.36"
+        },
+        "options": [
+          {
+            "text": "0.36",
+            "value": "0.36",
+            "selected": true
+          }
+        ]
+      }
+    ]
+  }
 }

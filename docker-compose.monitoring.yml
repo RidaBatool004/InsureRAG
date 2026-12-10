@@ -1,7 +1,7 @@
 services:
 
   prometheus:
-    image: prom/prometheus
+    image: prom/prometheus:v3.16.0
 
     ports:
       - "127.0.0.1:9090:9090"

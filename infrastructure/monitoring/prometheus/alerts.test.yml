@@ -77,6 +77,16 @@ tests:
         values: "0x40"
       - series: 'up{job="gateway", instance="gateway:8000"}'
         values: "1x40"
+      - series: 'up{job="query-embedding", instance="query-embedding:8000"}'
+        values: "1x40"
+      - series: 'up{job="document-embedding", instance="document-embedding:8000"}'
+        values: "1x40"
+      - series: 'up{job="retrieval", instance="retrieval:8000"}'
+        values: "1x40"
+      - series: 'up{job="ingestion", instance="ingestion:8000"}'
+        values: "1x40"
+      - series: 'up{job="qdrant", instance="qdrant:8000"}'
+        values: "1x40"
     alert_rule_test:
       - eval_time: 1m
         alertname: ServiceUnavailable
@@ -91,3 +101,30 @@ tests:
             exp_annotations:
               summary: generation is unavailable
               description: "Prometheus has not been able to scrape generation for 2 minutes."
+
+  # With DNS discovery a stopped service has no series at all.
+  - name: a service with no replicas fires
+    interval: 15s
+    input_series:
+      - series: 'up{job="gateway", instance="gateway:8000"}'
+        values: "1x40"
+      - series: 'up{job="generation", instance="generation:8000"}'
+        values: "1x40"
+      - series: 'up{job="query-embedding", instance="query-embedding:8000"}'
+        values: "1x40"
+      - series: 'up{job="document-embedding", instance="document-embedding:8000"}'
+        values: "1x40"
+      - series: 'up{job="ingestion", instance="ingestion:8000"}'
+        values: "1x40"
+      - series: 'up{job="qdrant", instance="qdrant:8000"}'
+        values: "1x40"
+    alert_rule_test:
+      - eval_time: 3m
+        alertname: ServiceUnavailable
+        exp_alerts:
+          - exp_labels:
+              severity: critical
+              job: retrieval
+            exp_annotations:
+              summary: retrieval is unavailable
+              description: "Prometheus has not been able to scrape retrieval for 2 minutes."
