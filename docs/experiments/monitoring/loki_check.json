@@ -1,0 +1,17 @@
+{
+  "captured_at": "2026-12-10T09:56:09.235401+00:00",
+  "incident": {
+    "ingestion_stopped_at": "2026-12-10T07:50:12Z",
+    "fixed_at": "about 2026-12-10T09:55Z",
+    "cause": "disk over the WAL limit of 0.90 (loki_ingester_wal_disk_full_failures_total 1)",
+    "fix": "ingester.wal.disk_full_threshold 0.95 and a restart",
+    "effect": "application logs from that period are missing in Loki"
+  },
+  "services_returning_one_new_request_id": [
+    "gateway",
+    "generation",
+    "query-embedding",
+    "retrieval"
+  ],
+  "stored_lines_matching_api_key_pattern_last_24h": 0
+}

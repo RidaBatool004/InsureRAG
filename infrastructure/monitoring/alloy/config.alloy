@@ -1,0 +1,79 @@
+// Grafana Alloy: ships this Compose project's container logs to Loki and
+// exposes host CPU/memory metrics for Prometheus.
+
+logging {
+  level  = "info"
+  format = "logfmt"
+}
+
+// ---------------------------------------------------------------- Logs
+
+// Only containers of this Compose project. Alloy reads their log streams;
+// container environment variables are never turned into labels or log lines.
+discovery.docker "project" {
+  host             = "unix:///var/run/docker.sock"
+  refresh_interval = "10s"
+
+  filter {
+    name   = "label"
+    values = ["com.docker.compose.project=" + sys.env("COMPOSE_PROJECT")]
+  }
+}
+
+discovery.relabel "app" {
+  targets = discovery.docker.project.targets
+
+  // The monitoring stack's own logs are left out: Loki logs every query,
+  // so collecting them would pollute request_id searches.
+  rule {
+    source_labels = ["__meta_docker_container_label_com_docker_compose_service"]
+    regex         = "prometheus|grafana|loki|alloy"
+    action        = "drop"
+  }
+
+  rule {
+    source_labels = ["__meta_docker_container_label_com_docker_compose_service"]
+    target_label  = "service"
+  }
+
+  rule {
+    source_labels = ["__meta_docker_container_name"]
+    regex         = "/(.*)"
+    target_label  = "container"
+  }
+}
+
+loki.source.docker "app" {
+  host       = "unix:///var/run/docker.sock"
+  targets    = discovery.relabel.app.output
+  forward_to = [loki.process.app.receiver]
+}
+
+loki.process "app" {
+  // Uvicorn access lines for scrapes and health checks are pure noise.
+  stage.drop {
+    expression = "\"GET /(metrics|health/live|health/ready) HTTP"
+  }
+
+  // Safety net: mask anything shaped like a Groq API key.
+  stage.replace {
+    expression = "(gsk_[A-Za-z0-9]{10,})"
+    replace    = "[REDACTED]"
+  }
+
+  forward_to = [loki.write.local.receiver]
+}
+
+loki.write "local" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}
+
+// ------------------------------------------------------- Host metrics
+
+// /proc/stat and /proc/meminfo are not namespaced, so these two collectors
+// report the whole machine without mounting any host directory.
+prometheus.exporter.unix "host" {
+  set_collectors = ["cpu", "meminfo"]
+}

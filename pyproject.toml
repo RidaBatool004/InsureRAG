@@ -17,8 +17,38 @@ dependencies = [
 ]
 
 [dependency-groups]
+benchmark = [
+    "locust>=2.48.0",
+]
 dev = [
     "pytest>=9.2.0",
     "pytest-asyncio>=1.5.0",
     "ruff>=0.17.6",
 ]
+rag = [
+    "huggingface-hub>=2.6.0",
+    "numpy>=2.5.5",
+    "opencv-python-headless>=5.1.0.95",
+    "pdfplumber>=0.11.11",
+    "pillow>=13.0.0",
+    "pymupdf>=2.2",
+    "pytesseract>=0.3.13",
+    "qdrant-client>=1.15,<1.16",
+    "sentence-transformers>=6.3.0",
+    "torch>=2.15.0",
+    "transformers>=5.26.0",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

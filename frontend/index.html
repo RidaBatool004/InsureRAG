@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>InsureRAG</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f1f5f9;
+            color: #172033;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background: #102a43;
+            color: white;
+            padding: 28px;
+        }
+
+        main {
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px #0000000d;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 15px;
+            font-size: 16px;
+            border: 1px solid #b8c4d2;
+            border-radius: 8px;
+        }
+
+        button {
+            background: #147d82;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+        }
+
+        #answer {
+            white-space: pre-wrap;
+            line-height: 1.7;
+        }
+
+        #status {
+            color: #64748b;
+        }
+
+        .citation {
+            padding: 12px;
+            background: #f1f5f9;
+            margin-top: 8px;
+            border-radius: 6px;
+        }
+
+        .warning {
+            color: #9a3412;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>InsureRAG</h1>
+
+    <p>
+        Insurance Policy Question Answering
+    </p>
+
+</header>
+
+<main>
+
+    <section class="card">
+        <h2>Add a policy document</h2>
+
+        <input type="file" id="file" accept="application/pdf,.pdf">
+
+        <p>
+            <label>
+                <input type="checkbox" id="allow-review">
+                Index pages that need manual review (scanned pages, unverified tables)
+            </label>
+        </p>
+
+        <button id="upload">
+            Upload PDF
+        </button>
+
+        <p id="upload-status"></p>
+    </section>
+
+
+    <section class="card">
+
+        <h2>Ask a policy question</h2>
+
+        <textarea id="question"
+            placeholder="Ask about coverage, exclusions or claim conditions..."></textarea>
+
+        <button id="submit">
+            Ask InsureRAG
+        </button>
+
+        <p id="status"></p>
+
+    </section>
+
+    <section class="card">
+
+        <h2>Answer</h2>
+
+        <p id="mode" class="warning"></p>
+
+        <p id="answer">
+            Your answer will appear here.
+        </p>
+
+        <h3>Source References</h3>
+
+        <div id="citations"></div>
+
+        <p id="metadata"></p>
+
+    </section>
+
+</main>
+
+<script>
+
+    const question = document.getElementById(
+        "question"
+    );
+
+    const button = document.getElementById(
+        "submit"
+    );
+
+    const status = document.getElementById(
+        "status"
+    );
+
+    const answer = document.getElementById(
+        "answer"
+    );
+
+    const citations = document.getElementById(
+        "citations"
+    );
+
+    const metadata = document.getElementById(
+        "metadata"
+    );
+
+    const mode = document.getElementById(
+        "mode"
+    );
+
+
+    button.addEventListener(
+        "click",
+        async () => {
+
+            const text = question.value.trim();
+
+            if (!text) {
+
+                status.textContent =
+                    "Please enter a question.";
+
+                return;
+            }
+
+            button.disabled = true;
+
+            status.textContent =
+                "Processing your question...";
+
+            answer.textContent = "";
+
+            citations.replaceChildren();
+
+            metadata.textContent = "";
+
+            mode.textContent = "";
+
+            try {
+
+                const response = await fetch(
+                    "/api/v1/query",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            question: text
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        typeof data.detail === "string"
+                            ? data.detail
+                            : "Request failed"
+                    );
+                }
+
+                answer.textContent = data.answer;
+
+                if (data.simulated) {
+
+                    mode.textContent =
+                        "Development mode — simulated data or generation.";
+                }
+
+                for (
+                    const citation of data.citations
+                ) {
+
+                    const item =
+                        document.createElement("div");
+
+                    item.className = "citation";
+
+                    item.textContent =
+                        citation.document_name
+                        + " | Page "
+                        + citation.page
+                        + " | "
+                        + (
+                            citation.section
+                            || "Policy section"
+                        );
+
+                    citations.appendChild(item);
+                }
+
+                if (!data.citations.length) {
+
+                    citations.textContent =
+                        "No source citations.";
+                }
+
+                metadata.textContent =
+                    "Latency: "
+                    + data.latency_ms.toFixed(2)
+                    + " ms | Retrieved chunks: "
+                    + data.retrieved_count
+                    + " | Request ID: "
+                    + data.request_id;
+
+                status.textContent =
+                    "Request completed.";
+
+            } catch (error) {
+
+                status.textContent =
+                    "Error: " + error.message;
+
+            } finally {
+
+                button.disabled = false;
+            }
+        }
+    );
+
+
+    const fileInput = document.getElementById("file");
+    const uploadButton = document.getElementById("upload");
+    const uploadStatus = document.getElementById("upload-status");
+
+    function describeError(detail) {
+        if (typeof detail === "string") {
+            return detail;
+        }
+
+        if (detail && detail.review_pages) {
+            return "Pages " + detail.review_pages.join(", ")
+                + " need manual review. Tick the box to index them anyway.";
+        }
+
+        if (detail && detail.failed_page) {
+            return "Could not extract page " + detail.failed_page + ".";
+        }
+
+        return "Upload failed";
+    }
+
+    uploadButton.addEventListener("click", async () => {
+
+        if (!fileInput.files.length) {
+            uploadStatus.textContent = "Please choose a PDF file.";
+            return;
+        }
+
+        const form = new FormData();
+        form.append("file", fileInput.files[0]);
+        form.append(
+            "allow_review",
+            document.getElementById("allow-review").checked
+        );
+
+        uploadButton.disabled = true;
+        uploadStatus.textContent =
+            "Processing the document. Scanned pages can take minutes...";
+
+        try {
+
+            const response = await fetch("/api/v1/documents", {
+                method: "POST",
+                body: form
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(describeError(data.detail));
+            }
+
+            uploadStatus.textContent = data.status === "duplicate"
+                ? data.filename + " is already indexed."
+                : data.filename + " indexed: " + data.pages
+                    + " pages, " + data.chunks_indexed + " chunks.";
+
+        } catch (error) {
+
+            uploadStatus.textContent = "Error: " + error.message;
+
+        } finally {
+
+            uploadButton.disabled = false;
+        }
+    });
+
+</script>
+
+</body>
+</html>

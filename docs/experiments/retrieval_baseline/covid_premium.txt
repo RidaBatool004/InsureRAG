@@ -1,0 +1,45 @@
+0.83486676 Policy-Wording-ScheduleEx.-Countries.pdf 3 Additional COVID-19 medical expense premium 
+ Source page(s): [3]
+Policy: Policy-Wording-ScheduleEx.-Countries.pdf
+Benefit: Additional COVID-19 medical expense premium
+Duration as printed: 3 month
+USD 25,000 limit premium (PKR): 9,263.25
+USD 50,000 limit premium (PKR): 12,968.25
+USD 100,000 limit premium (PKR): 14,820.75 
+
+0.83395284 Policy-Wording-ScheduleEx.-Countries.pdf 3 Additional COVID-19 medical expense premium 
+ Source page(s): [3]
+Policy: Policy-Wording-ScheduleEx.-Countries.pdf
+Benefit: Additional COVID-19 medical expense premium
+Duration as printed: 2 month
+USD 25,000 limit premium (PKR): 6,242.25
+USD 50,000 limit premium (PKR): 8,739.75
+USD 100,000 limit premium (PKR): 9,987.75 
+
+0.833441 Policy-Wording-ScheduleEx.-Countries.pdf 3 Additional COVID-19 medical expense premium 
+ Source page(s): [3]
+Policy: Policy-Wording-ScheduleEx.-Countries.pdf
+Benefit: Additional COVID-19 medical expense premium
+Duration as printed: 14
+USD 25,000 limit premium (PKR): 1,409.25
+USD 50,000 limit premium (PKR): 1,973.25
+USD 100,000 limit premium (PKR): 2,255.25 
+
+0.83309096 Policy-Wording-ScheduleEx.-Countries.pdf 3 Additional COVID-19 medical expense premium 
+ Source page(s): [3]
+Policy: Policy-Wording-ScheduleEx.-Countries.pdf
+Benefit: Additional COVID-19 medical expense premium
+Duration as printed: 1 month
+USD 25,000 limit premium (PKR): 3,121.50
+USD 50,000 limit premium (PKR): 4,369.50
+USD 100,000 limit premium (PKR): 4,994.25 
+
+0.8304807 Policy-Wording-ScheduleEx.-Countries.pdf 3 Additional COVID-19 medical expense premium 
+ Source page(s): [3]
+Policy: Policy-Wording-ScheduleEx.-Countries.pdf
+Benefit: Additional COVID-19 medical expense premium
+Duration as printed: 21
+USD 25,000 limit premium (PKR): 2,114.25
+USD 50,000 limit premium (PKR): 2,960.25
+USD 100,000 limit premium (PKR): 3,383.25 
+

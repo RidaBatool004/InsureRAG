@@ -1,0 +1,671 @@
+{
+  "total_documents": 5,
+  "total_pages": 62,
+  "native_pages": 42,
+  "integrated_ocr_pages": 16,
+  "fallback_ocr_pages": 4,
+  "successful_pages": 62,
+  "failed_pages": 0,
+  "documents": [
+    {
+      "filename": "Domestic-Air-Travel-Policy-Wording.pdf",
+      "total_pages": 19,
+      "successful_pages": 19,
+      "failed_pages": [],
+      "pages": [
+        {
+          "page": 1,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 1324,
+          "words": 218,
+          "requires_review": false,
+          "processing_seconds": 0.5624
+        },
+        {
+          "page": 2,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 1358,
+          "words": 212,
+          "requires_review": false,
+          "processing_seconds": 0.0691
+        },
+        {
+          "page": 3,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 1550,
+          "words": 232,
+          "requires_review": false,
+          "processing_seconds": 0.0651
+        },
+        {
+          "page": 4,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 1738,
+          "words": 245,
+          "requires_review": false,
+          "processing_seconds": 1.328
+        },
+        {
+          "page": 5,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 2990,
+          "words": 436,
+          "requires_review": false,
+          "processing_seconds": 3.783
+        },
+        {
+          "page": 6,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 2654,
+          "words": 385,
+          "requires_review": false,
+          "processing_seconds": 2.6485
+        },
+        {
+          "page": 7,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 1692,
+          "words": 278,
+          "requires_review": false,
+          "processing_seconds": 2.4089
+        },
+        {
+          "page": 8,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 2470,
+          "words": 367,
+          "requires_review": false,
+          "processing_seconds": 1.1761
+        },
+        {
+          "page": 9,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 1808,
+          "words": 276,
+          "requires_review": false,
+          "processing_seconds": 0.7611
+        },
+        {
+          "page": 10,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 2693,
+          "words": 414,
+          "requires_review": false,
+          "processing_seconds": 0.2805
+        },
+        {
+          "page": 11,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 3006,
+          "words": 461,
+          "requires_review": false,
+          "processing_seconds": 0.2914
+        },
+        {
+          "page": 12,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 2430,
+          "words": 370,
+          "requires_review": false,
+          "processing_seconds": 0.085
+        },
+        {
+          "page": 13,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 1826,
+          "words": 271,
+          "requires_review": false,
+          "processing_seconds": 0.0535
+        },
+        {
+          "page": 14,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 1407,
+          "words": 170,
+          "requires_review": false,
+          "processing_seconds": 0.3626
+        },
+        {
+          "page": 15,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 916,
+          "words": 125,
+          "requires_review": false,
+          "processing_seconds": 0.0313
+        },
+        {
+          "page": 16,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 2040,
+          "words": 210,
+          "requires_review": false,
+          "processing_seconds": 0.3351
+        },
+        {
+          "page": 17,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 1581,
+          "words": 159,
+          "requires_review": false,
+          "processing_seconds": 0.0626
+        },
+        {
+          "page": 18,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 2670,
+          "words": 178,
+          "requires_review": false,
+          "processing_seconds": 0.2523
+        },
+        {
+          "page": 19,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 2745,
+          "words": 186,
+          "requires_review": false,
+          "processing_seconds": 0.0965
+        }
+      ]
+    },
+    {
+      "filename": "Home-Insurance-Policy-Wording.pdf",
+      "total_pages": 14,
+      "successful_pages": 14,
+      "failed_pages": [],
+      "pages": [
+        {
+          "page": 1,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "pymupdf_tesseract",
+          "characters": 1691,
+          "words": 165,
+          "requires_review": true,
+          "processing_seconds": 5.7251
+        },
+        {
+          "page": 2,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "pymupdf_tesseract",
+          "characters": 2595,
+          "words": 309,
+          "requires_review": true,
+          "processing_seconds": 28.1991
+        },
+        {
+          "page": 3,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "pymupdf_tesseract",
+          "characters": 1731,
+          "words": 162,
+          "requires_review": true,
+          "processing_seconds": 28.6401
+        },
+        {
+          "page": 4,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "pymupdf_tesseract",
+          "characters": 937,
+          "words": 151,
+          "requires_review": true,
+          "processing_seconds": 2.2616
+        },
+        {
+          "page": 5,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "pymupdf_tesseract",
+          "characters": 1653,
+          "words": 212,
+          "requires_review": true,
+          "processing_seconds": 14.4572
+        },
+        {
+          "page": 6,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "pymupdf_tesseract",
+          "characters": 1754,
+          "words": 192,
+          "requires_review": true,
+          "processing_seconds": 2.5466
+        },
+        {
+          "page": 7,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "background_removal_tesseract",
+          "characters": 4573,
+          "words": 717,
+          "requires_review": true,
+          "processing_seconds": 48.8443
+        },
+        {
+          "page": 8,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "background_removal_tesseract",
+          "characters": 3280,
+          "words": 587,
+          "requires_review": true,
+          "processing_seconds": 28.9341
+        },
+        {
+          "page": 9,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "background_removal_tesseract",
+          "characters": 4610,
+          "words": 727,
+          "requires_review": true,
+          "processing_seconds": 6.2417
+        },
+        {
+          "page": 10,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "background_removal_tesseract",
+          "characters": 3297,
+          "words": 592,
+          "requires_review": true,
+          "processing_seconds": 6.3402
+        },
+        {
+          "page": 11,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "pymupdf_tesseract",
+          "characters": 6170,
+          "words": 699,
+          "requires_review": true,
+          "processing_seconds": 14.1207
+        },
+        {
+          "page": 12,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "pymupdf_tesseract",
+          "characters": 5774,
+          "words": 538,
+          "requires_review": true,
+          "processing_seconds": 15.3239
+        },
+        {
+          "page": 13,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "pymupdf_tesseract",
+          "characters": 2648,
+          "words": 365,
+          "requires_review": true,
+          "processing_seconds": 14.7993
+        },
+        {
+          "page": 14,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "pymupdf_tesseract",
+          "characters": 2782,
+          "words": 370,
+          "requires_review": true,
+          "processing_seconds": 10.8758
+        }
+      ]
+    },
+    {
+      "filename": "Motor-Insurance-Policy-Wording.pdf",
+      "total_pages": 3,
+      "successful_pages": 3,
+      "failed_pages": [],
+      "pages": [
+        {
+          "page": 1,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "pymupdf_tesseract",
+          "characters": 9419,
+          "words": 1004,
+          "requires_review": true,
+          "processing_seconds": 24.3106
+        },
+        {
+          "page": 2,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "pymupdf_tesseract",
+          "characters": 11262,
+          "words": 1372,
+          "requires_review": true,
+          "processing_seconds": 33.7679
+        },
+        {
+          "page": 3,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "pymupdf_tesseract",
+          "characters": 6854,
+          "words": 687,
+          "requires_review": true,
+          "processing_seconds": 27.1734
+        }
+      ]
+    },
+    {
+      "filename": "Personal-Accident-Insurance-Policy-Wording.pdf",
+      "total_pages": 3,
+      "successful_pages": 3,
+      "failed_pages": [],
+      "pages": [
+        {
+          "page": 1,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "pymupdf_tesseract",
+          "characters": 4585,
+          "words": 597,
+          "requires_review": true,
+          "processing_seconds": 15.7413
+        },
+        {
+          "page": 2,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "pymupdf_tesseract",
+          "characters": 5735,
+          "words": 916,
+          "requires_review": true,
+          "processing_seconds": 19.2021
+        },
+        {
+          "page": 3,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "pymupdf_tesseract",
+          "characters": 561,
+          "words": 48,
+          "requires_review": true,
+          "processing_seconds": 5.1374
+        }
+      ]
+    },
+    {
+      "filename": "Policy-Wording-ScheduleEx.-Countries.pdf",
+      "total_pages": 23,
+      "successful_pages": 23,
+      "failed_pages": [],
+      "pages": [
+        {
+          "page": 1,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 2147,
+          "words": 337,
+          "requires_review": false,
+          "processing_seconds": 0.484
+        },
+        {
+          "page": 2,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 3129,
+          "words": 501,
+          "requires_review": false,
+          "processing_seconds": 0.3342
+        },
+        {
+          "page": 3,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 3065,
+          "words": 430,
+          "requires_review": false,
+          "processing_seconds": 0.4026
+        },
+        {
+          "page": 4,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 2987,
+          "words": 433,
+          "requires_review": false,
+          "processing_seconds": 0.0688
+        },
+        {
+          "page": 5,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 3097,
+          "words": 445,
+          "requires_review": false,
+          "processing_seconds": 0.0345
+        },
+        {
+          "page": 6,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 3341,
+          "words": 537,
+          "requires_review": false,
+          "processing_seconds": 7.6905
+        },
+        {
+          "page": 7,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 2976,
+          "words": 457,
+          "requires_review": false,
+          "processing_seconds": 0.9092
+        },
+        {
+          "page": 8,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 1985,
+          "words": 169,
+          "requires_review": false,
+          "processing_seconds": 0.1289
+        },
+        {
+          "page": 9,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 1870,
+          "words": 208,
+          "requires_review": false,
+          "processing_seconds": 0.0863
+        },
+        {
+          "page": 10,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 3106,
+          "words": 474,
+          "requires_review": false,
+          "processing_seconds": 0.0831
+        },
+        {
+          "page": 11,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 3230,
+          "words": 461,
+          "requires_review": false,
+          "processing_seconds": 0.5723
+        },
+        {
+          "page": 12,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 2941,
+          "words": 413,
+          "requires_review": false,
+          "processing_seconds": 0.0653
+        },
+        {
+          "page": 13,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 2789,
+          "words": 422,
+          "requires_review": false,
+          "processing_seconds": 0.156
+        },
+        {
+          "page": 14,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 1943,
+          "words": 175,
+          "requires_review": false,
+          "processing_seconds": 0.0368
+        },
+        {
+          "page": 15,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 1878,
+          "words": 201,
+          "requires_review": false,
+          "processing_seconds": 0.0466
+        },
+        {
+          "page": 16,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 3062,
+          "words": 384,
+          "requires_review": false,
+          "processing_seconds": 1.2326
+        },
+        {
+          "page": 17,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 3340,
+          "words": 473,
+          "requires_review": false,
+          "processing_seconds": 2.4284
+        },
+        {
+          "page": 18,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 3202,
+          "words": 486,
+          "requires_review": false,
+          "processing_seconds": 0.0524
+        },
+        {
+          "page": 19,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 2845,
+          "words": 410,
+          "requires_review": false,
+          "processing_seconds": 1.1252
+        },
+        {
+          "page": 20,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 3060,
+          "words": 436,
+          "requires_review": false,
+          "processing_seconds": 0.1514
+        },
+        {
+          "page": 21,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 3805,
+          "words": 525,
+          "requires_review": false,
+          "processing_seconds": 0.0545
+        },
+        {
+          "page": 22,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 2973,
+          "words": 449,
+          "requires_review": false,
+          "processing_seconds": 0.5924
+        },
+        {
+          "page": 23,
+          "manually_verified": false,
+          "status": "extracted",
+          "extraction_method": "native",
+          "characters": 557,
+          "words": 79,
+          "requires_review": false,
+          "processing_seconds": 0.0213
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+# Single-binary Loki with local filesystem storage.
+auth_enabled: false
+
+server:
+  http_listen_port: 3100
+  log_level: warn
+
+common:
+  instance_addr: 127.0.0.1
+  path_prefix: /loki
+  storage:
+    filesystem:
+      chunks_directory: /loki/chunks
+      rules_directory: /loki/rules
+  replication_factor: 1
+  ring:
+    kvstore:
+      store: inmemory
+
+schema_config:
+  configs:
+    - from: "2024-01-01"
+      store: tsdb
+      object_store: filesystem
+      schema: v13
+      index:
+        prefix: index_
+        period: 24h
+
+# Above this share of the disk Loki rejects every new log line while still
+# reporting ready. The default, 0.90, was crossed on the development laptop.
+ingester:
+  wal:
+    disk_full_threshold: 0.95
+
+limits_config:
+  retention_period: 168h # 7 days
+
+# The compactor is what actually deletes logs older than retention_period.
+compactor:
+  working_directory: /loki/compactor
+  retention_enabled: true
+  delete_request_store: filesystem
+
+query_range:
+  results_cache:
+    cache:
+      embedded_cache:
+        enabled: true
+        max_size_mb: 20
+
+analytics:
+  reporting_enabled: false

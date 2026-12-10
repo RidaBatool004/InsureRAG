@@ -1,0 +1,30 @@
+{
+  "model": "BAAI/bge-small-en-v1.5",
+  "device": "cpu",
+  "dimensions": 384,
+  "maximum_sequence_length": 512,
+  "model_loading_seconds": 1945.1589301150007,
+  "document_embedding_seconds": 16.48243029599962,
+  "query_embedding_seconds": 0.6424990810000963,
+  "document_count": 4,
+  "query": "Which insurance protects my car?",
+  "rankings": [
+    {
+      "text": "Motor insurance protects insured vehicles.",
+      "similarity": 0.7969416379928589
+    },
+    {
+      "text": "Home insurance protects residential property.",
+      "similarity": 0.7318748831748962
+    },
+    {
+      "text": "Travel insurance covers certain risks during a journey.",
+      "similarity": 0.6772562265396118
+    },
+    {
+      "text": "Bananas are a type of fruit.",
+      "similarity": 0.38352683186531067
+    }
+  ],
+  "test_passed": true
+}

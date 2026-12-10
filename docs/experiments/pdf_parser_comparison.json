@@ -1,0 +1,825 @@
+[
+  {
+    "filename": "Domestic-Air-Travel-Policy-Wording.pdf",
+    "pymupdf": {
+      "total_pages": 19,
+      "total_characters": 38898,
+      "potential_ocr_pages": [],
+      "elapsed_seconds": 0.8576,
+      "pages": [
+        {
+          "page": 1,
+          "characters": 1324,
+          "image_count": 2,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 2,
+          "characters": 1358,
+          "image_count": 2,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 3,
+          "characters": 1550,
+          "image_count": 2,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 4,
+          "characters": 1738,
+          "image_count": 2,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 5,
+          "characters": 2990,
+          "image_count": 2,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 6,
+          "characters": 2654,
+          "image_count": 2,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 7,
+          "characters": 1692,
+          "image_count": 2,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 8,
+          "characters": 2470,
+          "image_count": 2,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 9,
+          "characters": 1808,
+          "image_count": 2,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 10,
+          "characters": 2693,
+          "image_count": 2,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 11,
+          "characters": 3006,
+          "image_count": 2,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 12,
+          "characters": 2430,
+          "image_count": 2,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 13,
+          "characters": 1826,
+          "image_count": 2,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 14,
+          "characters": 1407,
+          "image_count": 2,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 15,
+          "characters": 916,
+          "image_count": 2,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 16,
+          "characters": 2040,
+          "image_count": 3,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 17,
+          "characters": 1581,
+          "image_count": 2,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 18,
+          "characters": 2670,
+          "image_count": 2,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 19,
+          "characters": 2745,
+          "image_count": 2,
+          "needs_ocr_review": false
+        }
+      ]
+    },
+    "pdfplumber": {
+      "total_pages": 19,
+      "total_characters": 28162,
+      "potential_ocr_pages": [],
+      "elapsed_seconds": 6.1582,
+      "pages": [
+        {
+          "page": 1,
+          "characters": 1133,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 2,
+          "characters": 1156,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 3,
+          "characters": 1341,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 4,
+          "characters": 1166,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 5,
+          "characters": 2400,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 6,
+          "characters": 2178,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 7,
+          "characters": 1385,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 8,
+          "characters": 1975,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 9,
+          "characters": 1503,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 10,
+          "characters": 2085,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 11,
+          "characters": 2400,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 12,
+          "characters": 2074,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 13,
+          "characters": 1450,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 14,
+          "characters": 1034,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 15,
+          "characters": 679,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 16,
+          "characters": 1373,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 17,
+          "characters": 1145,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 18,
+          "characters": 759,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 19,
+          "characters": 926,
+          "needs_ocr_review": false
+        }
+      ]
+    }
+  },
+  {
+    "filename": "Home-Insurance-Policy-Wording.pdf",
+    "pymupdf": {
+      "total_pages": 14,
+      "total_characters": 0,
+      "potential_ocr_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "elapsed_seconds": 0.0481,
+      "pages": [
+        {
+          "page": 1,
+          "characters": 0,
+          "image_count": 1,
+          "needs_ocr_review": true
+        },
+        {
+          "page": 2,
+          "characters": 0,
+          "image_count": 1,
+          "needs_ocr_review": true
+        },
+        {
+          "page": 3,
+          "characters": 0,
+          "image_count": 1,
+          "needs_ocr_review": true
+        },
+        {
+          "page": 4,
+          "characters": 0,
+          "image_count": 1,
+          "needs_ocr_review": true
+        },
+        {
+          "page": 5,
+          "characters": 0,
+          "image_count": 1,
+          "needs_ocr_review": true
+        },
+        {
+          "page": 6,
+          "characters": 0,
+          "image_count": 1,
+          "needs_ocr_review": true
+        },
+        {
+          "page": 7,
+          "characters": 0,
+          "image_count": 1,
+          "needs_ocr_review": true
+        },
+        {
+          "page": 8,
+          "characters": 0,
+          "image_count": 1,
+          "needs_ocr_review": true
+        },
+        {
+          "page": 9,
+          "characters": 0,
+          "image_count": 1,
+          "needs_ocr_review": true
+        },
+        {
+          "page": 10,
+          "characters": 0,
+          "image_count": 1,
+          "needs_ocr_review": true
+        },
+        {
+          "page": 11,
+          "characters": 0,
+          "image_count": 1,
+          "needs_ocr_review": true
+        },
+        {
+          "page": 12,
+          "characters": 0,
+          "image_count": 1,
+          "needs_ocr_review": true
+        },
+        {
+          "page": 13,
+          "characters": 0,
+          "image_count": 1,
+          "needs_ocr_review": true
+        },
+        {
+          "page": 14,
+          "characters": 0,
+          "image_count": 1,
+          "needs_ocr_review": true
+        }
+      ]
+    },
+    "pdfplumber": {
+      "total_pages": 14,
+      "total_characters": 0,
+      "potential_ocr_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "elapsed_seconds": 0.043,
+      "pages": [
+        {
+          "page": 1,
+          "characters": 0,
+          "needs_ocr_review": true
+        },
+        {
+          "page": 2,
+          "characters": 0,
+          "needs_ocr_review": true
+        },
+        {
+          "page": 3,
+          "characters": 0,
+          "needs_ocr_review": true
+        },
+        {
+          "page": 4,
+          "characters": 0,
+          "needs_ocr_review": true
+        },
+        {
+          "page": 5,
+          "characters": 0,
+          "needs_ocr_review": true
+        },
+        {
+          "page": 6,
+          "characters": 0,
+          "needs_ocr_review": true
+        },
+        {
+          "page": 7,
+          "characters": 0,
+          "needs_ocr_review": true
+        },
+        {
+          "page": 8,
+          "characters": 0,
+          "needs_ocr_review": true
+        },
+        {
+          "page": 9,
+          "characters": 0,
+          "needs_ocr_review": true
+        },
+        {
+          "page": 10,
+          "characters": 0,
+          "needs_ocr_review": true
+        },
+        {
+          "page": 11,
+          "characters": 0,
+          "needs_ocr_review": true
+        },
+        {
+          "page": 12,
+          "characters": 0,
+          "needs_ocr_review": true
+        },
+        {
+          "page": 13,
+          "characters": 0,
+          "needs_ocr_review": true
+        },
+        {
+          "page": 14,
+          "characters": 0,
+          "needs_ocr_review": true
+        }
+      ]
+    }
+  },
+  {
+    "filename": "Motor-Insurance-Policy-Wording.pdf",
+    "pymupdf": {
+      "total_pages": 3,
+      "total_characters": 0,
+      "potential_ocr_pages": [
+        1,
+        2,
+        3
+      ],
+      "elapsed_seconds": 0.0139,
+      "pages": [
+        {
+          "page": 1,
+          "characters": 0,
+          "image_count": 1,
+          "needs_ocr_review": true
+        },
+        {
+          "page": 2,
+          "characters": 0,
+          "image_count": 1,
+          "needs_ocr_review": true
+        },
+        {
+          "page": 3,
+          "characters": 0,
+          "image_count": 1,
+          "needs_ocr_review": true
+        }
+      ]
+    },
+    "pdfplumber": {
+      "total_pages": 3,
+      "total_characters": 0,
+      "potential_ocr_pages": [
+        1,
+        2,
+        3
+      ],
+      "elapsed_seconds": 0.0091,
+      "pages": [
+        {
+          "page": 1,
+          "characters": 0,
+          "needs_ocr_review": true
+        },
+        {
+          "page": 2,
+          "characters": 0,
+          "needs_ocr_review": true
+        },
+        {
+          "page": 3,
+          "characters": 0,
+          "needs_ocr_review": true
+        }
+      ]
+    }
+  },
+  {
+    "filename": "Personal-Accident-Insurance-Policy-Wording.pdf",
+    "pymupdf": {
+      "total_pages": 3,
+      "total_characters": 0,
+      "potential_ocr_pages": [
+        1,
+        2,
+        3
+      ],
+      "elapsed_seconds": 0.0066,
+      "pages": [
+        {
+          "page": 1,
+          "characters": 0,
+          "image_count": 1,
+          "needs_ocr_review": true
+        },
+        {
+          "page": 2,
+          "characters": 0,
+          "image_count": 1,
+          "needs_ocr_review": true
+        },
+        {
+          "page": 3,
+          "characters": 0,
+          "image_count": 1,
+          "needs_ocr_review": true
+        }
+      ]
+    },
+    "pdfplumber": {
+      "total_pages": 3,
+      "total_characters": 0,
+      "potential_ocr_pages": [
+        1,
+        2,
+        3
+      ],
+      "elapsed_seconds": 0.0094,
+      "pages": [
+        {
+          "page": 1,
+          "characters": 0,
+          "needs_ocr_review": true
+        },
+        {
+          "page": 2,
+          "characters": 0,
+          "needs_ocr_review": true
+        },
+        {
+          "page": 3,
+          "characters": 0,
+          "needs_ocr_review": true
+        }
+      ]
+    }
+  },
+  {
+    "filename": "Policy-Wording-ScheduleEx.-Countries.pdf",
+    "pymupdf": {
+      "total_pages": 23,
+      "total_characters": 63328,
+      "potential_ocr_pages": [],
+      "elapsed_seconds": 0.6953,
+      "pages": [
+        {
+          "page": 1,
+          "characters": 2147,
+          "image_count": 2,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 2,
+          "characters": 3129,
+          "image_count": 2,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 3,
+          "characters": 3065,
+          "image_count": 2,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 4,
+          "characters": 2987,
+          "image_count": 2,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 5,
+          "characters": 3097,
+          "image_count": 2,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 6,
+          "characters": 3341,
+          "image_count": 2,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 7,
+          "characters": 2976,
+          "image_count": 4,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 8,
+          "characters": 1985,
+          "image_count": 3,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 9,
+          "characters": 1870,
+          "image_count": 2,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 10,
+          "characters": 3106,
+          "image_count": 2,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 11,
+          "characters": 3230,
+          "image_count": 2,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 12,
+          "characters": 2941,
+          "image_count": 2,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 13,
+          "characters": 2789,
+          "image_count": 2,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 14,
+          "characters": 1943,
+          "image_count": 4,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 15,
+          "characters": 1878,
+          "image_count": 2,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 16,
+          "characters": 3062,
+          "image_count": 2,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 17,
+          "characters": 3340,
+          "image_count": 2,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 18,
+          "characters": 3202,
+          "image_count": 2,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 19,
+          "characters": 2845,
+          "image_count": 2,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 20,
+          "characters": 3060,
+          "image_count": 2,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 21,
+          "characters": 3805,
+          "image_count": 2,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 22,
+          "characters": 2973,
+          "image_count": 2,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 23,
+          "characters": 557,
+          "image_count": 2,
+          "needs_ocr_review": false
+        }
+      ]
+    },
+    "pdfplumber": {
+      "total_pages": 23,
+      "total_characters": 47533,
+      "potential_ocr_pages": [],
+      "elapsed_seconds": 9.8375,
+      "pages": [
+        {
+          "page": 1,
+          "characters": 1819,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 2,
+          "characters": 2655,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 3,
+          "characters": 2506,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 4,
+          "characters": 2301,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 5,
+          "characters": 2407,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 6,
+          "characters": 2827,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 7,
+          "characters": 2365,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 8,
+          "characters": 845,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 9,
+          "characters": 874,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 10,
+          "characters": 2367,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 11,
+          "characters": 2549,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 12,
+          "characters": 2343,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 13,
+          "characters": 2177,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 14,
+          "characters": 897,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 15,
+          "characters": 858,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 16,
+          "characters": 1984,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 17,
+          "characters": 2536,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 18,
+          "characters": 2610,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 19,
+          "characters": 2261,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 20,
+          "characters": 2408,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 21,
+          "characters": 2950,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 22,
+          "characters": 2547,
+          "needs_ocr_review": false
+        },
+        {
+          "page": 23,
+          "characters": 447,
+          "needs_ocr_review": false
+        }
+      ]
+    }
+  }
+]

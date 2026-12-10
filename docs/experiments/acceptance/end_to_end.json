@@ -1,0 +1,107 @@
+{
+  "timestamp": "2026-12-10T09:08:22.845511+00:00",
+  "total_tests": 9,
+  "passed": 9,
+  "failed": 0,
+  "results": [
+    {
+      "test": "frontend",
+      "status": "PASS",
+      "http_status": 200
+    },
+    {
+      "test": "invalid_pdf",
+      "status": "PASS",
+      "http_status": 400,
+      "body": {
+        "detail": "Invalid PDF"
+      }
+    },
+    {
+      "test": "duplicate_pdf",
+      "status": "PASS",
+      "http_status": 200,
+      "body": {
+        "request_id": "d5c6fb83-d5d1-448a-a90b-c605ba082cc6",
+        "document_id": "domestic_travel",
+        "filename": "Domestic-Air-Travel-Policy-Wording.pdf",
+        "status": "duplicate",
+        "pages": 19,
+        "chunks_indexed": 0,
+        "latency_ms": 713.5446920001414,
+        "pages_requiring_review": [
+          4
+        ]
+      }
+    },
+    {
+      "test": "general",
+      "status": "PASS",
+      "answer": "The maximum duration of a covered international trip is 62 days, or 92 days if the policy specifies that limit.",
+      "abstained": false,
+      "citations": [
+        "international_travel p.2",
+        "international_travel p.2",
+        "international_travel p.1"
+      ],
+      "retrieved": 7,
+      "latency_ms": 2184
+    },
+    {
+      "test": "exclusion",
+      "status": "PASS",
+      "answer": "The policy excludes coverage for death or bodily injury that arise from the following general circumstances:\n1. Intentional self\u2011injury, suicide or attempted suicide.\n2. War, invasion, acts of foreign enemy, hostilities, civil war, mutiny, rebellion, revolution, insurrection, strike, civil commotion, or any military or usurped power.\n3. The insured being under the influence of intoxicating liquor, drugs, venereal disease, insanity, or suffering complications related to child birth, pregnancy, abortion or miscarriage.\n4. Engagement in flying or air travel of any kind (except as a passenger in a fully licensed passenger\u2011carrying aircraft or helicopter, and not as a crew member or for trade/technical operation), or in sports and activities such as polo, steeplechasing, professional football, mountaineering that requires ropes or guides, winter sports, riding or driving in any kind of race speed or during test or practice thereof, or the occupational use of power\u2011driven woodworking machinery.",
+      "abstained": false,
+      "citations": [
+        "personal_accident p.2"
+      ],
+      "retrieved": 8,
+      "latency_ms": 2236
+    },
+    {
+      "test": "table",
+      "status": "PASS",
+      "answer": "In the Motor-Insurance-Policy-Wording, a vehicle aged 25 to 36 months is subject to a depreciation rate of 30%.",
+      "abstained": false,
+      "citations": [
+        "motor p.3",
+        "motor p.3"
+      ],
+      "retrieved": 6,
+      "latency_ms": 1416
+    },
+    {
+      "test": "comparison",
+      "status": "PASS",
+      "answer": "In the Domestic Air\u2011Travel policy, a loss of an arm is treated as a limb loss under the accidental\u2011death compensation schedule: loss of an arm above the elbow pays 50\u202f% of the accidental\u2011death sum insured, while loss below the elbow pays 45\u202f% of the same sum. In the International Travel policy, the same injuries fall under permanent total disability. The indemnity percentages are higher: 60\u202f% of the sum insured for an amputation below the elbow, 65\u202f% for an amputation at or above the elbow, and a special 100\u202f% indemnity for amputation from the humerus articulation. Therefore, for both above\u2011elbow and below\u2011elbow losses, the International Travel policy provides a higher percentage of the sum insured than the Domestic Air\u2011Travel policy.",
+      "abstained": false,
+      "citations": [
+        "domestic_travel p.4",
+        "domestic_travel p.4",
+        "international_travel p.9",
+        "international_travel p.15",
+        "international_travel p.9"
+      ],
+      "retrieved": 10,
+      "latency_ms": 2032
+    },
+    {
+      "test": "unanswerable",
+      "status": "PASS",
+      "answer": "The available insurance policies do not provide sufficient information to answer this question.",
+      "abstained": true,
+      "citations": [],
+      "retrieved": 7,
+      "latency_ms": 1975
+    },
+    {
+      "test": "irrelevant",
+      "status": "PASS",
+      "answer": "The available insurance policies do not provide sufficient information to answer this question.",
+      "abstained": true,
+      "citations": [],
+      "retrieved": 5,
+      "latency_ms": 1472
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+replicas,users,status,request_count,failure_count,requests_per_second,average_response_time_ms,median_response_time_ms,p95_response_time_ms,p99_response_time_ms,error_rate_percent
+1,1,executed,4,0,0.03418357383980688,2729.0406239999356,2900.0,3300.0,3300.0,0.0
+1,3,executed,10,1,0.06688201625255523,11046.401970499755,4100.0,40928.0,40928.0,10.0

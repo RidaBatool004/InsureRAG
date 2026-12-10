@@ -1,0 +1,35 @@
+0.8173073 Motor-Insurance-Policy-Wording.pdf 3 Depreciation clause — applicable on all replacements 
+ Source page(s): [3]
+Policy: Motor-Insurance-Policy-Wording.pdf
+Benefit: Depreciation clause — applicable on all replacements
+Age of vehicle: 25-36 Months
+Depreciation: 30% 
+
+0.7914952 Motor-Insurance-Policy-Wording.pdf 3 Depreciation clause — applicable on all replacements 
+ Source page(s): [3]
+Policy: Motor-Insurance-Policy-Wording.pdf
+Benefit: Depreciation clause — applicable on all replacements
+Age of vehicle: 13-24 Months
+Depreciation: 20% 
+
+0.7808256 Motor-Insurance-Policy-Wording.pdf 3 Depreciation clause — applicable on all replacements 
+ Source page(s): [3]
+Policy: Motor-Insurance-Policy-Wording.pdf
+Benefit: Depreciation clause — applicable on all replacements
+Age of vehicle: 7-12 Months
+Depreciation: 10% 
+
+0.77975434 Motor-Insurance-Policy-Wording.pdf 3 Depreciation clause — applicable on all replacements 
+ Source page(s): [3]
+Policy: Motor-Insurance-Policy-Wording.pdf
+Benefit: Depreciation clause — applicable on all replacements
+Age of vehicle: Older than 60 Months
+Depreciation: 60% 
+
+0.77842915 Motor-Insurance-Policy-Wording.pdf 3 Depreciation clause — applicable on all replacements 
+ Source page(s): [3]
+Policy: Motor-Insurance-Policy-Wording.pdf
+Benefit: Depreciation clause — applicable on all replacements
+Age of vehicle: 0-6 Months
+Depreciation: 5% 
+

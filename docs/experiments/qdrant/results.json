@@ -1,0 +1,91 @@
+{
+  "run_at": "2026-12-10T08:52:14.337712+00:00",
+  "image": "qdrant/qdrant:v1.15.5",
+  "production_single_node": {
+    "volume": "insurerag_qdrant_data -> /qdrant/storage",
+    "before_restart": {
+      "points": 279,
+      "sample_ids": [
+        "0121daae-31dc-5507-99f6-7d0fdcde1938",
+        "019175f3-dd30-502a-bb4e-3574c68c3a97",
+        "01962eba-fe73-5bd2-ab24-202525d36d95"
+      ],
+      "params": {
+        "vectors": {
+          "size": 384,
+          "distance": "Cosine"
+        },
+        "shard_number": 1,
+        "replication_factor": 1,
+        "write_consistency_factor": 1,
+        "on_disk_payload": true
+      }
+    },
+    "after_restart": {
+      "points": 279,
+      "sample_ids": [
+        "0121daae-31dc-5507-99f6-7d0fdcde1938",
+        "019175f3-dd30-502a-bb4e-3574c68c3a97",
+        "01962eba-fe73-5bd2-ab24-202525d36d95"
+      ],
+      "params": {
+        "vectors": {
+          "size": 384,
+          "distance": "Cosine"
+        },
+        "shard_number": 1,
+        "replication_factor": 1,
+        "write_consistency_factor": 1,
+        "on_disk_payload": true
+      }
+    },
+    "persisted": true
+  },
+  "temporary_two_node_cluster": {
+    "peers": 2,
+    "placement": {
+      "shard_count": 2,
+      "local": [
+        {
+          "shard_id": 0,
+          "state": "Active"
+        },
+        {
+          "shard_id": 1,
+          "state": "Active"
+        }
+      ],
+      "remote": [
+        {
+          "shard_id": 0,
+          "state": "Active"
+        },
+        {
+          "shard_id": 1,
+          "state": "Active"
+        }
+      ]
+    },
+    "with_both_nodes": {
+      "count": 200,
+      "top_ids": [
+        129,
+        190,
+        104,
+        124,
+        77
+      ]
+    },
+    "with_second_node_stopped": {
+      "count": 200,
+      "top_ids": [
+        129,
+        190,
+        104,
+        124,
+        77
+      ]
+    },
+    "reads_survived_node_loss": true
+  }
+}

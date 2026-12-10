@@ -1,0 +1,48 @@
+{
+  "dataset_name": "UBL Insurance Policy Wordings",
+  "dataset_version": "v1",
+  "total_documents": 5,
+  "total_pages": 62,
+  "documents": [
+    {
+      "document_id": "domestic_travel",
+      "filename": "Domestic-Air-Travel-Policy-Wording.pdf",
+      "sha256": "ffd2300510b35d5319e5068ecda52235fd7380798acb733bbfdd1dc22ee48fee",
+      "page_count": 19,
+      "size_bytes": 2213572,
+      "source_page": "https://ublinsurers.com/media/policy-wordings"
+    },
+    {
+      "document_id": "home",
+      "filename": "Home-Insurance-Policy-Wording.pdf",
+      "sha256": "0a6ed46413cd66aadcdbce10afa3723d33f41214ccefd980ed85aa925cb6526f",
+      "page_count": 14,
+      "size_bytes": 24260247,
+      "source_page": "https://ublinsurers.com/media/policy-wordings"
+    },
+    {
+      "document_id": "motor",
+      "filename": "Motor-Insurance-Policy-Wording.pdf",
+      "sha256": "da54e6665189550573bcc3d3d2d41ed83d731b8e79f5bf431ce81ab8e48ab857",
+      "page_count": 3,
+      "size_bytes": 7719826,
+      "source_page": "https://ublinsurers.com/media/policy-wordings"
+    },
+    {
+      "document_id": "personal_accident",
+      "filename": "Personal-Accident-Insurance-Policy-Wording.pdf",
+      "sha256": "0efbe0c0d2d79b27879fa59a52fe0df603073b43eacad8f2a920a474f39bbfa6",
+      "page_count": 3,
+      "size_bytes": 3283935,
+      "source_page": "https://ublinsurers.com/media/policy-wordings"
+    },
+    {
+      "document_id": "international_travel",
+      "filename": "Policy-Wording-ScheduleEx.-Countries.pdf",
+      "sha256": "c5e8cdb4e80cf2679c22b4ed116972c768977e13f952cad0448ed332ce0b94f5",
+      "page_count": 23,
+      "size_bytes": 2251294,
+      "source_page": "https://ublinsurers.com/media/policy-wordings"
+    }
+  ]
+}

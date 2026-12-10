@@ -1,0 +1,788 @@
+{
+  "tables": [
+    {
+      "filename": "Domestic-Air-Travel-Policy-Wording.pdf",
+      "sha256": "ffd2300510b35d5319e5068ecda52235fd7380798acb733bbfdd1dc22ee48fee",
+      "page": 4,
+      "table_id": "Domestic-Air-Travel-Policy-Wording-p4-1",
+      "section": "Accidental death compensation schedule",
+      "headers": [
+        "Contingency",
+        "Percentage of accidental death sum insured payable"
+      ],
+      "rows": [
+        [
+          "1. Accidental Death",
+          "100%"
+        ],
+        [
+          "2. Loss of two limbs or both eyes or one Limb and one eye",
+          "100%"
+        ],
+        [
+          "3. Loss of speech and hearing (both ears)",
+          "100%"
+        ],
+        [
+          "4. Loss of speech",
+          "50%"
+        ],
+        [
+          "3. Loss of arm above the elbow",
+          "50%"
+        ],
+        [
+          "4. Loss of arm below the elbow",
+          "45%"
+        ],
+        [
+          "5. Permanent total deafness (both ears)",
+          "50%"
+        ],
+        [
+          "6. Permanent total deafness (one ear)",
+          "25%"
+        ],
+        [
+          "7. Loss of one eye",
+          "50%"
+        ],
+        [
+          "8. Loss of thumb",
+          "17.5%"
+        ],
+        [
+          "9. Loss of index finger",
+          "7.5%"
+        ],
+        [
+          "10. Loss of any other finger",
+          "5%"
+        ],
+        [
+          "11. Loss of leg above knee",
+          "50%"
+        ],
+        [
+          "12. Loss of leg below knee",
+          "35%"
+        ],
+        [
+          "13. Loss of great toe",
+          "5%"
+        ],
+        [
+          "14. Loss of any other toe",
+          "3%"
+        ],
+        [
+          "15. Other permanent total disablement",
+          "5%"
+        ]
+      ],
+      "extraction_method": "pymupdf_lines",
+      "bbox": [
+        45,
+        412,
+        430,
+        691
+      ],
+      "manually_verified": false
+    },
+    {
+      "filename": "Policy-Wording-ScheduleEx.-Countries.pdf",
+      "sha256": "c5e8cdb4e80cf2679c22b4ed116972c768977e13f952cad0448ed332ce0b94f5",
+      "page": 3,
+      "table_id": "Policy-Wording-ScheduleEx.-Countries-p3-2",
+      "section": "Additional COVID-19 medical expense premium",
+      "headers": [
+        "Duration as printed",
+        "USD 25,000 limit premium (PKR)",
+        "USD 50,000 limit premium (PKR)",
+        "USD 100,000 limit premium (PKR)"
+      ],
+      "rows": [
+        [
+          "7",
+          "705.00",
+          "987.00",
+          "1,128.00"
+        ],
+        [
+          "14",
+          "1,409.25",
+          "1,973.25",
+          "2,255.25"
+        ],
+        [
+          "21",
+          "2,114.25",
+          "2,960.25",
+          "3,383.25"
+        ],
+        [
+          "1 month",
+          "3,121.50",
+          "4,369.50",
+          "4,994.25"
+        ],
+        [
+          "2 month",
+          "6,242.25",
+          "8,739.75",
+          "9,987.75"
+        ],
+        [
+          "3 month",
+          "9,263.25",
+          "12,968.25",
+          "14,820.75"
+        ]
+      ],
+      "extraction_method": "pymupdf_lines_normalized",
+      "bbox": [
+        87,
+        143,
+        506,
+        314
+      ],
+      "manually_verified": true
+    },
+    {
+      "filename": "Policy-Wording-ScheduleEx.-Countries.pdf",
+      "sha256": "c5e8cdb4e80cf2679c22b4ed116972c768977e13f952cad0448ed332ce0b94f5",
+      "page": 7,
+      "table_id": "Policy-Wording-ScheduleEx.-Countries-p7-3",
+      "section": "Permanent total disability due to accident (Common Carrier)",
+      "headers": [
+        "Injury category",
+        "Injury",
+        "Indemnity percentage"
+      ],
+      "rows": [
+        [
+          "Head and nervous system",
+          "Complete mental derangement",
+          "100%"
+        ],
+        [
+          "Head and nervous system",
+          "Maximum expression of epilepsy",
+          "60%"
+        ],
+        [
+          "Head and nervous system",
+          "Total blindness",
+          "100%"
+        ],
+        [
+          "Head and nervous system",
+          "Loss of one eye or the sight thereof, where the other had previously been lost",
+          "70%"
+        ]
+      ],
+      "extraction_method": "layout_blocks",
+      "bbox": null,
+      "manually_verified": false,
+      "source_pages": [
+        7,
+        8
+      ]
+    },
+    {
+      "filename": "Policy-Wording-ScheduleEx.-Countries.pdf",
+      "sha256": "c5e8cdb4e80cf2679c22b4ed116972c768977e13f952cad0448ed332ce0b94f5",
+      "page": 8,
+      "table_id": "Policy-Wording-ScheduleEx.-Countries-p8-4",
+      "section": "Permanent total disability due to accident (Common Carrier)",
+      "headers": [
+        "Injury category",
+        "Injury",
+        "Indemnity percentage"
+      ],
+      "rows": [
+        [
+          "Head and nervous system",
+          "Operated bilateral traumatic cataract",
+          "20%"
+        ],
+        [
+          "Head and nervous system",
+          "Operated unilateral traumatic cataract",
+          "10%"
+        ],
+        [
+          "Head and nervous system",
+          "Total deafness",
+          "50%"
+        ],
+        [
+          "Head and nervous system",
+          "Total deafness in one ear, having previously lost hearing in the other",
+          "30%"
+        ],
+        [
+          "Head and nervous system",
+          "Total deafness in one ear",
+          "15%"
+        ],
+        [
+          "Head and nervous system",
+          "Total loss of sense of smell or taste",
+          "5%"
+        ],
+        [
+          "Head and nervous system",
+          "Total mutism with impossibility of emitting coherent sounds",
+          "70%"
+        ],
+        [
+          "Head and nervous system",
+          "Ablation of the lower jaw",
+          "30%"
+        ],
+        [
+          "Head and nervous system",
+          "Grave disorders in the articulations of both jawbones",
+          "15%"
+        ],
+        [
+          "Spine",
+          "Paraplegia",
+          "100%"
+        ],
+        [
+          "Spine",
+          "Quadriplegia",
+          "100%"
+        ],
+        [
+          "Spine",
+          "Mobility limitations as a result of vertebral fractures, without neurological complications or grave deformations of the spine: 3 per cent for each vertebra affected, up to a maximum of",
+          "20%"
+        ],
+        [
+          "Spine",
+          "Barré-Lieou syndrome",
+          "10%"
+        ],
+        [
+          "Thorax and Abdomen",
+          "Loss of a lung or a reduction to 50 per cent of lung capacity",
+          "20%"
+        ],
+        [
+          "Thorax and Abdomen",
+          "Nephrectomy",
+          "10%"
+        ],
+        [
+          "Thorax and Abdomen",
+          "Enterostomy",
+          "20%"
+        ],
+        [
+          "Thorax and Abdomen",
+          "Splenectomy",
+          "5%"
+        ]
+      ],
+      "extraction_method": "layout_blocks",
+      "bbox": null,
+      "manually_verified": false
+    },
+    {
+      "filename": "Policy-Wording-ScheduleEx.-Countries.pdf",
+      "sha256": "c5e8cdb4e80cf2679c22b4ed116972c768977e13f952cad0448ed332ce0b94f5",
+      "page": 9,
+      "table_id": "Policy-Wording-ScheduleEx.-Countries-p9-5",
+      "section": "Permanent total disability due to accident (Common Carrier)",
+      "headers": [
+        "Injury category",
+        "Injury",
+        "Indemnity percentage"
+      ],
+      "rows": [
+        [
+          "Upper Limbs",
+          "Amputation of an arm from the articulation of the humerus",
+          "100%"
+        ],
+        [
+          "Upper Limbs",
+          "Amputation of an arm at the level of, or above, the elbow",
+          "65%"
+        ],
+        [
+          "Upper Limbs",
+          "Amputation of an arm below the elbow",
+          "60%"
+        ],
+        [
+          "Upper Limbs",
+          "Amputation of a hand at the level of, or below,the wrist",
+          "55%"
+        ],
+        [
+          "Upper Limbs",
+          "Amputation of four fingers of a hand",
+          "50%"
+        ],
+        [
+          "Upper Limbs",
+          "Amputation of a thumb",
+          "20%"
+        ],
+        [
+          "Upper Limbs",
+          "Total amputation of an index finger or twojoints thereof",
+          "15%"
+        ],
+        [
+          "Upper Limbs",
+          "Total amputation of any other finger or twojoints thereof",
+          "5%"
+        ],
+        [
+          "Upper Limbs",
+          "Total loss of movement of a shoulder",
+          "25%"
+        ],
+        [
+          "Upper Limbs",
+          "Total loss of movement of an elbow",
+          "20%"
+        ],
+        [
+          "Upper Limbs",
+          "Total paralysis of the radial, cubital or median nerve",
+          "25%"
+        ],
+        [
+          "Upper Limbs",
+          "Total loss of movement of a wrist",
+          "20%"
+        ],
+        [
+          "Pelvis and Lower Limbs",
+          "Total loss of movement of a hip",
+          "20%"
+        ],
+        [
+          "Pelvis and Lower Limbs",
+          "Amputation of a leg above the knee",
+          "60%"
+        ],
+        [
+          "Pelvis and Lower Limbs",
+          "Amputation of a leg, while conserving the knee",
+          "55%"
+        ],
+        [
+          "Pelvis and Lower Limbs",
+          "Amputation of a foot",
+          "50%"
+        ],
+        [
+          "Pelvis and Lower Limbs",
+          "Partial amputation of a foot, while conservingthe heel",
+          "20%"
+        ],
+        [
+          "Pelvis and Lower Limbs",
+          "Amputation of a big toe",
+          "10%"
+        ],
+        [
+          "Pelvis and Lower Limbs",
+          "Amputation of any other toe",
+          "5%"
+        ],
+        [
+          "Pelvis and Lower Limbs",
+          "Shortening of a leg by 5 cm or more",
+          "10%"
+        ],
+        [
+          "Pelvis and Lower Limbs",
+          "Total paralysis of the external popliteal sciatic nerve",
+          "15%"
+        ]
+      ],
+      "extraction_method": "layout_blocks",
+      "bbox": null,
+      "manually_verified": false
+    },
+    {
+      "filename": "Policy-Wording-ScheduleEx.-Countries.pdf",
+      "sha256": "c5e8cdb4e80cf2679c22b4ed116972c768977e13f952cad0448ed332ce0b94f5",
+      "page": 10,
+      "table_id": "Policy-Wording-ScheduleEx.-Countries-p10-6",
+      "section": "Permanent total disability due to accident (Common Carrier)",
+      "headers": [
+        "Injury category",
+        "Injury",
+        "Indemnity percentage"
+      ],
+      "rows": [
+        [
+          "Pelvis and Lower Limbs",
+          "Total loss of movement of a knee",
+          "20%"
+        ],
+        [
+          "Pelvis and Lower Limbs",
+          "Total loss of movement of an ankle",
+          "1%"
+        ],
+        [
+          "Pelvis and Lower Limbs",
+          "Serious walking difficulties subsequent to the fracture of one of the heel Bones",
+          "10%"
+        ]
+      ],
+      "extraction_method": "layout_blocks",
+      "bbox": null,
+      "manually_verified": false
+    },
+    {
+      "filename": "Policy-Wording-ScheduleEx.-Countries.pdf",
+      "sha256": "c5e8cdb4e80cf2679c22b4ed116972c768977e13f952cad0448ed332ce0b94f5",
+      "page": 14,
+      "table_id": "Policy-Wording-ScheduleEx.-Countries-p14-7",
+      "section": "24-hour Personal Accident — Permanent Disablement",
+      "headers": [
+        "Injury category",
+        "Injury",
+        "Indemnity percentage"
+      ],
+      "rows": [
+        [
+          "Head and nervous system",
+          "Complete mental derangement",
+          "100%"
+        ],
+        [
+          "Head and nervous system",
+          "Maximum expression of epilepsy",
+          "60%"
+        ],
+        [
+          "Head and nervous system",
+          "Total blindness",
+          "100%"
+        ],
+        [
+          "Head and nervous system",
+          "Loss of one eye or the sight thereof, where the other had previously been lost",
+          "70%"
+        ],
+        [
+          "Head and nervous system",
+          "Loss of one eye, while conserving the other, or reduction of binocularvision to 50%",
+          "25%"
+        ],
+        [
+          "Head and nervous system",
+          "Operated bilateral traumatic cataract",
+          "20%"
+        ],
+        [
+          "Head and nervous system",
+          "Operated unilateral traumatic cataract",
+          "10%"
+        ],
+        [
+          "Head and nervous system",
+          "Total deafness",
+          "50%"
+        ],
+        [
+          "Head and nervous system",
+          "Total deafness in one ear, having previously lost hearing inthe other",
+          "30%"
+        ],
+        [
+          "Head and nervous system",
+          "Total deafness in one ear",
+          "15%"
+        ],
+        [
+          "Head and nervous system",
+          "Total loss of sense of smell or taste",
+          "5%"
+        ],
+        [
+          "Head and nervous system",
+          "Total mutism with impossibility of emitting coherent sounds",
+          "70%"
+        ],
+        [
+          "Head and nervous system",
+          "Ablation of the lower jaw",
+          "30%"
+        ],
+        [
+          "Head and nervous system",
+          "Grave disorders in the articulations of both jawbones",
+          "15%"
+        ],
+        [
+          "Spine",
+          "Paraplegia",
+          "100%"
+        ],
+        [
+          "Spine",
+          "Quadriplegia",
+          "100%"
+        ],
+        [
+          "Spine",
+          "Mobility limitations as a result of vertebral fractures, without neurological complications or grave deformations of the spine: 3 per cent for each vertebra affected, up to a maximum of",
+          "20%"
+        ],
+        [
+          "Spine",
+          "Barré-Lieou syndrome",
+          "10%"
+        ]
+      ],
+      "extraction_method": "layout_blocks",
+      "bbox": null,
+      "manually_verified": false
+    },
+    {
+      "filename": "Policy-Wording-ScheduleEx.-Countries.pdf",
+      "sha256": "c5e8cdb4e80cf2679c22b4ed116972c768977e13f952cad0448ed332ce0b94f5",
+      "page": 15,
+      "table_id": "Policy-Wording-ScheduleEx.-Countries-p15-8",
+      "section": "24-hour Personal Accident — Permanent Disablement",
+      "headers": [
+        "Injury category",
+        "Injury",
+        "Indemnity percentage"
+      ],
+      "rows": [
+        [
+          "Thorax and Abdomen",
+          "Loss of a lung or a reduction to 50 per cent oflung capacity",
+          "20%"
+        ],
+        [
+          "Thorax and Abdomen",
+          "Nephrectomy",
+          "10%"
+        ],
+        [
+          "Thorax and Abdomen",
+          "Enterostomy",
+          "20%"
+        ],
+        [
+          "Thorax and Abdomen",
+          "Splenectomy",
+          "5%"
+        ],
+        [
+          "Upper Limbs",
+          "Amputation of an arm from the articulation of the humerus",
+          "100%"
+        ],
+        [
+          "Upper Limbs",
+          "Amputation of an arm at the level of, or above, the elbow",
+          "65%"
+        ],
+        [
+          "Upper Limbs",
+          "Amputation of an arm below the elbow",
+          "60%"
+        ],
+        [
+          "Upper Limbs",
+          "Amputation of a hand at the level of, or below, the wrist",
+          "55%"
+        ],
+        [
+          "Upper Limbs",
+          "Amputation of four fingers of a hand",
+          "50%"
+        ],
+        [
+          "Upper Limbs",
+          "Amputation of a thumb",
+          "20%"
+        ],
+        [
+          "Upper Limbs",
+          "Total amputation of an index finger or twojoints thereof",
+          "15%"
+        ],
+        [
+          "Upper Limbs",
+          "Total amputation of any other finger or twojoints thereof",
+          "5%"
+        ],
+        [
+          "Upper Limbs",
+          "Total loss of movement of a shoulder",
+          "25%"
+        ],
+        [
+          "Upper Limbs",
+          "Total loss of movement of an elbow",
+          "20%"
+        ],
+        [
+          "Upper Limbs",
+          "Total paralysis of the radial, cubital or median nerve",
+          "25%"
+        ],
+        [
+          "Upper Limbs",
+          "Total loss of movement of a wrist",
+          "20%"
+        ],
+        [
+          "Pelvis and Lower Limbs",
+          "Total loss of movement of a hip",
+          "20%"
+        ],
+        [
+          "Pelvis and Lower Limbs",
+          "Amputation of a leg above the knee",
+          "60%"
+        ],
+        [
+          "Pelvis and Lower Limbs",
+          "Amputation of a leg, while conserving the knee",
+          "55%"
+        ],
+        [
+          "Pelvis and Lower Limbs",
+          "Amputation of a foot",
+          "50%"
+        ],
+        [
+          "Pelvis and Lower Limbs",
+          "Partial amputation of a foot, while conservingthe heel",
+          "20%"
+        ]
+      ],
+      "extraction_method": "layout_blocks",
+      "bbox": null,
+      "manually_verified": false
+    },
+    {
+      "filename": "Policy-Wording-ScheduleEx.-Countries.pdf",
+      "sha256": "c5e8cdb4e80cf2679c22b4ed116972c768977e13f952cad0448ed332ce0b94f5",
+      "page": 16,
+      "table_id": "Policy-Wording-ScheduleEx.-Countries-p16-9",
+      "section": "24-hour Personal Accident — Permanent Disablement",
+      "headers": [
+        "Injury category",
+        "Injury",
+        "Indemnity percentage"
+      ],
+      "rows": [
+        [
+          "Pelvis and Lower Limbs",
+          "Amputation of a big toe",
+          "10%"
+        ],
+        [
+          "Pelvis and Lower Limbs",
+          "Amputation of any other toe",
+          "5%"
+        ],
+        [
+          "Pelvis and Lower Limbs",
+          "Shortening of a leg by 5 cm or more",
+          "10%"
+        ],
+        [
+          "Pelvis and Lower Limbs",
+          "Total paralysis of the external popliteal sciatic nerve",
+          "15%"
+        ],
+        [
+          "Pelvis and Lower Limbs",
+          "Total loss of movement of a knee",
+          "20%"
+        ],
+        [
+          "Pelvis and Lower Limbs",
+          "Total loss of movement of an ankle",
+          "15%"
+        ],
+        [
+          "Pelvis and Lower Limbs",
+          "Serious walking difficulties subsequent to the fracture of one of theheel Bones",
+          "10%"
+        ]
+      ],
+      "extraction_method": "layout_blocks",
+      "bbox": null,
+      "manually_verified": false
+    },
+    {
+      "filename": "Motor-Insurance-Policy-Wording.pdf",
+      "sha256": "da54e6665189550573bcc3d3d2d41ed83d731b8e79f5bf431ce81ab8e48ab857",
+      "page": 3,
+      "table_id": "Motor-Insurance-Policy-Wording-p3-10",
+      "section": "Depreciation clause — applicable on all replacements",
+      "headers": [
+        "Age of vehicle",
+        "Depreciation"
+      ],
+      "rows": [
+        [
+          "0-6 Months",
+          "5%"
+        ],
+        [
+          "7-12 Months",
+          "10%"
+        ],
+        [
+          "13-24 Months",
+          "20%"
+        ],
+        [
+          "25-36 Months",
+          "30%"
+        ],
+        [
+          "37-48 Months",
+          "40%"
+        ],
+        [
+          "49-60 Months",
+          "50%"
+        ],
+        [
+          "Older than 60 Months",
+          "60%"
+        ]
+      ],
+      "extraction_method": "manual_visual_transcription",
+      "bbox": null,
+      "manually_verified": true
+    }
+  ],
+  "issues": [
+    {
+      "page": 8,
+      "section": "Permanent total disability due to accident (Common Carrier)",
+      "text": "Loss of one eye, while conserving the other, or reduction of binocular vision 50%",
+      "reason": "No separate indemnity amount in extracted block; review original. Do not infer from another schedule."
+    },
+    {
+      "page": 8,
+      "section": "Common Carrier",
+      "text": "Nephrectomy",
+      "reason": "Header overlays row in rendered PDF; parsed text may show 10 but do not claim visually verified."
+    }
+  ]
+}

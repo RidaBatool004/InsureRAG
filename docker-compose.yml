@@ -1,0 +1,4 @@
+include:
+  - docker-compose.application.yml
+  - docker-compose.data.yml
+  - docker-compose.monitoring.yml

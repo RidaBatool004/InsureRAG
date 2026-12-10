@@ -1,0 +1,551 @@
+{
+  "instance_metric_deltas": {
+    "gateway_requests_by_instance": {
+      "gateway-86bcd59bc6-h68jt": 13.0,
+      "gateway-86bcd59bc6-rtl6f": 15.0
+    },
+    "gateway_requests": 28.0,
+    "gateway_abstentions": 2.0,
+    "gateway_mean_latency_ms": 2.9308521791660627,
+    "generation_requests_by_mode": {
+      "mock": 28.0,
+      "real": 0
+    },
+    "generation_mean_latency_ms": 0.17723546625347808,
+    "llm_input_tokens": 0.0,
+    "llm_output_tokens": 0.0,
+    "process_cpu_percent": {
+      "gateway": 0.4633834888039659,
+      "generation": 0.21514233408756064
+    },
+    "process_resident_memory_mb": {
+      "gateway": 115.71875,
+      "generation": 49.81640625
+    }
+  },
+  "resource_source": "kubectl top (Metrics Server)",
+  "resource_summary": {
+    "gateway": {
+      "samples": 5,
+      "mean_cpu_percent": 4.32,
+      "peak_cpu_percent": 19.4,
+      "mean_memory_mb": 108.2,
+      "peak_memory_mb": 109.0
+    },
+    "generation": {
+      "samples": 5,
+      "mean_cpu_percent": 0.26,
+      "peak_cpu_percent": 0.3,
+      "mean_memory_mb": 47.8,
+      "peak_memory_mb": 48.0
+    }
+  },
+  "resource_samples": [
+    {
+      "elapsed_seconds": 10.0,
+      "instances": {
+        "gateway-86bcd59bc6-h68jt": {
+          "cpu_percent": 0.2,
+          "memory_mb": 52.0
+        },
+        "gateway-86bcd59bc6-rtl6f": {
+          "cpu_percent": 19.2,
+          "memory_mb": 56.0
+        },
+        "generation-6d464b874c-62bzx": {
+          "cpu_percent": 0.2,
+          "memory_mb": 48.0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 21.6,
+      "instances": {
+        "gateway-86bcd59bc6-h68jt": {
+          "cpu_percent": 0.2,
+          "memory_mb": 52.0
+        },
+        "gateway-86bcd59bc6-rtl6f": {
+          "cpu_percent": 0.3,
+          "memory_mb": 55.0
+        },
+        "generation-6d464b874c-62bzx": {
+          "cpu_percent": 0.2,
+          "memory_mb": 48.0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 33.1,
+      "instances": {
+        "gateway-86bcd59bc6-h68jt": {
+          "cpu_percent": 0.3,
+          "memory_mb": 53.0
+        },
+        "gateway-86bcd59bc6-rtl6f": {
+          "cpu_percent": 0.3,
+          "memory_mb": 56.0
+        },
+        "generation-6d464b874c-62bzx": {
+          "cpu_percent": 0.3,
+          "memory_mb": 48.0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 43.4,
+      "instances": {
+        "gateway-86bcd59bc6-h68jt": {
+          "cpu_percent": 0.3,
+          "memory_mb": 53.0
+        },
+        "gateway-86bcd59bc6-rtl6f": {
+          "cpu_percent": 0.3,
+          "memory_mb": 56.0
+        },
+        "generation-6d464b874c-62bzx": {
+          "cpu_percent": 0.3,
+          "memory_mb": 48.0
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 53.6,
+      "instances": {
+        "gateway-86bcd59bc6-h68jt": {
+          "cpu_percent": 0.2,
+          "memory_mb": 53.0
+        },
+        "gateway-86bcd59bc6-rtl6f": {
+          "cpu_percent": 0.3,
+          "memory_mb": 55.0
+        },
+        "generation-6d464b874c-62bzx": {
+          "cpu_percent": 0.3,
+          "memory_mb": 47.0
+        }
+      }
+    }
+  ],
+  "resource_sample_error": null,
+  "prometheus": {
+    "available": false,
+    "reason": "Prometheus only scrapes the Docker Compose services; Kubernetes values come from each pod's /metrics endpoint"
+  },
+  "raw_snapshots": {
+    "before": {
+      "gateway": {
+        "gateway-86bcd59bc6-h68jt": [
+          {
+            "name": "process_virtual_memory_bytes",
+            "labels": {},
+            "value": 382619648.0
+          },
+          {
+            "name": "process_resident_memory_bytes",
+            "labels": {},
+            "value": 55844864.0
+          },
+          {
+            "name": "process_start_time_seconds",
+            "labels": {},
+            "value": 1796654801.28
+          },
+          {
+            "name": "process_cpu_seconds_total",
+            "labels": {},
+            "value": 4.760000000000001
+          },
+          {
+            "name": "process_open_fds",
+            "labels": {},
+            "value": 17.0
+          },
+          {
+            "name": "process_max_fds",
+            "labels": {},
+            "value": 2147483584.0
+          },
+          {
+            "name": "rag_gateway_requests_total",
+            "labels": {
+              "mode": "mock",
+              "status": "success"
+            },
+            "value": 368.0
+          },
+          {
+            "name": "rag_query_duration_seconds_count",
+            "labels": {},
+            "value": 368.0
+          },
+          {
+            "name": "rag_query_duration_seconds_sum",
+            "labels": {},
+            "value": 1.0858376200631028
+          },
+          {
+            "name": "rag_retrieved_chunks_count",
+            "labels": {},
+            "value": 368.0
+          },
+          {
+            "name": "rag_retrieved_chunks_sum",
+            "labels": {},
+            "value": 486.0
+          },
+          {
+            "name": "rag_gateway_abstentions_total",
+            "labels": {},
+            "value": 52.0
+          }
+        ],
+        "gateway-86bcd59bc6-rtl6f": [
+          {
+            "name": "process_virtual_memory_bytes",
+            "labels": {},
+            "value": 315510784.0
+          },
+          {
+            "name": "process_resident_memory_bytes",
+            "labels": {},
+            "value": 68546560.0
+          },
+          {
+            "name": "process_start_time_seconds",
+            "labels": {},
+            "value": 1796655339.45
+          },
+          {
+            "name": "process_cpu_seconds_total",
+            "labels": {},
+            "value": 2.82
+          },
+          {
+            "name": "process_open_fds",
+            "labels": {},
+            "value": 17.0
+          },
+          {
+            "name": "process_max_fds",
+            "labels": {},
+            "value": 2147483584.0
+          },
+          {
+            "name": "rag_gateway_requests_total",
+            "labels": {
+              "mode": "mock",
+              "status": "success"
+            },
+            "value": 1.0
+          },
+          {
+            "name": "rag_query_duration_seconds_count",
+            "labels": {},
+            "value": 1.0
+          },
+          {
+            "name": "rag_query_duration_seconds_sum",
+            "labels": {},
+            "value": 0.0036716790054924786
+          },
+          {
+            "name": "rag_retrieved_chunks_count",
+            "labels": {},
+            "value": 1.0
+          },
+          {
+            "name": "rag_retrieved_chunks_sum",
+            "labels": {},
+            "value": 1.0
+          },
+          {
+            "name": "rag_gateway_abstentions_total",
+            "labels": {},
+            "value": 0.0
+          }
+        ]
+      },
+      "generation": {
+        "generation-6d464b874c-62bzx": [
+          {
+            "name": "process_virtual_memory_bytes",
+            "labels": {},
+            "value": 177766400.0
+          },
+          {
+            "name": "process_resident_memory_bytes",
+            "labels": {},
+            "value": 52236288.0
+          },
+          {
+            "name": "process_start_time_seconds",
+            "labels": {},
+            "value": 1796509721.16
+          },
+          {
+            "name": "process_cpu_seconds_total",
+            "labels": {},
+            "value": 46.9
+          },
+          {
+            "name": "process_open_fds",
+            "labels": {},
+            "value": 18.0
+          },
+          {
+            "name": "process_max_fds",
+            "labels": {},
+            "value": 2147483584.0
+          },
+          {
+            "name": "rag_generation_requests_total",
+            "labels": {
+              "mode": "mock",
+              "status": "success"
+            },
+            "value": 408.0
+          },
+          {
+            "name": "rag_generation_duration_seconds_count",
+            "labels": {},
+            "value": 408.0
+          },
+          {
+            "name": "rag_generation_duration_seconds_sum",
+            "labels": {},
+            "value": 0.07511815804173239
+          },
+          {
+            "name": "rag_llm_tokens_total",
+            "labels": {
+              "direction": "input",
+              "model": "openai/gpt-oss-20b"
+            },
+            "value": 0.0
+          },
+          {
+            "name": "rag_llm_tokens_total",
+            "labels": {
+              "direction": "output",
+              "model": "openai/gpt-oss-20b"
+            },
+            "value": 0.0
+          },
+          {
+            "name": "rag_generation_abstentions_total",
+            "labels": {},
+            "value": 53.0
+          }
+        ]
+      }
+    },
+    "after": {
+      "gateway": {
+        "gateway-86bcd59bc6-h68jt": [
+          {
+            "name": "process_virtual_memory_bytes",
+            "labels": {},
+            "value": 382619648.0
+          },
+          {
+            "name": "process_resident_memory_bytes",
+            "labels": {},
+            "value": 55844864.0
+          },
+          {
+            "name": "process_start_time_seconds",
+            "labels": {},
+            "value": 1796654801.28
+          },
+          {
+            "name": "process_cpu_seconds_total",
+            "labels": {},
+            "value": 4.8999999999999995
+          },
+          {
+            "name": "process_open_fds",
+            "labels": {},
+            "value": 17.0
+          },
+          {
+            "name": "process_max_fds",
+            "labels": {},
+            "value": 2147483584.0
+          },
+          {
+            "name": "rag_gateway_requests_total",
+            "labels": {
+              "mode": "mock",
+              "status": "success"
+            },
+            "value": 381.0
+          },
+          {
+            "name": "rag_query_duration_seconds_count",
+            "labels": {},
+            "value": 381.0
+          },
+          {
+            "name": "rag_query_duration_seconds_sum",
+            "labels": {},
+            "value": 1.123119057068834
+          },
+          {
+            "name": "rag_retrieved_chunks_count",
+            "labels": {},
+            "value": 381.0
+          },
+          {
+            "name": "rag_retrieved_chunks_sum",
+            "labels": {},
+            "value": 506.0
+          },
+          {
+            "name": "rag_gateway_abstentions_total",
+            "labels": {},
+            "value": 53.0
+          }
+        ],
+        "gateway-86bcd59bc6-rtl6f": [
+          {
+            "name": "process_virtual_memory_bytes",
+            "labels": {},
+            "value": 382619648.0
+          },
+          {
+            "name": "process_resident_memory_bytes",
+            "labels": {},
+            "value": 65495040.0
+          },
+          {
+            "name": "process_start_time_seconds",
+            "labels": {},
+            "value": 1796655339.45
+          },
+          {
+            "name": "process_cpu_seconds_total",
+            "labels": {},
+            "value": 2.96
+          },
+          {
+            "name": "process_open_fds",
+            "labels": {},
+            "value": 17.0
+          },
+          {
+            "name": "process_max_fds",
+            "labels": {},
+            "value": 2147483584.0
+          },
+          {
+            "name": "rag_gateway_requests_total",
+            "labels": {
+              "mode": "mock",
+              "status": "success"
+            },
+            "value": 16.0
+          },
+          {
+            "name": "rag_query_duration_seconds_count",
+            "labels": {},
+            "value": 16.0
+          },
+          {
+            "name": "rag_query_duration_seconds_sum",
+            "labels": {},
+            "value": 0.048454103016410954
+          },
+          {
+            "name": "rag_retrieved_chunks_count",
+            "labels": {},
+            "value": 16.0
+          },
+          {
+            "name": "rag_retrieved_chunks_sum",
+            "labels": {},
+            "value": 19.0
+          },
+          {
+            "name": "rag_gateway_abstentions_total",
+            "labels": {},
+            "value": 1.0
+          }
+        ]
+      },
+      "generation": {
+        "generation-6d464b874c-62bzx": [
+          {
+            "name": "process_virtual_memory_bytes",
+            "labels": {},
+            "value": 177766400.0
+          },
+          {
+            "name": "process_resident_memory_bytes",
+            "labels": {},
+            "value": 52236288.0
+          },
+          {
+            "name": "process_start_time_seconds",
+            "labels": {},
+            "value": 1796509721.16
+          },
+          {
+            "name": "process_cpu_seconds_total",
+            "labels": {},
+            "value": 47.03
+          },
+          {
+            "name": "process_open_fds",
+            "labels": {},
+            "value": 18.0
+          },
+          {
+            "name": "process_max_fds",
+            "labels": {},
+            "value": 2147483584.0
+          },
+          {
+            "name": "rag_generation_requests_total",
+            "labels": {
+              "mode": "mock",
+              "status": "success"
+            },
+            "value": 436.0
+          },
+          {
+            "name": "rag_generation_duration_seconds_count",
+            "labels": {},
+            "value": 436.0
+          },
+          {
+            "name": "rag_generation_duration_seconds_sum",
+            "labels": {},
+            "value": 0.08008075109682977
+          },
+          {
+            "name": "rag_llm_tokens_total",
+            "labels": {
+              "direction": "input",
+              "model": "openai/gpt-oss-20b"
+            },
+            "value": 0.0
+          },
+          {
+            "name": "rag_llm_tokens_total",
+            "labels": {
+              "direction": "output",
+              "model": "openai/gpt-oss-20b"
+            },
+            "value": 0.0
+          },
+          {
+            "name": "rag_generation_abstentions_total",
+            "labels": {},
+            "value": 55.0
+          }
+        ]
+      }
+    }
+  }
+}
