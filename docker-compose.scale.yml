@@ -1,0 +1,46 @@
+# Horizontal scaling of the stateless services behind a load balancer.
+# Use together with the three base files (not docker-compose.yml, whose
+# `include` cannot be overridden):
+#
+#   QUERY_EMBEDDING_REPLICAS=2 docker compose \
+#     -f docker-compose.application.yml -f docker-compose.data.yml \
+#     -f docker-compose.monitoring.yml -f docker-compose.scale.yml up -d
+#
+# The application is then at http://localhost:8080 and the load balancer
+# statistics at http://localhost:8404/stats. Qdrant is stateful and is never
+# replicated here. See docs/load-testing.md.
+
+services:
+  lb:
+    image: haproxy:3.2-alpine
+    volumes:
+      - ./infrastructure/loadbalancer/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    ports:
+      - "127.0.0.1:8080:8000"
+      - "127.0.0.1:8404:8404"
+    mem_limit: 128m
+    restart: unless-stopped
+
+  gateway:
+    ports: !reset []
+    environment:
+      QUERY_EMBEDDING_URL: http://lb:8005
+      RETRIEVAL_URL: http://lb:8003
+      GENERATION_URL: http://lb:8004
+    deploy:
+      replicas: ${GATEWAY_REPLICAS:-1}
+
+  generation:
+    ports: !reset []
+    deploy:
+      replicas: ${GENERATION_REPLICAS:-1}
+
+  query-embedding:
+    ports: !reset []
+    deploy:
+      replicas: ${QUERY_EMBEDDING_REPLICAS:-1}
+
+  retrieval:
+    ports: !reset []
+    deploy:
+      replicas: ${RETRIEVAL_REPLICAS:-1}

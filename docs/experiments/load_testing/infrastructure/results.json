@@ -1,0 +1,1432 @@
+{
+  "runs": [
+    {
+      "replicas": 1,
+      "users": 1,
+      "status": "executed",
+      "finished_at": "2026-12-10T07:16:42.776037+00:00",
+      "elapsed_s": 45.6,
+      "request_count": 22,
+      "failure_count": 0,
+      "requests_per_second": 0.5022099052161931,
+      "average_response_time_ms": 130.03429386369382,
+      "median_response_time_ms": 130.0,
+      "p95_response_time_ms": 190.0,
+      "error_rate_percent": 0.0,
+      "p99_response_time_ms": 197.0,
+      "requests_by_replica": {
+        "gateway": {
+          "gateway1": 22
+        },
+        "query-embedding": {
+          "query-embedding1": 27
+        },
+        "retrieval": {
+          "retrieval1": 27
+        },
+        "generation": {
+          "generation1": 27
+        }
+      },
+      "resources": {
+        "alloy": {
+          "cpu_percent_mean": 1.0,
+          "memory_mib_max": 85.2
+        },
+        "dev-control": {
+          "cpu_percent_mean": 21.6,
+          "memory_mib_max": 797.3
+        },
+        "document-embedding": {
+          "cpu_percent_mean": 8.6,
+          "memory_mib_max": 83.1
+        },
+        "gateway": {
+          "cpu_percent_mean": 3.1,
+          "memory_mib_max": 54.6
+        },
+        "generation": {
+          "cpu_percent_mean": 1.7,
+          "memory_mib_max": 49.7
+        },
+        "grafana": {
+          "cpu_percent_mean": 1.4,
+          "memory_mib_max": 240.4
+        },
+        "ingestion": {
+          "cpu_percent_mean": 1.6,
+          "memory_mib_max": 21.1
+        },
+        "lb": {
+          "cpu_percent_mean": 0.3,
+          "memory_mib_max": 20.9
+        },
+        "loki": {
+          "cpu_percent_mean": 1.2,
+          "memory_mib_max": 73.5
+        },
+        "prometheus": {
+          "cpu_percent_mean": 0.6,
+          "memory_mib_max": 47.8
+        },
+        "qdrant": {
+          "cpu_percent_mean": 1.3,
+          "memory_mib_max": 74.0
+        },
+        "query-embedding": {
+          "cpu_percent_mean": 4.4,
+          "memory_mib_max": 427.2
+        },
+        "retrieval": {
+          "cpu_percent_mean": 2.5,
+          "memory_mib_max": 92.4
+        }
+      },
+      "service_latency_ms": {
+        "query-embedding": 51.0,
+        "retrieval": 74.8,
+        "generation": 0.2
+      }
+    },
+    {
+      "replicas": 1,
+      "users": 10,
+      "status": "executed",
+      "finished_at": "2026-12-10T07:17:46.463976+00:00",
+      "elapsed_s": 45.6,
+      "request_count": 208,
+      "failure_count": 0,
+      "requests_per_second": 4.64510285776125,
+      "average_response_time_ms": 130.9173914182443,
+      "median_response_time_ms": 120.0,
+      "p95_response_time_ms": 200.0,
+      "error_rate_percent": 0.0,
+      "p99_response_time_ms": 210.0,
+      "requests_by_replica": {
+        "gateway": {
+          "gateway1": 208
+        },
+        "query-embedding": {
+          "query-embedding1": 212
+        },
+        "retrieval": {
+          "retrieval1": 212
+        },
+        "generation": {
+          "generation1": 212
+        }
+      },
+      "resources": {
+        "alloy": {
+          "cpu_percent_mean": 2.4,
+          "memory_mib_max": 86.4
+        },
+        "dev-control": {
+          "cpu_percent_mean": 20.9,
+          "memory_mib_max": 797.9
+        },
+        "document-embedding": {
+          "cpu_percent_mean": 0.3,
+          "memory_mib_max": 83.6
+        },
+        "gateway": {
+          "cpu_percent_mean": 5.8,
+          "memory_mib_max": 54.9
+        },
+        "generation": {
+          "cpu_percent_mean": 2.3,
+          "memory_mib_max": 49.4
+        },
+        "grafana": {
+          "cpu_percent_mean": 2.3,
+          "memory_mib_max": 240.9
+        },
+        "ingestion": {
+          "cpu_percent_mean": 1.7,
+          "memory_mib_max": 21.4
+        },
+        "lb": {
+          "cpu_percent_mean": 1.0,
+          "memory_mib_max": 21.8
+        },
+        "loki": {
+          "cpu_percent_mean": 1.3,
+          "memory_mib_max": 81.9
+        },
+        "prometheus": {
+          "cpu_percent_mean": 0.5,
+          "memory_mib_max": 47.8
+        },
+        "qdrant": {
+          "cpu_percent_mean": 8.4,
+          "memory_mib_max": 80.5
+        },
+        "query-embedding": {
+          "cpu_percent_mean": 40.1,
+          "memory_mib_max": 450.5
+        },
+        "retrieval": {
+          "cpu_percent_mean": 15.0,
+          "memory_mib_max": 95.2
+        }
+      },
+      "service_latency_ms": {
+        "query-embedding": 51.1,
+        "retrieval": 60.3,
+        "generation": 0.2
+      }
+    },
+    {
+      "replicas": 1,
+      "users": 25,
+      "status": "executed",
+      "finished_at": "2026-12-10T07:18:50.296825+00:00",
+      "elapsed_s": 45.7,
+      "request_count": 506,
+      "failure_count": 0,
+      "requests_per_second": 11.273277466513886,
+      "average_response_time_ms": 167.7168667667967,
+      "median_response_time_ms": 160.0,
+      "p95_response_time_ms": 300.0,
+      "error_rate_percent": 0.0,
+      "p99_response_time_ms": 380.0,
+      "requests_by_replica": {
+        "gateway": {
+          "gateway1": 506
+        },
+        "query-embedding": {
+          "query-embedding1": 510
+        },
+        "retrieval": {
+          "retrieval1": 510
+        },
+        "generation": {
+          "generation1": 510
+        }
+      },
+      "resources": {
+        "alloy": {
+          "cpu_percent_mean": 4.9,
+          "memory_mib_max": 89.8
+        },
+        "dev-control": {
+          "cpu_percent_mean": 20.3,
+          "memory_mib_max": 800.0
+        },
+        "document-embedding": {
+          "cpu_percent_mean": 2.5,
+          "memory_mib_max": 89.8
+        },
+        "gateway": {
+          "cpu_percent_mean": 13.7,
+          "memory_mib_max": 59.7
+        },
+        "generation": {
+          "cpu_percent_mean": 3.3,
+          "memory_mib_max": 50.5
+        },
+        "grafana": {
+          "cpu_percent_mean": 1.3,
+          "memory_mib_max": 247.7
+        },
+        "ingestion": {
+          "cpu_percent_mean": 1.6,
+          "memory_mib_max": 21.1
+        },
+        "lb": {
+          "cpu_percent_mean": 2.4,
+          "memory_mib_max": 22.4
+        },
+        "loki": {
+          "cpu_percent_mean": 1.7,
+          "memory_mib_max": 104.3
+        },
+        "prometheus": {
+          "cpu_percent_mean": 0.5,
+          "memory_mib_max": 49.0
+        },
+        "qdrant": {
+          "cpu_percent_mean": 20.8,
+          "memory_mib_max": 89.1
+        },
+        "query-embedding": {
+          "cpu_percent_mean": 106.8,
+          "memory_mib_max": 472.6
+        },
+        "retrieval": {
+          "cpu_percent_mean": 41.9,
+          "memory_mib_max": 99.3
+        }
+      },
+      "service_latency_ms": {
+        "query-embedding": 67.8,
+        "retrieval": 70.0,
+        "generation": 0.2
+      }
+    },
+    {
+      "replicas": 1,
+      "users": 50,
+      "status": "executed",
+      "finished_at": "2026-12-10T07:19:53.900912+00:00",
+      "elapsed_s": 46.1,
+      "request_count": 951,
+      "failure_count": 0,
+      "requests_per_second": 20.974444512452525,
+      "average_response_time_ms": 315.23860659622585,
+      "median_response_time_ms": 220.0,
+      "p95_response_time_ms": 840.0,
+      "error_rate_percent": 0.0,
+      "p99_response_time_ms": 960.0,
+      "requests_by_replica": {
+        "gateway": {
+          "gateway1": 951
+        },
+        "query-embedding": {
+          "query-embedding1": 955
+        },
+        "retrieval": {
+          "retrieval1": 955
+        },
+        "generation": {
+          "generation1": 955
+        }
+      },
+      "resources": {
+        "alloy": {
+          "cpu_percent_mean": 6.4,
+          "memory_mib_max": 91.4
+        },
+        "dev-control": {
+          "cpu_percent_mean": 19.2,
+          "memory_mib_max": 795.3
+        },
+        "document-embedding": {
+          "cpu_percent_mean": 3.3,
+          "memory_mib_max": 89.3
+        },
+        "gateway": {
+          "cpu_percent_mean": 18.5,
+          "memory_mib_max": 65.1
+        },
+        "generation": {
+          "cpu_percent_mean": 5.9,
+          "memory_mib_max": 50.5
+        },
+        "grafana": {
+          "cpu_percent_mean": 1.2,
+          "memory_mib_max": 250.3
+        },
+        "ingestion": {
+          "cpu_percent_mean": 0.4,
+          "memory_mib_max": 21.1
+        },
+        "lb": {
+          "cpu_percent_mean": 3.5,
+          "memory_mib_max": 18.7
+        },
+        "loki": {
+          "cpu_percent_mean": 1.4,
+          "memory_mib_max": 115.7
+        },
+        "prometheus": {
+          "cpu_percent_mean": 0.5,
+          "memory_mib_max": 49.1
+        },
+        "qdrant": {
+          "cpu_percent_mean": 29.9,
+          "memory_mib_max": 90.8
+        },
+        "query-embedding": {
+          "cpu_percent_mean": 154.3,
+          "memory_mib_max": 543.0
+        },
+        "retrieval": {
+          "cpu_percent_mean": 66.4,
+          "memory_mib_max": 106.8
+        }
+      },
+      "service_latency_ms": {
+        "query-embedding": 177.2,
+        "retrieval": 61.9,
+        "generation": 0.2
+      }
+    },
+    {
+      "replicas": 1,
+      "users": 100,
+      "status": "executed",
+      "finished_at": "2026-12-10T07:20:57.555288+00:00",
+      "elapsed_s": 47.6,
+      "request_count": 1121,
+      "failure_count": 0,
+      "requests_per_second": 23.938166512258903,
+      "average_response_time_ms": 2003.3027449179428,
+      "median_response_time_ms": 2000.0,
+      "p95_response_time_ms": 3000.0,
+      "error_rate_percent": 0.0,
+      "p99_response_time_ms": 3700.0,
+      "requests_by_replica": {
+        "gateway": {
+          "gateway1": 1121
+        },
+        "query-embedding": {
+          "query-embedding1": 1125
+        },
+        "retrieval": {
+          "retrieval1": 1125
+        },
+        "generation": {
+          "generation1": 1125
+        }
+      },
+      "resources": {
+        "alloy": {
+          "cpu_percent_mean": 7.3,
+          "memory_mib_max": 92.4
+        },
+        "dev-control": {
+          "cpu_percent_mean": 16.5,
+          "memory_mib_max": 799.6
+        },
+        "document-embedding": {
+          "cpu_percent_mean": 1.4,
+          "memory_mib_max": 90.9
+        },
+        "gateway": {
+          "cpu_percent_mean": 26.1,
+          "memory_mib_max": 57.4
+        },
+        "generation": {
+          "cpu_percent_mean": 5.0,
+          "memory_mib_max": 59.6
+        },
+        "grafana": {
+          "cpu_percent_mean": 1.1,
+          "memory_mib_max": 261.5
+        },
+        "ingestion": {
+          "cpu_percent_mean": 0.1,
+          "memory_mib_max": 24.9
+        },
+        "lb": {
+          "cpu_percent_mean": 8.8,
+          "memory_mib_max": 20.6
+        },
+        "loki": {
+          "cpu_percent_mean": 1.3,
+          "memory_mib_max": 129.2
+        },
+        "prometheus": {
+          "cpu_percent_mean": 0.5,
+          "memory_mib_max": 47.1
+        },
+        "qdrant": {
+          "cpu_percent_mean": 34.2,
+          "memory_mib_max": 92.8
+        },
+        "query-embedding": {
+          "cpu_percent_mean": 163.3,
+          "memory_mib_max": 747.7
+        },
+        "retrieval": {
+          "cpu_percent_mean": 71.8,
+          "memory_mib_max": 99.1
+        }
+      },
+      "service_latency_ms": {
+        "query-embedding": 1603.7,
+        "retrieval": 57.3,
+        "generation": 0.2
+      }
+    },
+    {
+      "replicas": 2,
+      "users": 1,
+      "status": "executed",
+      "finished_at": "2026-12-10T07:22:50.842379+00:00",
+      "elapsed_s": 45.6,
+      "request_count": 21,
+      "failure_count": 0,
+      "requests_per_second": 0.4778753805292641,
+      "average_response_time_ms": 136.37609214289287,
+      "median_response_time_ms": 150.0,
+      "p95_response_time_ms": 190.0,
+      "error_rate_percent": 0.0,
+      "p99_response_time_ms": 210.0,
+      "requests_by_replica": {
+        "gateway": {
+          "gateway1": 10,
+          "gateway2": 11
+        },
+        "query-embedding": {
+          "query-embedding1": 14,
+          "query-embedding2": 15
+        },
+        "retrieval": {
+          "retrieval1": 15,
+          "retrieval2": 14
+        },
+        "generation": {
+          "generation1": 15,
+          "generation2": 14
+        }
+      },
+      "resources": {
+        "alloy": {
+          "cpu_percent_mean": 1.0,
+          "memory_mib_max": 92.3
+        },
+        "dev-control": {
+          "cpu_percent_mean": 22.1,
+          "memory_mib_max": 788.0
+        },
+        "document-embedding": {
+          "cpu_percent_mean": 6.4,
+          "memory_mib_max": 78.3
+        },
+        "gateway": {
+          "cpu_percent_mean": 3.6,
+          "memory_mib_max": 107.6
+        },
+        "generation": {
+          "cpu_percent_mean": 2.6,
+          "memory_mib_max": 96.4
+        },
+        "grafana": {
+          "cpu_percent_mean": 1.6,
+          "memory_mib_max": 256.8
+        },
+        "ingestion": {
+          "cpu_percent_mean": 1.8,
+          "memory_mib_max": 23.5
+        },
+        "lb": {
+          "cpu_percent_mean": 0.3,
+          "memory_mib_max": 19.1
+        },
+        "loki": {
+          "cpu_percent_mean": 1.1,
+          "memory_mib_max": 126.2
+        },
+        "prometheus": {
+          "cpu_percent_mean": 0.5,
+          "memory_mib_max": 51.3
+        },
+        "qdrant": {
+          "cpu_percent_mean": 1.0,
+          "memory_mib_max": 86.4
+        },
+        "query-embedding": {
+          "cpu_percent_mean": 1.3,
+          "memory_mib_max": 894.6
+        },
+        "retrieval": {
+          "cpu_percent_mean": 4.2,
+          "memory_mib_max": 190.9
+        }
+      },
+      "service_latency_ms": {
+        "query-embedding": 70.4,
+        "retrieval": 68.1,
+        "generation": 0.3
+      }
+    },
+    {
+      "replicas": 2,
+      "users": 10,
+      "status": "executed",
+      "finished_at": "2026-12-10T07:23:52.503419+00:00",
+      "elapsed_s": 45.6,
+      "request_count": 208,
+      "failure_count": 0,
+      "requests_per_second": 4.6476571220031735,
+      "average_response_time_ms": 134.55009312019246,
+      "median_response_time_ms": 120.0,
+      "p95_response_time_ms": 200.0,
+      "error_rate_percent": 0.0,
+      "p99_response_time_ms": 220.0,
+      "requests_by_replica": {
+        "gateway": {
+          "gateway1": 104,
+          "gateway2": 104
+        },
+        "query-embedding": {
+          "query-embedding1": 109,
+          "query-embedding2": 108
+        },
+        "retrieval": {
+          "retrieval1": 108,
+          "retrieval2": 109
+        },
+        "generation": {
+          "generation1": 108,
+          "generation2": 109
+        }
+      },
+      "resources": {
+        "alloy": {
+          "cpu_percent_mean": 2.7,
+          "memory_mib_max": 94.3
+        },
+        "dev-control": {
+          "cpu_percent_mean": 21.8,
+          "memory_mib_max": 790.3
+        },
+        "document-embedding": {
+          "cpu_percent_mean": 1.9,
+          "memory_mib_max": 75.0
+        },
+        "gateway": {
+          "cpu_percent_mean": 9.1,
+          "memory_mib_max": 107.3
+        },
+        "generation": {
+          "cpu_percent_mean": 4.1,
+          "memory_mib_max": 98.7
+        },
+        "grafana": {
+          "cpu_percent_mean": 1.3,
+          "memory_mib_max": 256.2
+        },
+        "ingestion": {
+          "cpu_percent_mean": 1.9,
+          "memory_mib_max": 22.1
+        },
+        "lb": {
+          "cpu_percent_mean": 1.4,
+          "memory_mib_max": 19.2
+        },
+        "loki": {
+          "cpu_percent_mean": 1.3,
+          "memory_mib_max": 121.0
+        },
+        "prometheus": {
+          "cpu_percent_mean": 0.6,
+          "memory_mib_max": 52.3
+        },
+        "qdrant": {
+          "cpu_percent_mean": 9.5,
+          "memory_mib_max": 88.9
+        },
+        "query-embedding": {
+          "cpu_percent_mean": 56.1,
+          "memory_mib_max": 885.6
+        },
+        "retrieval": {
+          "cpu_percent_mean": 21.1,
+          "memory_mib_max": 191.3
+        }
+      },
+      "service_latency_ms": {
+        "query-embedding": 51.5,
+        "retrieval": 64.2,
+        "generation": 0.2
+      }
+    },
+    {
+      "replicas": 2,
+      "users": 25,
+      "status": "executed",
+      "finished_at": "2026-12-10T07:24:54.347618+00:00",
+      "elapsed_s": 45.7,
+      "request_count": 501,
+      "failure_count": 0,
+      "requests_per_second": 11.152352941769633,
+      "average_response_time_ms": 151.48235697405494,
+      "median_response_time_ms": 140.0,
+      "p95_response_time_ms": 240.0,
+      "error_rate_percent": 0.0,
+      "p99_response_time_ms": 280.0,
+      "requests_by_replica": {
+        "gateway": {
+          "gateway1": 251,
+          "gateway2": 250
+        },
+        "query-embedding": {
+          "query-embedding1": 254,
+          "query-embedding2": 255
+        },
+        "retrieval": {
+          "retrieval1": 255,
+          "retrieval2": 254
+        },
+        "generation": {
+          "generation1": 255,
+          "generation2": 254
+        }
+      },
+      "resources": {
+        "alloy": {
+          "cpu_percent_mean": 5.0,
+          "memory_mib_max": 90.3
+        },
+        "dev-control": {
+          "cpu_percent_mean": 20.8,
+          "memory_mib_max": 776.9
+        },
+        "document-embedding": {
+          "cpu_percent_mean": 4.3,
+          "memory_mib_max": 76.2
+        },
+        "gateway": {
+          "cpu_percent_mean": 13.9,
+          "memory_mib_max": 111.3
+        },
+        "generation": {
+          "cpu_percent_mean": 5.3,
+          "memory_mib_max": 81.8
+        },
+        "grafana": {
+          "cpu_percent_mean": 1.3,
+          "memory_mib_max": 235.4
+        },
+        "ingestion": {
+          "cpu_percent_mean": 0.9,
+          "memory_mib_max": 21.5
+        },
+        "lb": {
+          "cpu_percent_mean": 2.6,
+          "memory_mib_max": 17.5
+        },
+        "loki": {
+          "cpu_percent_mean": 1.8,
+          "memory_mib_max": 114.7
+        },
+        "prometheus": {
+          "cpu_percent_mean": 0.6,
+          "memory_mib_max": 45.5
+        },
+        "qdrant": {
+          "cpu_percent_mean": 18.9,
+          "memory_mib_max": 83.1
+        },
+        "query-embedding": {
+          "cpu_percent_mean": 112.8,
+          "memory_mib_max": 875.3
+        },
+        "retrieval": {
+          "cpu_percent_mean": 45.7,
+          "memory_mib_max": 195.4
+        }
+      },
+      "service_latency_ms": {
+        "query-embedding": 57.1,
+        "retrieval": 70.5,
+        "generation": 0.2
+      }
+    },
+    {
+      "replicas": 2,
+      "users": 50,
+      "status": "executed",
+      "finished_at": "2026-12-10T07:25:56.047011+00:00",
+      "elapsed_s": 45.6,
+      "request_count": 996,
+      "failure_count": 0,
+      "requests_per_second": 22.214208707041905,
+      "average_response_time_ms": 179.4471192791034,
+      "median_response_time_ms": 160.0,
+      "p95_response_time_ms": 360.0,
+      "error_rate_percent": 0.0,
+      "p99_response_time_ms": 450.0,
+      "requests_by_replica": {
+        "gateway": {
+          "gateway1": 498,
+          "gateway2": 498
+        },
+        "query-embedding": {
+          "query-embedding1": 502,
+          "query-embedding2": 502
+        },
+        "retrieval": {
+          "retrieval1": 502,
+          "retrieval2": 502
+        },
+        "generation": {
+          "generation1": 502,
+          "generation2": 502
+        }
+      },
+      "resources": {
+        "alloy": {
+          "cpu_percent_mean": 8.5,
+          "memory_mib_max": 90.8
+        },
+        "dev-control": {
+          "cpu_percent_mean": 19.9,
+          "memory_mib_max": 779.5
+        },
+        "document-embedding": {
+          "cpu_percent_mean": 1.5,
+          "memory_mib_max": 76.7
+        },
+        "gateway": {
+          "cpu_percent_mean": 25.8,
+          "memory_mib_max": 106.1
+        },
+        "generation": {
+          "cpu_percent_mean": 5.9,
+          "memory_mib_max": 82.5
+        },
+        "grafana": {
+          "cpu_percent_mean": 1.4,
+          "memory_mib_max": 236.3
+        },
+        "ingestion": {
+          "cpu_percent_mean": 1.9,
+          "memory_mib_max": 17.7
+        },
+        "lb": {
+          "cpu_percent_mean": 4.8,
+          "memory_mib_max": 16.4
+        },
+        "loki": {
+          "cpu_percent_mean": 2.0,
+          "memory_mib_max": 130.8
+        },
+        "prometheus": {
+          "cpu_percent_mean": 0.6,
+          "memory_mib_max": 48.6
+        },
+        "qdrant": {
+          "cpu_percent_mean": 39.2,
+          "memory_mib_max": 88.3
+        },
+        "query-embedding": {
+          "cpu_percent_mean": 221.0,
+          "memory_mib_max": 898.5
+        },
+        "retrieval": {
+          "cpu_percent_mean": 84.5,
+          "memory_mib_max": 189.9
+        }
+      },
+      "service_latency_ms": {
+        "query-embedding": 75.8,
+        "retrieval": 67.6,
+        "generation": 0.2
+      }
+    },
+    {
+      "replicas": 2,
+      "users": 100,
+      "status": "executed",
+      "finished_at": "2026-12-10T07:27:00.680994+00:00",
+      "elapsed_s": 46.5,
+      "request_count": 1526,
+      "failure_count": 0,
+      "requests_per_second": 33.4107062355289,
+      "average_response_time_ms": 895.3472798106214,
+      "median_response_time_ms": 870.0,
+      "p95_response_time_ms": 1400.0,
+      "error_rate_percent": 0.0,
+      "p99_response_time_ms": 1600.0,
+      "requests_by_replica": {
+        "gateway": {
+          "gateway1": 763,
+          "gateway2": 763
+        },
+        "query-embedding": {
+          "query-embedding1": 767,
+          "query-embedding2": 767
+        },
+        "retrieval": {
+          "retrieval1": 767,
+          "retrieval2": 767
+        },
+        "generation": {
+          "generation1": 767,
+          "generation2": 767
+        }
+      },
+      "resources": {
+        "alloy": {
+          "cpu_percent_mean": 11.3,
+          "memory_mib_max": 92.5
+        },
+        "dev-control": {
+          "cpu_percent_mean": 19.8,
+          "memory_mib_max": 787.3
+        },
+        "document-embedding": {
+          "cpu_percent_mean": 7.5,
+          "memory_mib_max": 79.0
+        },
+        "gateway": {
+          "cpu_percent_mean": 39.0,
+          "memory_mib_max": 106.2
+        },
+        "generation": {
+          "cpu_percent_mean": 8.4,
+          "memory_mib_max": 75.4
+        },
+        "grafana": {
+          "cpu_percent_mean": 1.4,
+          "memory_mib_max": 236.6
+        },
+        "ingestion": {
+          "cpu_percent_mean": 1.7,
+          "memory_mib_max": 17.5
+        },
+        "lb": {
+          "cpu_percent_mean": 8.2,
+          "memory_mib_max": 15.8
+        },
+        "loki": {
+          "cpu_percent_mean": 2.1,
+          "memory_mib_max": 140.1
+        },
+        "prometheus": {
+          "cpu_percent_mean": 0.6,
+          "memory_mib_max": 49.1
+        },
+        "qdrant": {
+          "cpu_percent_mean": 53.6,
+          "memory_mib_max": 89.4
+        },
+        "query-embedding": {
+          "cpu_percent_mean": 294.5,
+          "memory_mib_max": 1132.4
+        },
+        "retrieval": {
+          "cpu_percent_mean": 122.7,
+          "memory_mib_max": 193.3
+        }
+      },
+      "service_latency_ms": {
+        "query-embedding": 801.7,
+        "retrieval": 66.1,
+        "generation": 0.2
+      }
+    },
+    {
+      "replicas": 4,
+      "users": 1,
+      "status": "executed",
+      "finished_at": "2026-12-10T07:28:49.340476+00:00",
+      "elapsed_s": 45.8,
+      "request_count": 23,
+      "failure_count": 0,
+      "requests_per_second": 0.5225140619200311,
+      "average_response_time_ms": 157.8922752607231,
+      "median_response_time_ms": 130.0,
+      "p95_response_time_ms": 270.0,
+      "error_rate_percent": 0.0,
+      "p99_response_time_ms": 440.0,
+      "requests_by_replica": {
+        "gateway": {
+          "gateway1": 5,
+          "gateway2": 6,
+          "gateway3": 6,
+          "gateway4": 6
+        },
+        "query-embedding": {
+          "query-embedding1": 10,
+          "query-embedding2": 10,
+          "query-embedding3": 10,
+          "query-embedding4": 10
+        },
+        "retrieval": {
+          "retrieval1": 10,
+          "retrieval2": 10,
+          "retrieval3": 10,
+          "retrieval4": 10
+        },
+        "generation": {
+          "generation1": 10,
+          "generation2": 10,
+          "generation3": 10,
+          "generation4": 10
+        }
+      },
+      "resources": {
+        "alloy": {
+          "cpu_percent_mean": 1.5,
+          "memory_mib_max": 87.8
+        },
+        "dev-control": {
+          "cpu_percent_mean": 20.7,
+          "memory_mib_max": 779.1
+        },
+        "document-embedding": {
+          "cpu_percent_mean": 1.7,
+          "memory_mib_max": 54.3
+        },
+        "gateway": {
+          "cpu_percent_mean": 8.6,
+          "memory_mib_max": 210.5
+        },
+        "generation": {
+          "cpu_percent_mean": 6.8,
+          "memory_mib_max": 134.3
+        },
+        "grafana": {
+          "cpu_percent_mean": 1.3,
+          "memory_mib_max": 242.8
+        },
+        "ingestion": {
+          "cpu_percent_mean": 0.1,
+          "memory_mib_max": 17.0
+        },
+        "lb": {
+          "cpu_percent_mean": 0.7,
+          "memory_mib_max": 9.0
+        },
+        "loki": {
+          "cpu_percent_mean": 1.2,
+          "memory_mib_max": 126.8
+        },
+        "prometheus": {
+          "cpu_percent_mean": 0.7,
+          "memory_mib_max": 70.3
+        },
+        "qdrant": {
+          "cpu_percent_mean": 1.5,
+          "memory_mib_max": 40.6
+        },
+        "query-embedding": {
+          "cpu_percent_mean": 10.6,
+          "memory_mib_max": 1531.6
+        },
+        "retrieval": {
+          "cpu_percent_mean": 6.4,
+          "memory_mib_max": 300.7
+        }
+      },
+      "service_latency_ms": {
+        "query-embedding": 49.8,
+        "retrieval": 60.9,
+        "generation": 0.4
+      }
+    },
+    {
+      "replicas": 4,
+      "users": 10,
+      "status": "executed",
+      "finished_at": "2026-12-10T07:29:51.075480+00:00",
+      "elapsed_s": 45.6,
+      "request_count": 203,
+      "failure_count": 0,
+      "requests_per_second": 4.550833052323753,
+      "average_response_time_ms": 125.18472330047472,
+      "median_response_time_ms": 110.0,
+      "p95_response_time_ms": 200.0,
+      "error_rate_percent": 0.0,
+      "p99_response_time_ms": 210.0,
+      "requests_by_replica": {
+        "gateway": {
+          "gateway1": 51,
+          "gateway2": 51,
+          "gateway3": 51,
+          "gateway4": 50
+        },
+        "query-embedding": {
+          "query-embedding1": 55,
+          "query-embedding2": 55,
+          "query-embedding3": 55,
+          "query-embedding4": 55
+        },
+        "retrieval": {
+          "retrieval1": 55,
+          "retrieval2": 55,
+          "retrieval3": 55,
+          "retrieval4": 55
+        },
+        "generation": {
+          "generation1": 55,
+          "generation2": 55,
+          "generation3": 55,
+          "generation4": 55
+        }
+      },
+      "resources": {
+        "alloy": {
+          "cpu_percent_mean": 2.8,
+          "memory_mib_max": 85.7
+        },
+        "dev-control": {
+          "cpu_percent_mean": 20.8,
+          "memory_mib_max": 786.7
+        },
+        "document-embedding": {
+          "cpu_percent_mean": 1.7,
+          "memory_mib_max": 48.8
+        },
+        "gateway": {
+          "cpu_percent_mean": 6.0,
+          "memory_mib_max": 202.1
+        },
+        "generation": {
+          "cpu_percent_mean": 6.0,
+          "memory_mib_max": 120.7
+        },
+        "grafana": {
+          "cpu_percent_mean": 1.4,
+          "memory_mib_max": 264.5
+        },
+        "ingestion": {
+          "cpu_percent_mean": 2.7,
+          "memory_mib_max": 22.1
+        },
+        "lb": {
+          "cpu_percent_mean": 1.5,
+          "memory_mib_max": 9.6
+        },
+        "loki": {
+          "cpu_percent_mean": 1.7,
+          "memory_mib_max": 115.6
+        },
+        "prometheus": {
+          "cpu_percent_mean": 0.8,
+          "memory_mib_max": 73.9
+        },
+        "qdrant": {
+          "cpu_percent_mean": 9.2,
+          "memory_mib_max": 47.0
+        },
+        "query-embedding": {
+          "cpu_percent_mean": 52.1,
+          "memory_mib_max": 1458.4
+        },
+        "retrieval": {
+          "cpu_percent_mean": 21.0,
+          "memory_mib_max": 303.7
+        }
+      },
+      "service_latency_ms": {
+        "query-embedding": 47.8,
+        "retrieval": 56.0,
+        "generation": 0.2
+      }
+    },
+    {
+      "replicas": 4,
+      "users": 25,
+      "status": "executed",
+      "finished_at": "2026-12-10T07:30:52.834912+00:00",
+      "elapsed_s": 45.7,
+      "request_count": 521,
+      "failure_count": 0,
+      "requests_per_second": 11.684494867662224,
+      "average_response_time_ms": 141.30633380038947,
+      "median_response_time_ms": 130.0,
+      "p95_response_time_ms": 220.0,
+      "error_rate_percent": 0.0,
+      "p99_response_time_ms": 290.0,
+      "requests_by_replica": {
+        "gateway": {
+          "gateway1": 130,
+          "gateway2": 130,
+          "gateway3": 130,
+          "gateway4": 131
+        },
+        "query-embedding": {
+          "query-embedding1": 134,
+          "query-embedding2": 134,
+          "query-embedding3": 134,
+          "query-embedding4": 135
+        },
+        "retrieval": {
+          "retrieval1": 134,
+          "retrieval2": 134,
+          "retrieval3": 135,
+          "retrieval4": 134
+        },
+        "generation": {
+          "generation1": 134,
+          "generation2": 134,
+          "generation3": 135,
+          "generation4": 134
+        }
+      },
+      "resources": {
+        "alloy": {
+          "cpu_percent_mean": 5.5,
+          "memory_mib_max": 87.5
+        },
+        "dev-control": {
+          "cpu_percent_mean": 20.1,
+          "memory_mib_max": 787.5
+        },
+        "document-embedding": {
+          "cpu_percent_mean": 0.1,
+          "memory_mib_max": 47.6
+        },
+        "gateway": {
+          "cpu_percent_mean": 19.0,
+          "memory_mib_max": 192.7
+        },
+        "generation": {
+          "cpu_percent_mean": 6.2,
+          "memory_mib_max": 108.1
+        },
+        "grafana": {
+          "cpu_percent_mean": 1.3,
+          "memory_mib_max": 272.9
+        },
+        "ingestion": {
+          "cpu_percent_mean": 4.6,
+          "memory_mib_max": 78.8
+        },
+        "lb": {
+          "cpu_percent_mean": 3.1,
+          "memory_mib_max": 9.1
+        },
+        "loki": {
+          "cpu_percent_mean": 1.5,
+          "memory_mib_max": 114.2
+        },
+        "prometheus": {
+          "cpu_percent_mean": 0.7,
+          "memory_mib_max": 51.5
+        },
+        "qdrant": {
+          "cpu_percent_mean": 21.8,
+          "memory_mib_max": 54.6
+        },
+        "query-embedding": {
+          "cpu_percent_mean": 127.9,
+          "memory_mib_max": 1394.9
+        },
+        "retrieval": {
+          "cpu_percent_mean": 52.1,
+          "memory_mib_max": 299.0
+        }
+      },
+      "service_latency_ms": {
+        "query-embedding": 54.4,
+        "retrieval": 63.4,
+        "generation": 0.2
+      }
+    },
+    {
+      "replicas": 4,
+      "users": 50,
+      "status": "executed",
+      "finished_at": "2026-12-10T07:31:54.611416+00:00",
+      "elapsed_s": 45.7,
+      "request_count": 986,
+      "failure_count": 0,
+      "requests_per_second": 21.96333696244613,
+      "average_response_time_ms": 183.60794955779883,
+      "median_response_time_ms": 160.0,
+      "p95_response_time_ms": 370.0,
+      "error_rate_percent": 0.0,
+      "p99_response_time_ms": 490.0,
+      "requests_by_replica": {
+        "gateway": {
+          "gateway1": 247,
+          "gateway2": 246,
+          "gateway3": 247,
+          "gateway4": 246
+        },
+        "query-embedding": {
+          "query-embedding1": 251,
+          "query-embedding2": 251,
+          "query-embedding3": 251,
+          "query-embedding4": 250
+        },
+        "retrieval": {
+          "retrieval1": 251,
+          "retrieval2": 251,
+          "retrieval3": 250,
+          "retrieval4": 251
+        },
+        "generation": {
+          "generation1": 251,
+          "generation2": 251,
+          "generation3": 250,
+          "generation4": 251
+        }
+      },
+      "resources": {
+        "alloy": {
+          "cpu_percent_mean": 8.2,
+          "memory_mib_max": 89.8
+        },
+        "dev-control": {
+          "cpu_percent_mean": 20.1,
+          "memory_mib_max": 786.3
+        },
+        "document-embedding": {
+          "cpu_percent_mean": 2.8,
+          "memory_mib_max": 47.6
+        },
+        "gateway": {
+          "cpu_percent_mean": 24.0,
+          "memory_mib_max": 175.9
+        },
+        "generation": {
+          "cpu_percent_mean": 9.9,
+          "memory_mib_max": 71.8
+        },
+        "grafana": {
+          "cpu_percent_mean": 1.4,
+          "memory_mib_max": 238.2
+        },
+        "ingestion": {
+          "cpu_percent_mean": 1.2,
+          "memory_mib_max": 191.8
+        },
+        "lb": {
+          "cpu_percent_mean": 5.5,
+          "memory_mib_max": 9.6
+        },
+        "loki": {
+          "cpu_percent_mean": 1.7,
+          "memory_mib_max": 124.3
+        },
+        "prometheus": {
+          "cpu_percent_mean": 0.8,
+          "memory_mib_max": 75.1
+        },
+        "qdrant": {
+          "cpu_percent_mean": 35.8,
+          "memory_mib_max": 68.9
+        },
+        "query-embedding": {
+          "cpu_percent_mean": 258.6,
+          "memory_mib_max": 1170.1
+        },
+        "retrieval": {
+          "cpu_percent_mean": 80.2,
+          "memory_mib_max": 301.3
+        }
+      },
+      "service_latency_ms": {
+        "query-embedding": 72.5,
+        "retrieval": 71.3,
+        "generation": 0.3
+      }
+    },
+    {
+      "replicas": 4,
+      "users": 100,
+      "status": "executed",
+      "finished_at": "2026-12-10T07:32:58.523556+00:00",
+      "elapsed_s": 46.5,
+      "request_count": 1524,
+      "failure_count": 0,
+      "requests_per_second": 33.491720379827164,
+      "average_response_time_ms": 880.2151397060478,
+      "median_response_time_ms": 600.0,
+      "p95_response_time_ms": 3000.0,
+      "error_rate_percent": 0.0,
+      "p99_response_time_ms": 6600.0,
+      "requests_by_replica": {
+        "gateway": {
+          "gateway1": 381,
+          "gateway2": 381,
+          "gateway3": 381,
+          "gateway4": 381
+        },
+        "query-embedding": {
+          "query-embedding1": 385,
+          "query-embedding2": 385,
+          "query-embedding3": 385,
+          "query-embedding4": 385
+        },
+        "retrieval": {
+          "retrieval1": 385,
+          "retrieval2": 385,
+          "retrieval3": 385,
+          "retrieval4": 385
+        },
+        "generation": {
+          "generation1": 385,
+          "generation2": 385,
+          "generation3": 385,
+          "generation4": 385
+        }
+      },
+      "resources": {
+        "alloy": {
+          "cpu_percent_mean": 11.8,
+          "memory_mib_max": 87.1
+        },
+        "dev-control": {
+          "cpu_percent_mean": 21.9,
+          "memory_mib_max": 774.3
+        },
+        "document-embedding": {
+          "cpu_percent_mean": 0.2,
+          "memory_mib_max": 42.2
+        },
+        "gateway": {
+          "cpu_percent_mean": 49.8,
+          "memory_mib_max": 170.7
+        },
+        "generation": {
+          "cpu_percent_mean": 16.4,
+          "memory_mib_max": 72.4
+        },
+        "grafana": {
+          "cpu_percent_mean": 1.5,
+          "memory_mib_max": 247.4
+        },
+        "ingestion": {
+          "cpu_percent_mean": 2.2,
+          "memory_mib_max": 191.0
+        },
+        "lb": {
+          "cpu_percent_mean": 10.1,
+          "memory_mib_max": 10.8
+        },
+        "loki": {
+          "cpu_percent_mean": 2.1,
+          "memory_mib_max": 148.5
+        },
+        "prometheus": {
+          "cpu_percent_mean": 0.8,
+          "memory_mib_max": 77.4
+        },
+        "qdrant": {
+          "cpu_percent_mean": 60.2,
+          "memory_mib_max": 81.1
+        },
+        "query-embedding": {
+          "cpu_percent_mean": 505.1,
+          "memory_mib_max": 1566.7
+        },
+        "retrieval": {
+          "cpu_percent_mean": 154.7,
+          "memory_mib_max": 290.7
+        }
+      },
+      "service_latency_ms": {
+        "query-embedding": 677.4,
+        "retrieval": 89.6,
+        "generation": 0.5
+      }
+    }
+  ],
+  "host": {
+    "os": "Linux-7.0.0-30-generic-x86_64-with-glibc2.43",
+    "python": "3.12.16",
+    "logical_cpus": 12,
+    "cpu": "AMD Ryzen 5 7430U with Radeon Graphics",
+    "memory_total_mb": 6816,
+    "memory_available_mb": 1732,
+    "swap_total_mb": 4095,
+    "swap_free_mb": 1792
+  },
+  "settings": {
+    "llm_mode": "mock",
+    "users": [
+      1,
+      10,
+      25,
+      50,
+      100
+    ],
+    "replicas": [
+      1,
+      2,
+      4
+    ],
+    "duration": 45,
+    "min_wait": 1.0,
+    "max_wait": 3.0
+  }
+}

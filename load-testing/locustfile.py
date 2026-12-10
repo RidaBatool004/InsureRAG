@@ -9,10 +9,13 @@ Optional environment variables (scripts/run_benchmarks.py sets them):
     BENCHMARK_MIN_WAIT           seconds between requests, default 1
     BENCHMARK_MAX_WAIT           seconds between requests, default 3
     BENCHMARK_NEW_CONNECTIONS    "1" closes the connection after each request
+    BENCHMARK_QUESTIONS_FILE     JSONL of questions to send instead
 """
 
+import json
 import os
 import random
+from pathlib import Path
 
 from locust import HttpUser, between, task
 from query_contract import QUERY_PATH, QUESTIONS, build_payload, validate_response
@@ -21,6 +24,16 @@ EXPECTED_LLM_MODE = os.getenv("BENCHMARK_EXPECTED_LLM_MODE") or None
 MIN_WAIT = float(os.getenv("BENCHMARK_MIN_WAIT", "1"))
 MAX_WAIT = float(os.getenv("BENCHMARK_MAX_WAIT", "3"))
 NEW_CONNECTIONS = os.getenv("BENCHMARK_NEW_CONNECTIONS") == "1"
+
+# A JSONL file with a "question" field replaces the built-in questions, which
+# are written for the mock retriever.
+QUESTIONS_FILE = os.getenv("BENCHMARK_QUESTIONS_FILE")
+if QUESTIONS_FILE:
+    QUESTIONS = [
+        json.loads(line)["question"]
+        for line in Path(QUESTIONS_FILE).read_text().splitlines()
+        if line.strip()
+    ]
 
 # Slightly above the Gateway's UPSTREAM_TIMEOUT_SECONDS (120).
 REQUEST_TIMEOUT_SECONDS = 130
