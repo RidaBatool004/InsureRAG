@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-07T21:33:49.320051+00:00",
+  "timestamp": "2026-12-09T02:42:31.940234+00:00",
   "total_tests": 9,
   "passed": 8,
   "failed": 1,
@@ -22,13 +22,13 @@
       "status": "PASS",
       "http_status": 200,
       "body": {
-        "request_id": "bc174898-a1e9-4dfe-84a8-e581de8e0e43",
+        "request_id": "cb741aa8-166f-4591-ab9e-ec5599b1a92e",
         "document_id": "domestic_travel",
         "filename": "Domestic-Air-Travel-Policy-Wording.pdf",
         "status": "duplicate",
         "pages": 19,
         "chunks_indexed": 0,
-        "latency_ms": 3197.720053000012,
+        "latency_ms": 810.4170019942103,
         "pages_requiring_review": [
           4
         ]
@@ -37,36 +37,37 @@
     {
       "test": "general",
       "status": "PASS",
-      "answer": "According to the policy wording, the maximum duration of an international covered trip must not exceed 62 days or 92 days, depending on the specific insurance programme purchased.",
+      "answer": "The maximum duration of a covered international trip is capped at 62 days or 92 consecutive days abroad, depending on the purchased insurance programme.",
       "abstained": false,
       "citations": [
         "international_travel p.2",
         "international_travel p.1"
       ],
       "retrieved": 7,
-      "latency_ms": 2750
+      "latency_ms": 810
     },
     {
       "test": "exclusion",
       "status": "PASS",
-      "answer": "Under the personal accident insurance policy, the following general exclusions apply: \n1. Death or bodily injury caused by intentional self\u2011injury, suicide or attempted suicide. \n2. Losses arising from war, invasion, foreign enemy, hostilities (whether or not war is declared), civil war, mutiny, rebellion, revolution, insurrection, strike, civil commotion, military or usurped power. \n3. Incidents where the insured is under the influence of intoxicating liquor or drugs, or suffers from a venereal disease or insanity, or complications arising from childbirth, pregnancy, abortion or miscarriage. \n4. Activities involving flying or air travel of any kind (except when the insured is a passenger in a fully licensed passenger aircraft or helicopter and is not a crew member or performing a trade or technical operation), as well as polo, steeplechasing, professional football, mountaineering that requires ropes or guides, winter sports, riding or driving in race conditions, test or practice, or occupational use of power\u2011driven woodworking machinery.",
+      "answer": "The policy excludes coverage for the following general situations:\n1. Intentional self\u2011injury, suicide or attempted suicide (whether felonious or not).\n2. War, invasion, act of foreign enemy, hostilities, civil war, mutiny, rebellion, revolution, insurrection, strike, civil commotion, military or usurped power.\n3. The insured being under the influence of intoxicating liquor or drug, having a venereal disease or insanity, or being affected by pregnancy, childbirth, abortion, miscarriage or related complications.\n4. Engaging in certain high\u2011risk activities such as:\n   \u2022 Flying or air travel (except as a passenger in a fully licensed passenger\u2011carrying aircraft or helicopter), polo, steeplechasing, professional football, mountaineering requiring ropes or guides, winter sports, riding or driving in any race or during testing/practice, and occupational use of power\u2011driven woodworking machinery.\n",
       "abstained": false,
       "citations": [
+        "personal_accident p.2",
         "personal_accident p.2"
       ],
       "retrieved": 8,
-      "latency_ms": 2304
+      "latency_ms": 3298
     },
     {
       "test": "table",
       "status": "PASS",
-      "answer": "A motor vehicle aged 25 to 36 months is subject to a 30% depreciation rate.",
+      "answer": "For a motor vehicle aged 25 to 36 months, the policy applies a depreciation rate of 30%.",
       "abstained": false,
       "citations": [
         "motor p.3"
       ],
       "retrieved": 6,
-      "latency_ms": 1856
+      "latency_ms": 2562
     },
     {
       "test": "comparison",
@@ -75,7 +76,7 @@
       "abstained": true,
       "citations": [],
       "retrieved": 5,
-      "latency_ms": 1764
+      "latency_ms": 456
     },
     {
       "test": "unanswerable",
@@ -84,7 +85,7 @@
       "abstained": true,
       "citations": [],
       "retrieved": 7,
-      "latency_ms": 1449
+      "latency_ms": 2080
     },
     {
       "test": "irrelevant",
@@ -93,7 +94,7 @@
       "abstained": true,
       "citations": [],
       "retrieved": 5,
-      "latency_ms": 1190
+      "latency_ms": 681
     }
   ]
 }

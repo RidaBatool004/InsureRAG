@@ -227,7 +227,9 @@ async def generate(
             "llm_api_error",
             service="generation",
             request_id=request_id,
-            upstream_status=error.status_code
+            upstream_status=error.status_code,
+            upstream_error=str(error),
+            upstream_body=error.response.text[:1500]
         )
 
         raise HTTPException(

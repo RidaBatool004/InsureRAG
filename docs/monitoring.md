@@ -1,218 +1,299 @@
-# Monitoring
+# InsureRAG Monitoring and Centralized Logging
 
-Metrics, dashboards, centralised logs and alerts for the Docker Compose
-deployment. The Kind (Kubernetes) cluster is **not** monitored by this stack.
+## 1. Introduction
 
-## 1. Architecture
+InsureRAG includes a monitoring and logging layer to provide operational visibility into the deployed application.
 
-```text
-Application and data services, Qdrant
-                    ──/metrics──────────▶ Prometheus ──▶ alert rules
-Alloy (host CPU/memory) ──/metrics──────▶ Prometheus
-                                               │
-Gateway, Generation ──stdout (JSON)──▶ Alloy ──▶ Loki
-                                               │      │
-                                               ▼      ▼
-                                              Grafana (dashboards, Explore)
-```
+The monitoring setup uses Prometheus, Grafana, Grafana Alloy and Loki.
 
-| Service | Image | Compose file | Memory limit | Data |
-|---|---|---|---|---|
-| prometheus | `prom/prometheus` | `docker-compose.yml` | none | anonymous volume |
-| grafana | `grafana/grafana:13.3.2` | `docker-compose.yml` | 512 MiB | `grafana-data` |
-| loki | `grafana/loki:3.7.11` | `docker-compose.yml` | 384 MiB | `loki-data` |
-| alloy | `grafana/alloy:v1.22.0` | `docker-compose.yml` | 256 MiB | `alloy-data` |
-| gateway, generation | built locally | `docker-compose.application.yml` | none | none |
+These tools help observe application performance, service availability, ingestion activity and container logs.
 
-Both files belong to the same Compose project, so all containers share one
-network (`insurerag_default`). Idle, Grafana used about 330 MiB and Loki,
-Alloy and Prometheus about 50 MiB each.
+The monitoring services are deployed through Docker Compose.
 
-## 2. Ports and URLs
+## 2. Monitoring Architecture
 
-All host ports are bound to `127.0.0.1`.
+The monitoring architecture consists of two main workflows.
 
-| Service | URL | Use |
-|---|---|---|
-| Prometheus | <http://localhost:9090> | queries, targets, alerts |
-| Grafana | <http://localhost:3000> | dashboards, Explore |
-| Loki | <http://localhost:3100> | API only (`/ready`) |
-| Alloy | <http://localhost:12345> | pipeline status page |
-| Gateway | <http://localhost:8000> | application, `/metrics` |
-| Generation | <http://localhost:8004> | `/metrics` |
+### Metrics Monitoring
 
-## 3. Start, stop, verify
+Application Services → Prometheus → Grafana
 
-Start the application, then monitoring:
+Prometheus collects metrics exposed by the application services. Grafana uses Prometheus as a data source to visualize these metrics through dashboards.
 
-```bash
-docker compose -f docker-compose.application.yml up -d
-docker compose up -d prometheus grafana loki alloy
-```
+### Centralized Logging
 
-Or everything at once:
+Application Container Logs → Grafana Alloy → Loki → Grafana
 
-```bash
-docker compose -f docker-compose.yml -f docker-compose.application.yml up -d
-```
+Grafana Alloy discovers the application containers and collects their logs. The collected logs are forwarded to Loki, where they can be queried through Grafana.
 
-Stop monitoring only (containers and data are kept):
+## 3. Monitoring Components
 
-```bash
-docker compose stop grafana loki alloy prometheus
-```
+### 3.1 Prometheus
 
-Compose warns about "orphan containers" when only one file is given. Do **not**
-add `--remove-orphans`: it would delete the other file's containers.
+Prometheus is responsible for collecting application and infrastructure metrics.
 
-Verify:
+It scrapes configured monitoring targets and stores their time-series data.
 
-```bash
-curl -fsS http://localhost:9090/-/healthy
-curl -fsS http://localhost:9090/api/v1/targets   # running services: "up"
-curl -fsS http://localhost:9090/api/v1/rules
-curl -fsS http://localhost:8000/metrics | grep rag_
-curl -fsS http://localhost:8004/metrics | grep rag_
-curl -I http://localhost:3000                    # 302 to the login page
-curl -fsS http://localhost:3100/ready            # "ready" after about 15 s
-```
+The monitored services include:
 
-Check the configuration files before restarting a service:
+- Gateway
+- Generation
+- Document Embedding
+- Query Embedding
+- Ingestion
+- Retrieval
+- Qdrant
+- Alloy host metrics exporter
 
-```bash
-P="$PWD/infrastructure/monitoring/prometheus"
-docker run --rm --entrypoint promtool -v "$P:/etc/prometheus:ro" prom/prometheus \
-  check config /etc/prometheus/prometheus.yml
-docker run --rm --entrypoint promtool -v "$P:/rules:ro" -w /rules prom/prometheus \
-  test rules alerts.test.yml
-docker run --rm -v "$PWD/infrastructure/monitoring/loki/loki.yml:/etc/loki/loki.yml:ro" \
-  grafana/loki:3.7.11 -config.file=/etc/loki/loki.yml -verify-config
-docker run --rm -e COMPOSE_PROJECT=insurerag \
-  -v "$PWD/infrastructure/monitoring/alloy/config.alloy:/etc/alloy/config.alloy:ro" \
-  grafana/alloy:v1.22.0 validate /etc/alloy/config.alloy
-```
+Prometheus is available locally at:
 
-After editing a config file, restart that service
-(`docker compose restart prometheus`).
+`http://localhost:9090`
 
-## 4. Prometheus
+### 3.2 Grafana
 
-`infrastructure/monitoring/prometheus/prometheus.yml` scrapes every 15 s:
+Grafana provides dashboards for visualizing metrics and exploring logs.
 
-| Job | Target |
+It uses two configured data sources:
+
+| Data Source | URL |
 |---|---|
-| `gateway` | `gateway:8000/metrics` |
-| `generation` | `generation:8000/metrics` |
-| `host` | Alloy's built-in Unix exporter (CPU and memory only) |
-| `query-embedding`, `document-embedding`, `ingestion`, `retrieval` | `:8000/metrics` |
-| `qdrant` | `qdrant:6333/metrics` |
+| Prometheus | `http://prometheus:9090` |
+| Loki | `http://loki:3100` |
 
-The last two rows are down unless `docker-compose.data.yml` is running. The
-`ServiceUnavailable` alert does not cover them.
+Grafana is available locally at:
 
-It loads `alerts.yml` from the same folder.
+`http://localhost:3000`
 
-## 5. Grafana
+### 3.3 Grafana Alloy
 
-Log in at <http://localhost:3000> as `admin` / `admin`; Grafana asks for a new
-password. To choose the initial password instead, set `GRAFANA_ADMIN_PASSWORD`
-in `.env` **before** the first start (it has no effect once `grafana-data`
-exists).
+Grafana Alloy collects logs from application containers.
 
-Provisioned from `infrastructure/monitoring/grafana/`:
+Its responsibilities include:
 
-- datasources **Prometheus** (`http://prometheus:9090`) and **Loki**
-  (`http://loki:3100`);
-- dashboards in the **InsureRAG** folder.
+- Discovering Docker containers.
+- Identifying application services.
+- Attaching service and container labels.
+- Collecting container logs.
+- Filtering selected health and metrics request logs.
+- Redacting matching Groq API key patterns.
+- Forwarding logs to Loki.
 
-| Dashboard | Shows |
+Alloy is available locally at:
+
+`http://localhost:12345`
+
+### 3.4 Loki
+
+Loki is used for centralized log storage.
+
+It receives logs from Grafana Alloy and makes them available for querying through Grafana.
+
+Loki is available locally at:
+
+`http://localhost:3100`
+
+## 4. Grafana Dashboards
+
+The project includes seven dashboards.
+
+| Dashboard | Purpose |
 |---|---|
-| RAG Overview | requests, request rate, P95 latency, error rate, abstentions, retrieved chunks |
-| Service Performance | Gateway and Generation latency and request rate |
-| LLM Operations | input, output and total tokens by model, request rate, latency, abstentions |
-| Infrastructure | service availability, scraped instances, host CPU and memory, service CPU and memory |
-| Qdrant | **no panels yet**: metrics are scraped, use Explore |
-| Ingestion | **no panels yet**: metrics are scraped, use Explore |
-| Load Testing | request rate, average and P95 latency, error rate (Compose Gateway only) |
+| RAG Overview | General application and query performance |
+| Infrastructure | Host and container resource monitoring |
+| Service Performance | Application service performance |
+| Ingestion | Document ingestion activity and outcomes |
+| Qdrant | Vector database monitoring |
+| LLM Operations | LLM-related application metrics |
+| Load Testing | Request and performance observations during testing |
 
-Dashboards are read-only in the UI. Edit the JSON files to change them.
+All dashboards are organized under the `InsureRAG` folder in Grafana.
 
-## 6. Logs: Alloy and Loki
+## 5. RAG Overview Dashboard
 
-Alloy (`alloy/config.alloy`) discovers this project's containers through the
-Docker socket and ships their output to Loki with the labels `service` and
-`container`.
+The RAG Overview dashboard provides a summary of question-answering activity.
 
-- `prometheus`, `grafana`, `loki` and `alloy` are excluded.
-- Access lines for `/metrics` and health checks are dropped.
-- Strings shaped like Groq API keys are masked.
-- Container environment variables are not collected.
+Its panels include:
 
-Loki (`loki/loki.yml`) stores logs on the local filesystem and deletes them
-after 7 days.
+- Total requests.
+- Request rate.
+- P95 query latency.
+- Query error rate.
+- Abstentions.
+- Average retrieved chunks.
+- Requests per second by status.
 
-In Grafana, open **Explore**, choose **Loki**, and run for example:
+During the initial live verification, the dashboard displayed:
+
+| Metric | Observed Value |
+|---|---:|
+| Total requests | 2 |
+| Request rate | 0.004 requests/second |
+| P95 query latency | 9.75 seconds |
+| Query error rate | 0% |
+| Abstentions | 0 |
+| Average retrieved chunks | 8 |
+
+These values represent an early monitoring snapshot with a small number of requests. They should not be interpreted as a representative performance benchmark.
+
+## 6. Ingestion Dashboard
+
+The Ingestion dashboard tracks document processing activity.
+
+Its panels include:
+
+- Document ingestion outcomes.
+- Total ingestion attempts.
+- Newly indexed chunks.
+- Average ingestion duration.
+- OCR pages processed.
+- Extraction failures.
+- Ingestion duration distribution.
+
+During verification, the dashboard displayed two ingestion attempts:
+
+- One duplicate document attempt.
+- One invalid document attempt.
+
+No new chunks were indexed during these attempts.
+
+This is expected because the submitted valid document was identified as a duplicate, while the invalid PDF was rejected.
+
+The zero newly indexed chunks value does not represent the total number of chunks already stored in Qdrant.
+
+## 7. Prometheus Verification
+
+The Prometheus targets were verified using the following query:
+
+```promql
+up
+```
+
+The monitoring setup returned eight target series with a value of `1`.
+
+These included:
+
+- Alloy host exporter.
+- Document Embedding.
+- Gateway.
+- Generation.
+- Ingestion.
+- Qdrant.
+- Query Embedding.
+- Retrieval.
+
+A value of `1` indicates that Prometheus successfully scraped the corresponding target.
+
+## 8. Centralized Log Verification
+
+Loki was verified through Grafana Explore.
+
+The following LogQL query was used to inspect available container logs:
 
 ```logql
-{service=~"gateway|generation"}
-{service="gateway"} | json | event="query_completed"
-{service="gateway"} | json | event=~"upstream_.*|query_failed"
+{container=~".+"}
 ```
 
-## 7. Request ID correlation
-
-The Gateway creates a `request_id` for each query, returns it in the response
-(body and `X-Request-ID` header) and sends it to Generation in `X-Request-ID`.
-Both write it in their JSON logs:
-
-```json
-{"service": "gateway", "request_id": "…", "duration_ms": 1556.6, "retrieved_count": 1, "retrieved_chunk_ids": ["…"], "abstained": false, "simulated": true, "event": "query_completed", "timestamp": "…"}
-```
-
-Find both sides of one request:
+Service-specific queries included:
 
 ```logql
-{service=~"gateway|generation"} | json | request_id="PASTE-ID-HERE"
+{service="gateway"}
 ```
 
-Questions, answers and keys are not logged. `request_id` is deliberately not a
-Loki label, because every value is unique.
+```logql
+{service="generation"}
+```
 
-## 8. Alerts
+```logql
+{service="qdrant"}
+```
 
-| Alert | Condition | For | Severity |
-|---|---|---|---|
-| `HighQueryLatency` | P95 query latency > 10 s | 5 min | warning |
-| `HighErrorRate` | Gateway error share > 5 % (safe with no traffic) | 5 min | critical |
-| `ServiceUnavailable` | `up == 0` for job `gateway` or `generation` | 2 min | critical |
+After application activity was generated, logs became available for the application services.
 
-Alerts are **visible only** in Prometheus (<http://localhost:9090/alerts>).
-There is no Alertmanager, so nothing is sent by email, Slack or any other
-channel. That would need Alertmanager or Grafana contact points.
+This verified the log collection and forwarding workflow.
 
-`alerts.test.yml` checks the firing logic with synthetic series.
+## 9. Useful Monitoring Queries
 
-## 9. Metrics that are not implemented
+### All Available Container Logs
 
-| Missing | Why |
+```logql
+{container=~".+"}
+```
+
+### Gateway Logs
+
+```logql
+{service="gateway"}
+```
+
+### Generation Service Logs
+
+```logql
+{service="generation"}
+```
+
+### Ingestion Service Logs
+
+```logql
+{service="ingestion"}
+```
+
+### Retrieval Service Logs
+
+```logql
+{service="retrieval"}
+```
+
+### Prometheus Target Availability
+
+```promql
+up
+```
+
+The availability of individual metrics depends on the configured instrumentation and whether the corresponding operations have occurred.
+
+## 10. Monitoring Verification Results
+
+The following monitoring components were verified:
+
+| Component | Verification |
 |---|---|
-| Dashboards and alerts for embedding, retrieval, ingestion and Qdrant | not built; the metrics are scraped |
-| LLM cost | needs per-model price configuration |
-| Per-container CPU and memory | no container exporter |
+| Prometheus | Running and collecting configured targets |
+| Grafana | Accessible and displaying dashboards |
+| Loki | Receiving application logs |
+| Grafana Alloy | Running and collecting container logs |
+| Prometheus data source | Configured and working |
+| Loki data source | Configured and working |
+| RAG Overview dashboard | Displaying metrics |
+| Ingestion dashboard | Displaying ingestion metrics |
+| Other project dashboards | Available in Grafana |
 
-## 10. Known limitations
+## 11. Limitations
 
-- **Kubernetes is not scraped or logged.** The 1 / 2 / 4 replica comparison
-  cannot be made in Grafana; see `load-testing.md` for the measured results.
-- The Compose Gateway cannot be scaled, because of its fixed host port.
-- The Generation latency histogram stops at 10 s, so its percentiles cannot
-  show anything slower.
-- `increase()` and `rate()` do not count the first sample of a new series. Just
-  after a restart, token and request-rate panels read low.
-- Counter panels labelled "since start" reset when a service restarts.
-- While `PIPELINE_MODE=mock`, retrieval is simulated, so chunk counts and
-  latency say nothing about real vector search.
-- Alloy mounts the Docker socket, which is root-equivalent access.
-- Prometheus keeps its data in an anonymous volume. It survives restarts and
-  `up`, but `docker compose down` leaves it behind and a new container starts
-  empty.
+The current monitoring implementation has the following limitations:
+
+- Monitoring interfaces are configured for local access.
+- No external alert notification system is configured.
+- Dashboard values depend on the amount of application activity.
+- Some metrics remain zero until the corresponding operation occurs.
+- Initial observations are not sufficient to establish long-term performance trends.
+- The log collection configuration includes filtering of selected health and metrics requests.
+
+## 12. Future Improvements
+
+Potential improvements include:
+
+- Configuring alert rules for service failures.
+- Adding notification channels.
+- Monitoring longer-term resource usage.
+- Adding more detailed retrieval and generation metrics.
+- Improving dashboard annotations.
+- Establishing performance thresholds.
+- Conducting longer monitoring experiments.
+
+## 13. Conclusion
+
+The monitoring layer provides visibility into InsureRAG through metrics collection, dashboards and centralized logging.
+
+Prometheus collects service metrics, Grafana visualizes performance, Alloy collects container logs and Loki stores them for investigation.
+
+The monitoring components were successfully deployed and verified during application testing.

@@ -1,72 +1,227 @@
-# Architecture
+# InsureRAG System Architecture
 
-InsureRAG answers questions about insurance policy PDFs with page citations.
-Request and response fields are in [api-contracts.md](api-contracts.md);
-startup and testing are in [deployment.md](deployment.md).
+## 1. Overview
 
-## Services
+InsureRAG follows a modular microservice-based architecture in which document processing, embedding generation, retrieval, answer generation and monitoring are handled by separate services.
 
-| Service | Responsibility | Host port | Compose file |
-|---|---|---:|---|
-| gateway | Web page, query and upload API, citation checks | 8000 | `docker-compose.application.yml` |
-| generation | Grounded answer from the supplied contexts (Groq) | 8004 | `docker-compose.application.yml` |
-| ingestion | PDF validation, OCR, tables, chunking, indexing | 8001 | `docker-compose.data.yml` |
-| document-embedding | Embeds chunks | 8002 | `docker-compose.data.yml` |
-| query-embedding | Embeds questions | 8005 | `docker-compose.data.yml` |
-| retrieval | Dense and advanced retrieval | 8003 | `docker-compose.data.yml` |
-| qdrant | Vector storage | 6333 | `docker-compose.data.yml` |
+The system uses Retrieval-Augmented Generation (RAG) to answer questions about insurance policy documents. Instead of relying entirely on the language model's internal knowledge, the application retrieves relevant information from the indexed policy documents and uses that information to generate answers with source citations.
 
-Both embedding services run the same image and model
-(`BAAI/bge-small-en-v1.5`, 384 dimensions, CPU). All host ports are bound to
-`127.0.0.1`. Monitoring is a third Compose file, see
-[monitoring.md](monitoring.md).
+The architecture consists of three main layers:
 
-## Query workflow (`PIPELINE_MODE=real`)
+1. Application Layer
+2. Data Layer
+3. Monitoring Layer
 
-```text
-browser ─▶ gateway ─▶ query-embedding            vector
-                   ─▶ retrieval ─▶ qdrant        contexts
-                   ─▶ generation ─▶ Groq         answer + cited chunk IDs
-        ◀─ answer + document name, page, section
-```
+## 2. High-Level Architecture
 
-The gateway abstains when generation abstains, cites nothing, or cites a chunk
-ID that was not retrieved. With no contexts, generation abstains without
-calling the LLM.
+The system follows this workflow:
 
-`PIPELINE_MODE=mock` (the default) skips embedding and retrieval and uses
-synthetic chunks. Uploads are refused in this mode.
+**User → API Gateway → Query Embedding → Retrieval → Qdrant → Generation → API Response**
 
-## Ingestion workflow
+Document ingestion follows a separate workflow:
 
-```text
-browser ─▶ gateway ─▶ ingestion ─▶ document-embedding ─▶ qdrant
-```
+**PDF Documents → Ingestion Service → Document Embedding → Qdrant**
 
-1. Reject files that are not PDFs, over 50 MB or over 100 pages.
-2. Extract native text; OCR pages without a text layer (Tesseract, with a
-   background-removal fallback).
-3. Add reviewed table rows from `datasets/structured/tables.json`, bound to the
-   PDF's SHA-256.
-4. Refuse pages needing review unless `allow_review=true`.
-5. Chunk by tokens (256, overlap 26) and give each chunk an ID derived from the
-   file hash, index version and position.
-6. If every ID already exists, report `duplicate`; otherwise embed and upsert.
+Monitoring operates alongside the application services:
 
-A PDF listed in `datasets/manifest.json` (matched by hash) keeps its manifest
-filename and `document_id`, whatever it is called when uploaded.
+**Application Services → Prometheus → Grafana**
 
-## Retrieval workflow
+**Application Container Logs → Grafana Alloy → Loki → Grafana**
 
-With only a vector, retrieval is dense search. With the question as well (what
-the gateway sends), it also routes to the policies named in the question,
-reranks with lexical, numeric and phrase scores, keeps at least one result per
-named policy and adds neighbouring text chunks from the same page. See
-[retrieval-v1.md](retrieval-v1.md).
+## 3. Application Layer
 
-## Storage
+The application layer handles user requests and answer generation.
 
-Qdrant collection `insurance_policies_v1`, cosine distance. The payload keeps
-`document_id`, `document_name`, `page`, `section`, `text`, `content_type`,
-`chunk_index`, `document_hash`, `index_version` and review flags. Data lives in
-the `qdrant_data` volume.
+### 3.1 API Gateway
+
+The Gateway acts as the main entry point for the application.
+
+Responsibilities:
+
+- Accept user questions through REST API endpoints.
+- Validate incoming requests.
+- Coordinate query processing.
+- Communicate with the retrieval and generation services.
+- Return generated answers and source citations.
+- Expose health and Prometheus metrics endpoints.
+
+The Gateway is exposed on port `8000`.
+
+### 3.2 Generation Service
+
+The Generation service receives retrieved context and generates answers using the configured LLM provider.
+
+Responsibilities:
+
+- Receive the user's question and retrieved context.
+- Construct the prompt for answer generation.
+- Generate context-grounded answers.
+- Support answer abstention when sufficient evidence is unavailable.
+- Return generated responses to the Gateway.
+
+The service uses a Groq-compatible API configuration for real LLM generation.
+
+## 4. Data Layer
+
+The data layer manages document processing, embeddings, storage and retrieval.
+
+### 4.1 Ingestion Service
+
+The Ingestion service processes insurance policy PDFs.
+
+Responsibilities:
+
+- Accept PDF documents.
+- Extract document content.
+- Process structured tables.
+- Divide extracted content into chunks.
+- Generate document embeddings through the embedding service.
+- Store processed information in Qdrant.
+- Prevent duplicate document indexing.
+- Track ingestion outcomes and processing duration.
+
+### 4.2 Document Embedding Service
+
+This service generates vector embeddings for document chunks.
+
+The configured embedding model is:
+
+`BAAI/bge-small-en-v1.5`
+
+The generated vectors are stored in Qdrant with associated document metadata.
+
+### 4.3 Query Embedding Service
+
+The Query Embedding service converts user questions into vector representations using the configured embedding model.
+
+These vectors are used to retrieve semantically relevant policy information.
+
+### 4.4 Retrieval Service
+
+The Retrieval service searches the vector database for relevant document chunks.
+
+Responsibilities:
+
+- Receive embedded user queries.
+- Search for semantically relevant content.
+- Retrieve policy information and metadata.
+- Return relevant context to the application.
+- Support retrieval of text and structured table information.
+
+### 4.5 Qdrant Vector Database
+
+Qdrant stores document embeddings and their associated metadata.
+
+The indexed collection used by the application is:
+
+`insurance_policies_v1`
+
+The stored information supports semantic retrieval and source identification.
+
+## 5. Monitoring Layer
+
+The monitoring layer provides operational visibility into the application.
+
+### 5.1 Prometheus
+
+Prometheus collects application and infrastructure metrics from configured targets.
+
+These metrics help monitor:
+
+- Service availability.
+- Request rates.
+- Query latency.
+- Error rates.
+- Retrieval activity.
+- Ingestion activity.
+- Embedding operations.
+
+### 5.2 Grafana
+
+Grafana provides dashboards for visualizing the collected metrics.
+
+The project includes dashboards for:
+
+- RAG Overview
+- Infrastructure
+- Service Performance
+- Ingestion
+- Qdrant
+- LLM Operations
+- Load Testing
+
+### 5.3 Grafana Alloy
+
+Grafana Alloy discovers application containers and collects their logs.
+
+It forwards the collected logs to Loki.
+
+### 5.4 Loki
+
+Loki stores and indexes the collected logs.
+
+Users can explore application logs through Grafana using LogQL queries.
+
+## 6. End-to-End Workflows
+
+### 6.1 Document Ingestion Workflow
+
+1. A policy PDF is submitted to the Ingestion service.
+2. The service checks whether the document has already been processed.
+3. Document text and structured tables are extracted.
+4. The extracted content is divided into chunks.
+5. The Document Embedding service generates embeddings.
+6. The generated vectors and metadata are stored in Qdrant.
+7. The ingestion result and relevant metrics are recorded.
+
+### 6.2 Question Answering Workflow
+
+1. A user submits a question through the API Gateway.
+2. The Gateway forwards the question for processing.
+3. The Query Embedding service converts the question into a vector.
+4. The Retrieval service searches Qdrant.
+5. Relevant document chunks are returned.
+6. The Generation service uses the retrieved context to generate an answer.
+7. The Gateway returns the answer and available citations to the user.
+
+### 6.3 Monitoring Workflow
+
+1. Application services expose metrics.
+2. Prometheus collects the metrics.
+3. Grafana visualizes the metrics through dashboards.
+4. Grafana Alloy collects container logs.
+5. Alloy forwards the logs to Loki.
+6. Grafana allows users to explore both metrics and logs.
+
+## 7. Deployment Architecture
+
+The project uses Docker Compose to run the application, data and monitoring services.
+
+The Compose configuration is divided into:
+
+- `docker-compose.application.yml`
+- `docker-compose.data.yml`
+- `docker-compose.monitoring.yml`
+
+The main `docker-compose.yml` includes these configuration files.
+
+This separation makes the deployment configuration easier to maintain and understand.
+
+## 8. Architecture Benefits
+
+- Modular service responsibilities.
+- Independent application components.
+- Separation of document ingestion and question answering.
+- Reusable embedding and retrieval services.
+- Persistent vector storage.
+- Centralized metrics and logging.
+- Easier troubleshooting and maintenance.
+- Support for automated testing and evaluation.
+
+## 9. Architectural Limitations
+
+- The quality of answers depends on extraction and retrieval quality.
+- Complex comparisons across multiple documents may require improved context selection.
+- External LLM response time depends on provider availability and network conditions.
+- The current monitoring deployment is configured for local access.
+- Further testing is required to establish production-scale performance.

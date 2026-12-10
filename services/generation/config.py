@@ -18,7 +18,7 @@ class GenerationSettings(BaseSettings):
 
     llm_max_retries: int = 2
 
-    llm_max_output_tokens: int = 1024
+    llm_max_output_tokens: int = 2048
 
     model_config = SettingsConfigDict(
         env_file=".env",

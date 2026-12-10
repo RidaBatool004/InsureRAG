@@ -1,122 +1,237 @@
-# InsureRAG API Contracts
+# InsureRAG API Documentation
 
-## Common Requirements
+## 1. Introduction
 
-All services expose:
+InsureRAG exposes REST API endpoints through its FastAPI-based Gateway.
 
-- GET /health/live
-- GET /health/ready
-- GET /metrics
+The API allows users to submit questions about insurance policy documents and receive answers generated using retrieved document context.
 
-Services communicate using JSON REST APIs.
+The API also provides health-check and metrics endpoints.
 
-The gateway generates an X-Request-ID header and
-propagates it to downstream services.
+## 2. Base URL
 
-## Embedding Service
+When running locally, the Gateway is available at:
 
-POST /embed
+`http://localhost:8000`
 
-Request:
-- texts: list of strings
-- input_type: document or query
+Interactive API documentation:
 
-Response:
-- embeddings: list of 384-dimensional vectors
-- model: string
-- dimensions: integer
-- latency_ms: float
+`http://localhost:8000/docs`
 
-## Ingestion Service
+OpenAPI documentation:
 
-POST /ingest
+`http://localhost:8000/openapi.json`
 
-Request (multipart):
-- file: PDF
-- document_id: string, optional (default: manifest ID if the hash is known,
-  else the file hash)
-- source_url: string, optional
-- allow_review: boolean, optional, default false
+## 3. Health Endpoints
 
-Errors: 400 invalid PDF, 413 too large, 422 pages need review
-(`detail.review_pages`) or extraction failed, 429 busy, 503 unavailable.
+### 3.1 Liveness Check
 
-Response:
-- document_id: string
-- filename: string
-- status: indexed or duplicate
-- pages: integer
-- chunks_indexed: integer
-- latency_ms: float
-- pages_requiring_review: list of integers
+**Endpoint:**
 
-## Retrieval Service
+`GET /health/live`
 
-POST /retrieve
+**Purpose:**
 
-Request:
-- vector: list of 384 floats
-- top_k: integer (1-20)
-- question: string, optional; enables advanced retrieval (the gateway sends it)
-- candidate_k, expand_neighbors, max_contexts: optional, see retrieval-v1.md
+Checks whether the Gateway application is running.
 
-Response:
-- chunks: list of retrieved chunk objects
-- latency_ms: float
+**Example request:**
 
-Each retrieved chunk contains:
-- chunk_id
-- document_id
-- document_name
-- page
-- section
-- text
-- score (null for neighbour chunks)
-- source_url
+```bash
+curl http://localhost:8000/health/live
+```
 
-## Generation Service
+### 3.2 Readiness Check
 
-POST /generate
+**Endpoint:**
 
-Request:
-- question: string
-- contexts: list of retrieved chunk objects
+`GET /health/ready`
 
-Response:
-- answer: string
-- cited_chunk_ids: list of strings
-- abstained: boolean
-- input_tokens: integer
-- output_tokens: integer
-- latency_ms: float
+**Purpose:**
 
-## API Gateway
+Checks whether the application is ready to receive requests.
 
-POST /api/v1/query
+**Example request:**
 
-Request:
-- question: string
+```bash
+curl http://localhost:8000/health/ready
+```
 
-Response:
-- request_id
-- question
-- answer
-- abstained
-- citations
-- latency_ms
-- retrieved_count
-- simulated
-- pipeline_mode
+A successful response from the running application:
 
-POST /api/v1/documents
+```json
+{
+  "status": "ready",
+  "pipeline_mode": "real"
+}
+```
 
-Request (multipart):
-- file: PDF
-- allow_review: boolean, optional, default false
+## 4. Question Answering API
 
-Response: the ingestion response plus request_id. Errors 400, 413, 422, 429 and
-503 are passed through from ingestion; 504 on timeout; 503 when
-PIPELINE_MODE is not real.
+### 4.1 Submit a Question
 
-This endpoint has no authentication. It must be protected before public
-deployment.
+**Method:** POST
+
+**Endpoint:**
+
+`/api/v1/query`
+
+**Purpose:**
+
+Accepts a question about insurance policies, retrieves relevant document context and generates an answer.
+
+### Request Headers
+
+```http
+Content-Type: application/json
+```
+
+### Request Body
+
+The request uses the `QueryRequest` schema.
+
+The required field is:
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| question | String | Yes | User's question about insurance policy documents |
+
+### Example Request
+
+```json
+{
+  "question": "What is the maximum coverage provided under the international travel insurance policy?"
+}
+```
+
+### Example cURL Request
+
+```bash
+curl -X POST http://localhost:8000/api/v1/query \
+  -H "Content-Type: application/json" \
+  -d '{
+    "question": "What is the maximum coverage provided under the international travel insurance policy?"
+  }'
+```
+
+### Response Information
+
+A successful query response can contain:
+
+- Generated answer.
+- Source citations.
+- Retrieved document information.
+- Query latency.
+- Number of retrieved results.
+- Abstention status.
+- Pipeline mode.
+- Simulation status.
+
+The exact response schema should be checked through the running OpenAPI documentation.
+
+### Example Response Structure
+
+The following is an illustrative structure, not a fixed response fixture:
+
+```json
+{
+  "answer": "The answer generated from the retrieved policy information.",
+  "citations": [],
+  "latency_ms": 0,
+  "retrieved_count": 0,
+  "abstained": false,
+  "simulated": false,
+  "pipeline_mode": "real"
+}
+```
+
+The actual response values depend on the question, available policy evidence and LLM response.
+
+## 5. Document API
+
+### 5.1 Document Operation
+
+**Method:** POST
+
+**Endpoint:**
+
+`/api/v1/documents`
+
+**Purpose:**
+
+Provides the document-related API operation exposed by the Gateway.
+
+The exact request format, supported fields and response schema should be obtained from the live OpenAPI specification:
+
+`http://localhost:8000/docs`
+
+The Ingestion service is responsible for processing and indexing policy documents.
+
+## 6. Prometheus Metrics Endpoint
+
+**Method:** GET
+
+**Endpoint:**
+
+`/metrics`
+
+**Purpose:**
+
+Exposes application metrics in Prometheus format.
+
+Example request:
+
+```bash
+curl http://localhost:8000/metrics
+```
+
+The available metrics depend on the operations performed by the application.
+
+Metrics support monitoring of request activity, latency, errors and other application operations.
+
+## 7. API Error Handling
+
+The API may return errors when:
+
+- A request contains invalid data.
+- Required fields are missing.
+- A document cannot be processed.
+- A downstream service is unavailable.
+- An internal processing operation fails.
+
+Clients should check the HTTP status code and response body before assuming a request was successful.
+
+## 8. Citation Handling
+
+The question-answering API can return citations associated with retrieved policy information.
+
+Citations help users identify the source document and page used to support an answer.
+
+Citation availability depends on the retrieved context and the information returned by the application.
+
+## 9. API Testing
+
+The following commands can be used to verify the main API functionality.
+
+Check Gateway readiness:
+
+```bash
+curl http://localhost:8000/health/ready
+```
+
+Submit a test question:
+
+```bash
+curl -X POST http://localhost:8000/api/v1/query \
+  -H "Content-Type: application/json" \
+  -d '{"question":"What is covered under the international travel insurance policy?"}'
+```
+
+Inspect available API routes:
+
+`http://localhost:8000/docs`
+
+## 10. Conclusion
+
+The InsureRAG API provides a REST interface for interacting with the insurance policy question-answering system.
+
+The Gateway coordinates the query workflow and returns generated answers with available source citations. Health and metrics endpoints support application verification and monitoring.

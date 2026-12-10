@@ -1,151 +1,201 @@
-# Dataset Analysis and Parser Selection
+# InsureRAG Dataset Documentation
 
-## Dataset Overview
+## 1. Introduction
 
-InsureRAG uses five insurance policy documents obtained from the UBL Insurers Policy Wordings repository. The dataset consists of 62 pages covering motor insurance, home insurance, personal accident insurance, domestic travel insurance and international travel insurance.
+The InsureRAG dataset consists of insurance policy PDF documents used to develop and evaluate the question-answering system.
 
-## Document Classification
+The documents contain policy terms, coverage details, exclusions, conditions, benefits and structured tables. The system processes this information to support semantic retrieval and context-grounded answer generation.
 
-Initial dataset inspection identified 42 pages containing directly extractable text and 20 image-only scanned pages. Conventional PDF text extraction was unsuccessful for the Home Insurance, Motor Insurance and Personal Accident Insurance documents, establishing the need for Optical Character Recognition (OCR).
+## 2. Source Documents
 
-## PDF Parser Comparison
+The project uses five insurance policy documents:
 
-PyMuPDF and pdfplumber were experimentally compared using the same five PDF documents on an Ubuntu development machine equipped with an Intel Core i5-8250U processor and 8 GB RAM.
+| No. | Document Category | Format |
+|---|---|---|
+| 1 | Domestic Travel Insurance | PDF |
+| 2 | Home Insurance | PDF |
+| 3 | Motor Insurance | PDF |
+| 4 | Personal Accident Insurance | PDF |
+| 5 | International Travel Insurance | PDF |
 
-| Metric | PyMuPDF | pdfplumber |
-|---|---:|---:|
-| Documents processed | 5 | 5 |
-| Pages processed | 62 | 62 |
-| Extracted characters | 102,226 | 75,695 |
-| Execution time | 1.6215 seconds | 16.0572 seconds |
-| Scanned pages identified | 20 | 20 |
+The documents contain a total of 62 pages.
 
-PyMuPDF completed the inspection workload approximately 9.9 times faster than pdfplumber. Consequently, PyMuPDF was selected as the primary PDF parsing and page-rendering library.
+## 3. Document Processing
 
-However, character count alone does not establish extraction accuracy. Differences in whitespace, formatting, duplicated content and reading order require further examination. The experiment represents a preliminary single-run performance comparison.
+The documents are processed through the Ingestion service.
 
-## Selected Processing Approach
+The processing workflow includes:
 
-A hybrid document-processing pipeline was selected using PyMuPDF for native text extraction and page rendering, pdfplumber for digital table extraction, Tesseract for optical character recognition and OpenCV for image preprocessing.
+1. Reading the uploaded PDF.
+2. Extracting textual content.
+3. Extracting structured table information.
+4. Dividing the extracted information into chunks.
+5. Generating embeddings for the chunks.
+6. Storing vectors and metadata in Qdrant.
 
-This approach supports both digitally generated and scanned insurance documents while preserving page-level source references required for grounded answer generation.
+The processing pipeline is designed to preserve relevant document information and page references for retrieval and citation.
 
-## Data Source
+## 4. Indexed Dataset Statistics
 
-UBL Insurers — Policy Wordings
+The data-pipeline acceptance test verified the following document and chunk coverage:
 
-https://ublinsurers.com/media/policy-wordings
-
-Dataset integrity is maintained through SHA-256 document hashes recorded in the dataset manifest.
-
-## Hybrid OCR Implementation
-
-The initial dataset inspection identified 42 digitally generated pages and 20 scanned pages across five insurance policy documents.
-
-A hybrid document extraction pipeline was implemented to support both document types while preserving page-level metadata.
-
-### Extraction Strategy
-
-1. PyMuPDF native text extraction is used for digitally generated PDF pages.
-2. PyMuPDF integrated Tesseract OCR is used for scanned pages at 300 DPI.
-3. When integrated OCR produces insufficient text, a background-removal fallback is applied.
-4. The fallback uses green-channel extraction, Gaussian background estimation, image division, Otsu thresholding and Tesseract page segmentation mode 6.
-5. Extracted text is retained with its document identifier, page number and extraction method for subsequent preprocessing and indexing.
-
-### Experimental Results
-
-| Extraction method | Pages successfully processed |
+| Document | Indexed Chunks |
 |---|---:|
-| Native PyMuPDF extraction | 42 |
-| Integrated Tesseract OCR | 16 |
-| Background-removal OCR fallback | 4 |
-| Failed extraction | 0 |
-| Total | 62 |
+| Domestic Travel Insurance | 53 |
+| Home Insurance | 39 |
+| Motor Insurance | 24 |
+| Personal Accident Insurance | 10 |
+| International Travel Insurance | 153 |
+| **Total** | **279** |
 
-The initial OCR implementation failed to recognize any text on page 7 of the Home Insurance Policy. The improved background-removal approach extracted 4,573 characters and 717 whitespace-delimited words from the same page.
+The acceptance test also verified 121 structured table chunks.
 
-The fallback strategy also successfully processed pages 8, 9 and 10 of the Home Insurance Policy.
+These statistics represent the indexed content verified during the acceptance test.
 
-All five original insurance documents were retained, preserving the original dataset snapshot.
+## 5. Vector Database
 
-The system achieved 100% page extraction coverage. However, this result does not establish perfect OCR accuracy. Manual verification of policy clauses, numerical values, exclusions and table relationships remains necessary before final indexing and evaluation.
+Qdrant is used as the vector database.
 
-## Evaluation questions
+The application uses the following collection:
 
-Each of the two members contributes 25 questions in `datasets/evaluation/`.
+`insurance_policies_v1`
 
-**Status:** `member_b.jsonl` holds Member B's 25 questions. `member_a.jsonl` and
-`all_questions.jsonl` do not exist yet.
+The collection stores document vectors and associated metadata required for semantic retrieval.
 
-### Source documents
+The metadata supports:
 
-The PDFs go in `datasets/raw/` (gitignored, so each member needs a local copy).
-They must be byte-identical to the files in `datasets/manifest.json` (SHA-256),
-because structured tables are bound to those hashes. `document_id` is the ID in
-the manifest.
+- Source document identification.
+- Page-level references.
+- Retrieval of relevant policy content.
+- Citation generation.
 
-| `document_id` | Content | Pages | Text layer |
-|---|---|---:|---|
-| `domestic_travel` | Domestic air travel | 19 | Yes |
-| `motor` | Private car | 3 | No (scanned) |
-| `personal_accident` | 24/7 Muhafiz accident | 3 | No (scanned) |
-| `international_travel` | International travel | 23 | Yes |
-| `home` | Home | 14 | No (scanned) |
+The existing Qdrant data is stored using a persistent Docker volume named:
 
-Member B's questions do not use `home`.
+`qdrant_dev_data`
 
-`page` is the PDF page number, counting from 1. `section` is the heading as
-printed, including its typos, without list numbering.
+This allows indexed information to remain available across routine container restarts.
 
-### Member B distribution
+## 6. Embedding Model
 
-| IDs | Category | Count |
-|---|---|---:|
-| B001–B007 | `simple_factual` | 7 |
-| B008–B012 | `complex_conditional` | 5 |
-| B013–B017 | `cross_document` | 5 |
-| B018–B020 | `exclusions_limitations` | 3 |
-| B021–B022 | `unanswerable` | 2 |
-| B023–B025 | `irrelevant` | 3 |
+The configured embedding model is:
 
-### Format
+`BAAI/bge-small-en-v1.5`
 
-JSONL: one JSON object per line, not a JSON array. Shown here on several lines
-for readability, with placeholder values:
+The model is used to generate vector representations of document chunks and user questions.
 
-```json
-{
-  "question_id": "B001",
-  "category": "simple_factual",
-  "question": "<question>",
-  "reference_answer": "<manually verified answer>",
-  "source_references": [
-    {"document_id": "<document id>", "page": 1, "section": "<section>"}
-  ],
-  "answerable": true
-}
-```
+These representations allow the Retrieval service to identify semantically relevant information.
 
-`unanswerable` and `irrelevant` records have `"answerable": false` and
-`"source_references": []`.
+## 7. Evaluation Dataset
 
-### Validation
+The project includes a separate evaluation dataset containing 50 questions.
+
+The questions are designed to evaluate different aspects of the RAG system, including:
+
+- General policy questions.
+- Coverage-related questions.
+- Exclusion-related questions.
+- Questions involving structured policy tables.
+- Questions requiring comparisons.
+- Questions that should be answered through retrieved evidence.
+- Unanswerable questions.
+- Irrelevant questions.
+
+The evaluation dataset also contains reference information used to validate the questions and their expected source ranges.
+
+## 8. Dataset Validation
+
+The evaluation dataset is validated through:
 
 ```bash
-uv run python scripts/validate_evaluation.py
+uv run python evaluation/validate_dataset.py
 ```
 
-The script checks structure, consistency and that each `document_id` is in the
-manifest. Every reference answer, page number and section must be verified
-manually against the source PDFs.
+The validation checks include:
 
-### Combining both members' files
+- Dataset structure.
+- Question distribution.
+- Unique question identifiers.
+- Reference ranges.
+- Answerability information.
 
-Once `member_a.jsonl` exists, check its format and IDs, then run:
+The validation completed successfully for the 50-question dataset.
+
+Human review and sign-off are separate from structural validation. A successful validation does not independently establish that every reference answer is factually correct.
+
+## 9. Data-Pipeline Acceptance Testing
+
+The data-pipeline acceptance test verifies important ingestion and retrieval operations.
+
+Run the test using:
 
 ```bash
-cat datasets/evaluation/member_a.jsonl datasets/evaluation/member_b.jsonl > datasets/evaluation/all_questions.jsonl
+QUERY_EMBEDDING_URL=http://localhost:8005 \
+uv run --group rag python scripts/test_data_pipeline_acceptance.py
 ```
 
-The combined file must contain 50 questions with unique IDs. Make sure
-`member_a.jsonl` ends with a newline, or `cat` will join two records on one line.
+The acceptance test verified:
+
+| Test | Result |
+|---|---|
+| Dataset integrity | PASS |
+| Document coverage | PASS |
+| Structured table coverage | PASS |
+| Service readiness | PASS |
+| Duplicate document prevention | PASS |
+| Invalid PDF handling | PASS |
+| Advanced retrieval API | PASS |
+| Prometheus metrics | PASS |
+
+**Overall Result: 8/8 tests passed.**
+
+## 10. Duplicate Document Handling
+
+The ingestion pipeline checks whether a document has already been indexed.
+
+When a duplicate document is submitted, the service identifies it and prevents duplicate indexing.
+
+During acceptance testing:
+
+- Existing vector points before upload: 279.
+- Existing vector points after duplicate upload: 279.
+- Document status: `duplicate`.
+- Newly indexed chunks: 0.
+
+This confirms that the duplicate upload did not increase the indexed point count.
+
+## 11. Invalid Document Handling
+
+The acceptance test also submitted an invalid PDF.
+
+The service returned HTTP 400 and remained operational.
+
+The existing Qdrant point count remained unchanged.
+
+This verifies that invalid document input is rejected without disrupting the existing indexed dataset.
+
+## 12. Dataset Limitations
+
+The current dataset has several limitations:
+
+- It contains only five insurance policy documents.
+- The number of evaluation questions is limited.
+- Some complex policy comparisons require better retrieval and context selection.
+- Table extraction quality can affect answers involving numerical values.
+- Further human review is required to establish the quality of all reference answers.
+
+## 13. Future Improvements
+
+Potential improvements include:
+
+- Adding more insurance policy documents.
+- Expanding the evaluation dataset.
+- Improving table extraction.
+- Increasing coverage of complex comparison questions.
+- Reviewing reference answers with human evaluators.
+- Adding more difficult questions to test retrieval robustness.
+
+## 14. Conclusion
+
+The dataset provides the source material for developing and evaluating InsureRAG.
+
+The five policy documents, structured table chunks and 50-question evaluation dataset provide a foundation for testing document ingestion, semantic retrieval and answer generation.

@@ -1,112 +1,282 @@
-# Running InsureRAG
+# InsureRAG Deployment Guide
 
-## 1. Prerequisites
+## 1. Introduction
 
-- Docker with Compose, and [uv](https://docs.astral.sh/uv/)
-- About 10 GB of free disk for images
-- A Groq API key for real answers
+This document explains how to configure, deploy and run InsureRAG using Docker Compose.
 
-## 2. Configuration
+The deployment includes three groups of services:
+
+1. Application services
+2. Data services
+3. Monitoring services
+
+The main Compose file combines all three groups.
+
+## 2. Prerequisites
+
+Ensure the following tools are installed:
+
+- Docker Engine
+- Docker Compose plugin
+- Python
+- uv
+- Git
+
+An API key from the configured LLM provider is required for real LLM answer generation.
+
+## 3. Environment Configuration
+
+The application uses environment variables for service configuration.
+
+Create a local `.env` file using `.env.example` as a reference.
+
+Configure the required values, including:
+
+- LLM provider API key.
+- LLM model name.
+- Pipeline mode.
+- Service URLs.
+- Embedding configuration.
+
+For real question answering, ensure that the relevant LLM and pipeline settings are configured for real operation.
+
+**Security note:** Do not share or commit the `.env` file because it may contain API credentials.
+
+## 4. Docker Compose Configuration
+
+The project contains four Compose configuration files:
+
+| File | Purpose |
+|---|---|
+| `docker-compose.yml` | Main configuration that includes the other Compose files |
+| `docker-compose.application.yml` | Gateway and Generation services |
+| `docker-compose.data.yml` | Qdrant, embeddings, Ingestion and Retrieval services |
+| `docker-compose.monitoring.yml` | Prometheus, Grafana, Loki and Alloy |
+
+The data configuration uses the existing Qdrant Docker volume:
+
+`qdrant_dev_data`
+
+This volume preserves the existing indexed vector data.
+
+Do not remove this volume during routine deployment or troubleshooting.
+
+## 5. Validate Configuration
+
+Before deployment, validate the Compose configuration:
 
 ```bash
-cp .env.example .env     # first time only
+docker compose config --quiet
 ```
 
-Set `GROQ_API_KEY`, `LLM_MODE=real`, `PIPELINE_MODE=real` and keep
-`QDRANT_COLLECTION=insurance_policies_v1`. Never commit `.env`.
+If the command completes without errors, the Compose configuration is valid.
 
-## 3. Dataset
+## 6. Start the Application
 
-The five PDFs are not in Git. Put them in `datasets/raw/`; they must match the
-SHA-256 values in `datasets/manifest.json`, otherwise table rows are not
-attached and the acceptance test fails.
-
-If you have the handover archive, `dataset-v1.tar.gz` holds the PDFs and the
-OCR cache (extract it into a temporary folder and copy `datasets/raw` and
-`datasets/processed` across).
+Use the required deployment command:
 
 ```bash
-mkdir -p datasets/processed/hybrid_extraction   # else Docker creates it as root
+docker compose up --build -d
 ```
 
-## 4. Start
+This command builds the required images and starts the services in detached mode.
+
+Check the service status:
 
 ```bash
-docker compose -f docker-compose.data.yml -f docker-compose.application.yml up -d --build
+docker compose ps
 ```
 
-The first start downloads the embedding model. Wait until this returns
-`{"status":"ready","pipeline_mode":"real"}`:
+The application should include the following services:
+
+- Gateway
+- Generation
+- Document Embedding
+- Query Embedding
+- Ingestion
+- Retrieval
+- Qdrant
+- Prometheus
+- Grafana
+- Loki
+- Alloy
+
+## 7. Network-Related Deployment Troubleshooting
+
+During deployment, Docker image downloads may fail because of network connectivity or Docker Hub timeouts.
+
+If the complete deployment command fails while downloading monitoring images, inspect the service status first:
+
+```bash
+docker compose ps
+```
+
+The application and data services can be started separately:
+
+```bash
+docker compose -f docker-compose.application.yml -f docker-compose.data.yml up --build -d
+```
+
+Monitoring services can then be started separately:
+
+```bash
+docker compose up -d prometheus loki alloy grafana
+```
+
+Check the final deployment status:
+
+```bash
+docker compose ps
+```
+
+This alternative approach is useful when image downloads fail for some services but the remaining application services can be started successfully.
+
+## 8. Verify Application Readiness
+
+Check the Gateway readiness endpoint:
 
 ```bash
 curl http://localhost:8000/health/ready
 ```
 
-Then fill the index **once**, by either method.
+A successful response should indicate that the application is ready.
 
-Restore a snapshot (fast; only into a collection that does not exist yet):
+Check the interactive API documentation:
 
-```bash
-curl -X POST 'http://localhost:6333/collections/insurance_policies_v1/snapshots/upload?priority=snapshot' \
-  -F 'snapshot=@/path/to/insurance_policies_v1-….snapshot'
+`http://localhost:8000/docs`
+
+The API documentation provides access to the available endpoints and request schemas.
+
+## 9. Access Monitoring Services
+
+After successful deployment, the monitoring interfaces are available locally.
+
+| Service | URL |
+|---|---|
+| Grafana | http://localhost:3000 |
+| Prometheus | http://localhost:9090 |
+| Loki | http://localhost:3100 |
+| Alloy | http://localhost:12345 |
+
+Grafana is the primary interface for viewing dashboards and exploring centralized logs.
+
+## 10. Verify Prometheus Targets
+
+Open the Prometheus interface:
+
+`http://localhost:9090`
+
+Navigate to the Targets page.
+
+The configured application monitoring targets should report an UP status when they are reachable.
+
+You can also execute the following PromQL query:
+
+```promql
+up
 ```
 
-Or index the PDFs (slower, runs OCR):
+A value of `1` indicates that the corresponding target is being scraped successfully.
 
-```bash
-uv run python scripts/index_dataset.py
+## 11. Verify Centralized Logging
+
+Open Grafana and navigate to Explore.
+
+Select Loki as the data source.
+
+Example LogQL query:
+
+```logql
+{container=~".+"}
 ```
 
-Open <http://localhost:8000>.
+To inspect logs from an individual service, use:
 
-Stop without losing data: use the same two `-f` options with `stop`. Do not add
-`-v` (deletes the index) or `--remove-orphans` (removes the other files'
-containers).
-
-## 5. Tests
-
-```bash
-uv sync --group rag                       # needed by the retrieval tests
-uv run --group rag python -m pytest -q
-uv run --group rag python -u -m scripts.test_data_pipeline_acceptance
-uv run python -m scripts.test_end_to_end  # sends 6 questions to the LLM
-uv run python scripts/validate_evaluation.py
-uv run ruff check .
+```logql
+{service="gateway"}
 ```
 
-The two end-to-end scripts need the services running and the index filled.
-Latest results: [experiments/acceptance/integration_report.md](experiments/acceptance/integration_report.md).
-
-Query retrieval directly:
-
-```bash
-uv run python scripts/query_data.py "What is the maximum duration of an international insured trip?"
-uv run python scripts/query_data.py --dense "…"
+```logql
+{service="generation"}
 ```
 
-## 6. Troubleshooting
+```logql
+{service="qdrant"}
+```
 
-- **`apt-get` fails with 403 while building ingestion:** some networks block
-  Debian over plain HTTP; the Dockerfile already uses HTTPS.
-- **Package download times out during a build:** run the build again; finished
-  layers are cached.
-- **Memory:** the data, application and monitoring stacks plus a Kind cluster
-  filled a 6.7 GB laptop including swap. Stop what you do not need.
-- **Upload says pages need review:** expected for scanned pages. Tick the box
-  on the page.
+Logs become available as services produce new log entries.
 
-## 7. Known limitations
+## 12. Useful Docker Commands
 
-- **Comparisons can miss one policy's evidence.** Selection guarantees only one
-  result per named policy. For the arm-loss comparison the one international
-  result is a baggage clause, so the system abstains, although the arm rows
-  (international pages 9 and 15) are indexed and among the candidates.
-- Document routing matches fixed phrases. A question naming a policy type
-  searches only that corpus policy, so other uploaded PDFs are excluded.
-- Text chunks all carry the section name `Policy wording`.
-- OCR text has not been manually verified.
-- Uploads have no authentication. Keep the gateway on localhost.
-- One upload at a time (others get HTTP 429). Re-uploading a scanned PDF runs
-  OCR again before reporting `duplicate`.
-- No automated answer-quality evaluation yet; `member_a.jsonl` is not available.
-- The Kubernetes manifests cover only gateway and generation, in mock mode.
+Check running services:
+
+```bash
+docker compose ps
+```
+
+View application logs:
+
+```bash
+docker compose logs --tail=100
+```
+
+View logs for a specific service:
+
+```bash
+docker compose logs --tail=100 gateway
+```
+
+Follow service logs:
+
+```bash
+docker compose logs -f gateway
+```
+
+Restart a service:
+
+```bash
+docker compose restart gateway
+```
+
+Stop the services:
+
+```bash
+docker compose stop
+```
+
+**Important:** Do not use `docker compose down -v` or remove the Qdrant data volume during normal troubleshooting. Doing so can delete persistent indexed data.
+
+## 13. API Endpoints
+
+The main application endpoints include:
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/health/live` | Liveness check |
+| GET | `/health/ready` | Readiness check |
+| GET | `/metrics` | Prometheus metrics |
+| GET | `/` | Root endpoint |
+| POST | `/api/v1/query` | Submit a question |
+| POST | `/api/v1/documents` | Document-related API operation |
+
+For request and response details, refer to [API Contracts](api-contracts.md).
+
+## 14. Deployment Verification Checklist
+
+After deployment, verify the following:
+
+- Docker Compose configuration is valid.
+- All required containers are running.
+- Gateway readiness endpoint responds successfully.
+- API documentation is accessible.
+- Qdrant is running and the expected collection is available.
+- Prometheus targets are reporting UP.
+- Grafana dashboards are accessible.
+- Loki is receiving application logs.
+- A real RAG query returns an answer and available citations.
+
+## 15. Conclusion
+
+InsureRAG is deployed using Docker Compose with separate configuration files for application, data and monitoring services.
+
+The deployment process provides a reproducible way to start and verify the application while preserving the existing Qdrant data volume.
