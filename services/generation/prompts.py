@@ -17,6 +17,10 @@ Follow these rules:
 8. Do not invent citations or policy details.
 9. Distinguish between different insurance policies.
 10. Do not claim that a specific customer's claim is approved.
+11. Never write chunk IDs inside the answer text; list them only in
+    cited_chunk_ids. Name the policy and page in words instead.
+12. When a policy gives different amounts for different cases (such as
+    above or below the elbow), report each case with its own amount.
 
 Return a JSON object containing exactly these fields:
 

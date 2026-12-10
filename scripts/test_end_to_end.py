@@ -9,6 +9,7 @@ Usage:
 
 import json
 import os
+import re
 import sys
 import time
 from datetime import UTC, datetime
@@ -47,6 +48,10 @@ def record(name, passed, **details):
     print("     ", json.dumps(details)[:900], flush=True)
 
 
+# Figures an answer must contain, checked against the source tables.
+EXPECTED_FIGURES = {"comparison": ("45%", "50%", "60%", "65%")}
+
+
 def ask(name, question, expected):
     response = client.post("/api/v1/query", json={"question": question})
     if response.status_code != 200:
@@ -61,6 +66,10 @@ def ask(name, question, expected):
             not data["abstained"]
             and expected <= {c["document_id"] for c in citations}
             and all(c["document_name"] and c["page"] >= 1 for c in citations)
+            and all(
+                figure in re.sub(r"\s+%", "%", data["answer"])
+                for figure in EXPECTED_FIGURES.get(name, ())
+            )
         )
     record(
         name,

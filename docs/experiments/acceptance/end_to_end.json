@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-09T02:42:31.940234+00:00",
+  "timestamp": "2026-12-10T06:31:46.029606+00:00",
   "total_tests": 9,
   "passed": 8,
   "failed": 1,
@@ -22,13 +22,13 @@
       "status": "PASS",
       "http_status": 200,
       "body": {
-        "request_id": "cb741aa8-166f-4591-ab9e-ec5599b1a92e",
+        "request_id": "5f585991-2539-480c-a5d0-4569081b3bf0",
         "document_id": "domestic_travel",
         "filename": "Domestic-Air-Travel-Policy-Wording.pdf",
         "status": "duplicate",
         "pages": 19,
         "chunks_indexed": 0,
-        "latency_ms": 810.4170019942103,
+        "latency_ms": 1202.1477209998466,
         "pages_requiring_review": [
           4
         ]
@@ -37,46 +37,50 @@
     {
       "test": "general",
       "status": "PASS",
-      "answer": "The maximum duration of a covered international trip is capped at 62 days or 92 consecutive days abroad, depending on the purchased insurance programme.",
+      "answer": "The maximum duration of any Covered Trip is limited to 62 days or 92 days, depending on the purchased insurance program.",
       "abstained": false,
       "citations": [
         "international_travel p.2",
         "international_travel p.1"
       ],
       "retrieved": 7,
-      "latency_ms": 810
+      "latency_ms": 1519
     },
     {
       "test": "exclusion",
       "status": "PASS",
-      "answer": "The policy excludes coverage for the following general situations:\n1. Intentional self\u2011injury, suicide or attempted suicide (whether felonious or not).\n2. War, invasion, act of foreign enemy, hostilities, civil war, mutiny, rebellion, revolution, insurrection, strike, civil commotion, military or usurped power.\n3. The insured being under the influence of intoxicating liquor or drug, having a venereal disease or insanity, or being affected by pregnancy, childbirth, abortion, miscarriage or related complications.\n4. Engaging in certain high\u2011risk activities such as:\n   \u2022 Flying or air travel (except as a passenger in a fully licensed passenger\u2011carrying aircraft or helicopter), polo, steeplechasing, professional football, mountaineering requiring ropes or guides, winter sports, riding or driving in any race or during testing/practice, and occupational use of power\u2011driven woodworking machinery.\n",
+      "answer": "The Personal\u2011Accident policy excludes coverage for deaths or bodily injuries that arise from:\n1. Intentional self\u2011injury, suicide or attempted suicide (whether felonious or not).\n2. War\u2011related events or acts of foreign enemy, hostilities, civil war, mutiny, rebellion, revolution, insurrection, strike, civil commotion, military or usurped power.\n3. Incidents occurring while the insured is under the influence of intoxicating liquor or drugs, or suffering from venereal disease, insanity, or complications of childbirth, pregnancy, abortion or miscarriage.\n4. Participation in certain high\u2011risk activities, including: flying or air travel (other than as a licensed passenger), polo, steeplechasing, professional football, mountaineering that requires ropes or guides, winter sports, riding or driving in any kind of race, test or practice, and occupational use of power\u2011driven woodworking machinery.",
       "abstained": false,
       "citations": [
-        "personal_accident p.2",
         "personal_accident p.2"
       ],
       "retrieved": 8,
-      "latency_ms": 3298
+      "latency_ms": 2249
     },
     {
       "test": "table",
       "status": "PASS",
-      "answer": "For a motor vehicle aged 25 to 36 months, the policy applies a depreciation rate of 30%.",
+      "answer": "30%",
       "abstained": false,
       "citations": [
         "motor p.3"
       ],
       "retrieved": 6,
-      "latency_ms": 2562
+      "latency_ms": 1203
     },
     {
       "test": "comparison",
       "status": "FAIL",
-      "answer": "The available insurance policies do not provide sufficient information to answer this question.",
-      "abstained": true,
-      "citations": [],
-      "retrieved": 5,
-      "latency_ms": 456
+      "answer": "Under the Domestic\u2011Air\u2011Travel policy, loss of an arm is paid as a percentage of the accidental\u2011death sum insured: 45\u202f% if the amputation is below the elbow and 50\u202f% if it is above the elbow. In the International\u2011Travel policy the corresponding indemnities are higher \u2013 60\u202f% for a below\u2011elbow amputation and 65\u202f% for an above\u2011elbow amputation (with a special 100\u202f% clause for amputation at the humerus\u2011articulation level, which is a distinct injury category). Thus, the international policy provides a greater percentage of compensation for each arm loss scenario.",
+      "abstained": false,
+      "citations": [
+        "domestic_travel p.4",
+        "domestic_travel p.4",
+        "international_travel p.9",
+        "international_travel p.9"
+      ],
+      "retrieved": 10,
+      "latency_ms": 1641
     },
     {
       "test": "unanswerable",
@@ -85,7 +89,7 @@
       "abstained": true,
       "citations": [],
       "retrieved": 7,
-      "latency_ms": 2080
+      "latency_ms": 1375
     },
     {
       "test": "irrelevant",
@@ -94,7 +98,7 @@
       "abstained": true,
       "citations": [],
       "retrieved": 5,
-      "latency_ms": 681
+      "latency_ms": 1061
     }
   ]
 }

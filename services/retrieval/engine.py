@@ -1,7 +1,11 @@
 from time import perf_counter
-from .candidate_search import search_candidates, select_balanced_results
+from .candidate_search import (
+    MAX_COMPARISON_RESULTS,
+    search_candidates,
+    select_balanced_results,
+)
 from .context_expander import expand_contexts
-from .document_router import detect_documents
+from .document_router import comparison_subject, detect_documents
 from .reranker import rerank
 
 
@@ -22,8 +26,18 @@ def retrieve_contexts(client, collection, body):
     timings['search'] = perf_counter() - start
     start = perf_counter()
     if body.question:
-        ranked = rerank(body.question, candidates, top_k=len(candidates))
-        ranked = select_balanced_results(ranked, documents, body.top_k)
+        ranking_question = (
+            comparison_subject(body.question, documents)
+            if len(documents) > 1 else body.question
+        )
+        ranked = rerank(ranking_question, candidates, top_k=len(candidates))
+        ranked = select_balanced_results(
+            ranked, documents, body.top_k,
+            max_results=min(
+                body.max_contexts or MAX_COMPARISON_RESULTS,
+                MAX_COMPARISON_RESULTS,
+            ),
+        )
     else:
         ranked = candidates[:body.top_k]
     timings['rerank'] = perf_counter() - start
@@ -31,7 +45,7 @@ def retrieve_contexts(client, collection, body):
     if body.question and body.expand_neighbors:
         contexts = expand_contexts(
             client, collection, ranked, window=1,
-            max_contexts=body.max_contexts or max(8, body.top_k),
+            max_contexts=body.max_contexts or max(8, body.top_k, len(ranked)),
             max_anchors=3,
         )
     else:

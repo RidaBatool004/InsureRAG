@@ -1,0 +1,20 @@
+{
+  "run_at": "2026-12-10T07:40:33Z",
+  "note": "comparison check only; the full end-to-end suite was not rerun (LLM daily quota)",
+  "results": [
+    {
+      "test": "comparison",
+      "status": "PASS",
+      "answer": "Under the Domestic\u2011Air\u2011Travel policy, a loss of an arm below the elbow entitles the insured to 45\u202f% of the accidental\u2011death sum insured, whereas a loss above the elbow yields 50\u202f% of the sum insured. By contrast, the International Travel policy pays 60\u202f% of the sum insured for an amputation below the elbow and 65\u202f% for an amputation at or above the elbow. Thus, the international policy provides a higher indemnity percentage for both below\u2011elbow and above\u2011elbow arm losses.",
+      "abstained": false,
+      "citations": [
+        "domestic_travel p.4",
+        "domestic_travel p.4",
+        "international_travel p.9",
+        "international_travel p.9"
+      ],
+      "retrieved": 10,
+      "latency_ms": 1932
+    }
+  ]
+}
