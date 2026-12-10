@@ -6,6 +6,17 @@ services:
     volumes:
       - qdrant_data:/qdrant/storage
     restart: unless-stopped
+    healthcheck:
+      # The image has no curl, so bash speaks HTTP itself.
+      test:
+        - CMD
+        - bash
+        - -c
+        - "exec 3<>/dev/tcp/127.0.0.1/6333 && printf 'GET /readyz HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q 'ready' <&3"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
 
   document-embedding:
     build:
@@ -63,7 +74,7 @@ services:
       - ./datasets/processed/hybrid_extraction:/app/datasets/processed/hybrid_extraction:ro
     depends_on:
       qdrant:
-        condition: service_started
+        condition: service_healthy
       document-embedding:
         condition: service_healthy
     restart: unless-stopped
@@ -89,7 +100,7 @@ services:
       - "127.0.0.1:8003:8000"
     depends_on:
       qdrant:
-        condition: service_started
+        condition: service_healthy
     restart: unless-stopped
     healthcheck:
       test:
@@ -103,7 +114,8 @@ services:
       start_period: 30s
 
 volumes:
+  # Created on first start if it does not exist. Set QDRANT_VOLUME to reuse an
+  # index held in another volume. Never run `docker compose down -v`.
   qdrant_data:
-    external: true
-    name: qdrant_dev_data
+    name: ${QDRANT_VOLUME:-qdrant_dev_data}
   model_cache:

@@ -1,0 +1,274 @@
+{
+  "input_validation": {
+    "run_at": "2026-12-10T07:11:00.830658+00:00",
+    "checks": [
+      {
+        "check": "empty question",
+        "expected": "HTTP 422",
+        "actual": "HTTP 422",
+        "passed": true
+      },
+      {
+        "check": "question of only spaces",
+        "expected": "HTTP 422",
+        "actual": "HTTP 422",
+        "passed": true
+      },
+      {
+        "check": "question over 2000 characters",
+        "expected": "HTTP 422",
+        "actual": "HTTP 422",
+        "passed": true
+      },
+      {
+        "check": "missing question",
+        "expected": "HTTP 422",
+        "actual": "HTTP 422",
+        "passed": true
+      }
+    ]
+  },
+  "invalid_pdf": {
+    "run_at": "2026-12-10T07:11:01.127031+00:00",
+    "checks": [
+      {
+        "check": "plain text named .pdf",
+        "expected": "HTTP 400 or 422 with a message",
+        "actual": {
+          "status": 400,
+          "detail": "Invalid PDF"
+        },
+        "passed": true
+      },
+      {
+        "check": "PDF header followed by garbage",
+        "expected": "HTTP 400 or 422 with a message",
+        "actual": {
+          "status": 400,
+          "detail": "Invalid PDF"
+        },
+        "passed": true
+      },
+      {
+        "check": "wrong file extension",
+        "expected": "HTTP 400 or 422 with a message",
+        "actual": {
+          "status": 400,
+          "detail": "Expected PDF"
+        },
+        "passed": true
+      },
+      {
+        "check": "production collection unchanged",
+        "expected": 279,
+        "actual": 279,
+        "passed": true
+      }
+    ]
+  },
+  "duplicate_pdf": {
+    "run_at": "2026-12-10T07:11:01.560879+00:00",
+    "checks": [
+      {
+        "check": "first upload is indexed",
+        "expected": "status indexed",
+        "actual": {
+          "status": "indexed",
+          "document_id": "motor",
+          "filename": "Motor-Insurance-Policy-Wording.pdf",
+          "pages": 3,
+          "chunks_indexed": 24,
+          "latency_ms": 4577.070702999663,
+          "pages_requiring_review": [
+            1,
+            2,
+            3
+          ]
+        },
+        "passed": true
+      },
+      {
+        "check": "same PDF under another name",
+        "expected": "status duplicate, 0 chunks",
+        "actual": {
+          "status": "duplicate",
+          "document_id": "motor",
+          "filename": "Motor-Insurance-Policy-Wording.pdf",
+          "pages": 3,
+          "chunks_indexed": 0,
+          "latency_ms": 53.70342900005198,
+          "pages_requiring_review": [
+            1,
+            2,
+            3
+          ]
+        },
+        "passed": true
+      },
+      {
+        "check": "no extra vectors",
+        "expected": 24,
+        "actual": 24,
+        "passed": true
+      },
+      {
+        "check": "production collection unchanged",
+        "expected": 279,
+        "actual": 279,
+        "passed": true
+      }
+    ]
+  },
+  "llm_unavailable": {
+    "run_at": "2026-12-10T07:33:56.579184+00:00",
+    "checks": [
+      {
+        "check": "LLM provider rejects the request",
+        "expected": "HTTP 502/503 with a short message",
+        "actual": {
+          "status": 502,
+          "detail": "Downstream service failed",
+          "ms": 852
+        },
+        "passed": true
+      },
+      {
+        "check": "generation service stopped",
+        "expected": "HTTP 502/503 with a short message",
+        "actual": {
+          "status": 503,
+          "detail": "Downstream service unavailable",
+          "ms": 684
+        },
+        "passed": true
+      },
+      {
+        "check": "generation ready after restore",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      }
+    ]
+  },
+  "high_concurrency": {
+    "run_at": "2026-12-10T07:34:09.262149+00:00",
+    "checks": [
+      {
+        "check": "100 simultaneous requests",
+        "expected": "all succeed or fail cleanly",
+        "actual": {
+          "status_codes": {
+            "200": 100
+          },
+          "median_ms": 2982,
+          "max_ms": 5223
+        },
+        "passed": true
+      },
+      {
+        "check": "every request succeeded",
+        "expected": 100,
+        "actual": 100,
+        "passed": true
+      },
+      {
+        "check": "gateway ready afterwards",
+        "expected": 200,
+        "actual": 200,
+        "passed": true
+      }
+    ]
+  },
+  "graceful_shutdown": {
+    "run_at": "2026-12-10T07:34:25.190206+00:00",
+    "checks": [
+      {
+        "check": "gateway stops on SIGTERM",
+        "expected": "exit code 0",
+        "actual": "exit code 0",
+        "passed": true
+      },
+      {
+        "check": "retrieval stops on SIGTERM",
+        "expected": "exit code 0",
+        "actual": "exit code 0",
+        "passed": true
+      },
+      {
+        "check": "generation stops on SIGTERM",
+        "expected": "exit code 0",
+        "actual": "exit code 0",
+        "passed": true
+      },
+      {
+        "check": "stack ready again",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      }
+    ]
+  },
+  "qdrant_down": {
+    "run_at": "2026-12-10T07:34:32.671167+00:00",
+    "checks": [
+      {
+        "check": "query while Qdrant is down",
+        "expected": "HTTP 502/503/504 with a short message",
+        "actual": {
+          "status": 503,
+          "detail": "Downstream service failed",
+          "ms": 61
+        },
+        "passed": true
+      },
+      {
+        "check": "retrieval readiness",
+        "expected": "HTTP 503",
+        "actual": "HTTP 503",
+        "passed": true
+      },
+      {
+        "check": "ServiceUnavailable alert for qdrant",
+        "expected": "firing",
+        "actual": "firing",
+        "passed": true
+      },
+      {
+        "check": "retrieval after restart",
+        "expected": "HTTP 200 with chunks",
+        "actual": {
+          "status": 200,
+          "chunks": 8
+        },
+        "passed": true
+      },
+      {
+        "check": "index survived the restart",
+        "expected": 279,
+        "actual": 279,
+        "passed": true
+      }
+    ]
+  },
+  "replica_failure": {
+    "run_at": "2026-12-10T07:36:56.361544+00:00",
+    "checks": [
+      {
+        "check": "requests before the kill",
+        "expected": "all HTTP 200",
+        "actual": {
+          "200": 26
+        },
+        "passed": true
+      },
+      {
+        "check": "requests after the kill",
+        "expected": "at most 2 failures, none after 10 s",
+        "actual": {
+          "200": 73
+        },
+        "passed": true
+      }
+    ]
+  }
+}
