@@ -54,7 +54,9 @@ def test_questions_include_answerable_and_off_topic():
 
 
 def test_required_fields_match_gateway_response_schema():
-    assert REQUIRED_FIELDS == set(QueryResponse.model_fields)
+    # contexts and usage are only filled when include_contexts is requested.
+    optional = {"contexts", "usage"}
+    assert REQUIRED_FIELDS == set(QueryResponse.model_fields) - optional
 
 
 async def test_simulated_prefix_matches_mock_generation(monkeypatch):

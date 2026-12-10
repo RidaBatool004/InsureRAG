@@ -31,7 +31,9 @@ from .config import settings
 from .schemas import (
     QueryRequest,
     QueryResponse,
-    Citation
+    Citation,
+    RetrievedContext,
+    Usage
 )
 
 from .clients import (
@@ -89,8 +91,11 @@ ABSTENTIONS = Counter(
 @asynccontextmanager
 async def lifespan(app):
 
+    # retries covers failed connections only, so a request is never sent
+    # twice: it lets a call move on while a replica is restarting.
     async with httpx.AsyncClient(
-        timeout=settings.upstream_timeout_seconds
+        timeout=settings.upstream_timeout_seconds,
+        transport=httpx.AsyncHTTPTransport(retries=2)
     ) as client:
 
         app.state.http_client = client
@@ -317,6 +322,9 @@ async def query(
             duration_ms=elapsed,
             retrieved_count=len(contexts),
             retrieved_chunk_ids=list(chunk_map),
+            retrieved_document_ids=sorted(
+                {chunk["document_id"] for chunk in contexts}
+            ),
             abstained=abstained,
             simulated=simulated
         )
@@ -330,7 +338,18 @@ async def query(
             latency_ms=elapsed,
             retrieved_count=len(contexts),
             simulated=simulated,
-            pipeline_mode=settings.pipeline_mode
+            pipeline_mode=settings.pipeline_mode,
+            contexts=[
+                RetrievedContext(**{
+                    key: chunk[key]
+                    for key in RetrievedContext.model_fields
+                })
+                for chunk in contexts
+            ] if body.include_contexts else None,
+            usage=Usage(
+                input_tokens=generated.get("input_tokens", 0),
+                output_tokens=generated.get("output_tokens", 0)
+            ) if body.include_contexts else None
         )
 
     except httpx.TimeoutException:

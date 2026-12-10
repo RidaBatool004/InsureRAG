@@ -10,9 +10,11 @@ from unittest.mock import Mock
 import httpx
 import pytest
 from fastapi.testclient import TestClient
+from pydantic import ValidationError
 
 from services.gateway import main as gateway
 from services.gateway.clients import retrieve_contexts as gateway_retrieve
+from services.gateway.schemas import QueryRequest
 from services.generation.schemas import GenerationRequest
 from services.retrieval import engine
 from services.retrieval.schemas import Query
@@ -113,3 +115,34 @@ def test_corpus_pdf_keeps_manifest_identity():
 
     assert ingestion.manifest_entry(motor["sha256"]) == motor
     assert ingestion.manifest_entry(hashlib.sha256(b"x").hexdigest()) is None
+
+
+@pytest.mark.parametrize("include", [True, False])
+def test_contexts_are_returned_only_on_request(monkeypatch, include):
+    monkeypatch.setattr(gateway.settings, "pipeline_mode", "mock")
+
+    def handler(request):
+        return httpx.Response(200, json={
+            "answer": "a", "cited_chunk_ids": ["synthetic-motor-p4-c1"],
+            "abstained": False, "input_tokens": 7, "output_tokens": 3,
+        })
+
+    with TestClient(gateway.app) as client:
+        gateway.app.state.http_client = httpx.AsyncClient(
+            transport=httpx.MockTransport(handler)
+        )
+        body = client.post("/api/v1/query", json={
+            "question": "motor cover?", "include_contexts": include,
+        }).json()
+
+    if include:
+        assert body["contexts"][0]["page"] == 4
+        assert body["usage"] == {"input_tokens": 7, "output_tokens": 3}
+    else:
+        assert body["contexts"] is None and body["usage"] is None
+
+
+def test_blank_question_is_rejected_at_the_gateway():
+    with pytest.raises(ValidationError):
+        QueryRequest(question="   ")
+    assert QueryRequest(question="  hi  ").question == "hi"

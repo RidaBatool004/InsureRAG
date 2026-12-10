@@ -28,6 +28,17 @@ REQUIRED_FIELDS = (
     "source_references",
     "answerable",
 )
+# Review and provenance metadata added in dataset v2.
+OPTIONAL_FIELDS = (
+    "manually_verified",
+    "verification_status",
+    "dataset_version",
+    "reviewed_by",
+    "dataset_owner",
+    "llm_reviewed",
+    "review_method",
+    "tags",
+)
 REFERENCE_FIELDS = ("document_id", "page", "section")
 
 # category -> (first ID number, last ID number)
@@ -84,7 +95,7 @@ def _check_record(record: dict, where: str) -> list[str]:
     errors += [
         f"{where}: unexpected field '{field}'"
         for field in record
-        if field not in REQUIRED_FIELDS
+        if field not in REQUIRED_FIELDS + OPTIONAL_FIELDS
     ]
 
     for field in ("question_id", "question", "reference_answer"):
@@ -92,6 +103,8 @@ def _check_record(record: dict, where: str) -> list[str]:
             errors.append(f"{where}: '{field}' must be a non-empty string")
 
     category = record.get("category")
+    # Dataset v2 names this category "exclusions".
+    category = "exclusions_limitations" if category == "exclusions" else category
     known = isinstance(category, str) and category in CATEGORY_RANGES
     if "category" in record and not known:
         errors.append(f"{where}: unknown category {category!r}")
@@ -188,7 +201,8 @@ def validate(path: Path) -> tuple[list[dict], list[str]]:
         errors.append(f"Unexpected question IDs: {', '.join(unexpected)}")
 
     counts = Counter(
-        record["category"]
+        "exclusions_limitations"
+        if record["category"] == "exclusions" else record["category"]
         for record in records
         if isinstance(record.get("category"), str)
     )
