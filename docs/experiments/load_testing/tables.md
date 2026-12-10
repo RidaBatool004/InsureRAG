@@ -66,3 +66,26 @@ Run length 45 s, wait 1-3 s between requests.
 
 ![p95_latency](p95_latency.svg)
 
+## Real pipeline test (real LLM)
+
+Run length 120 s, wait 30-40 s between requests.
+
+| replicas | users | requests | failed | req/s | avg ms | p50 ms | p95 ms | p99 ms | error % |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 1 | 4 | 0 | 0.03 | 2729 | 2900 | 3300 | 3300 | 0 |
+| 1 | 3 | 10 | 1 | 0.07 | 11046 | 4100 | 40928 | 40928 | 10 |
+
+### CPU (mean %, summed over replicas), peak memory (MiB) and mean time in service (ms)
+
+| replicas | users | gateway | query-embedding | retrieval | generation | qdrant | embed ms | retrieve ms | generate ms |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 1 | 1% / 59 | 1% / 563 | 1% / 102 | 1% / 58 | 0% / 162 | 32 | 29 | 2587 |
+| 1 | 3 | 0% / 58 | 2% / 524 | 1% / 95 | 1% / 58 | 0% / 164 | 35 | 39 | 12996 |
+
+### Requests received by each replica
+
+| replicas | users | gateway | query-embedding | retrieval | generation |
+|---:|---:|---|---|---|---|
+| 1 | 1 | 4 | 13 | 13 | 13 |
+| 1 | 3 | 10 | 21 | 21 | 21 |
+

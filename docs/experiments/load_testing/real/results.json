@@ -1,0 +1,203 @@
+{
+  "runs": [
+    {
+      "replicas": 1,
+      "users": 1,
+      "status": "executed",
+      "finished_at": "2026-12-10T09:47:21.151107+00:00",
+      "elapsed_s": 120.3,
+      "request_count": 4,
+      "failure_count": 0,
+      "requests_per_second": 0.03418357383980688,
+      "average_response_time_ms": 2729.0406239999356,
+      "median_response_time_ms": 2900.0,
+      "p95_response_time_ms": 3300.0,
+      "error_rate_percent": 0.0,
+      "p99_response_time_ms": 3300.0,
+      "requests_by_replica": {
+        "gateway": {
+          "gateway1": 4
+        },
+        "query-embedding": {
+          "query-embedding1": 13
+        },
+        "retrieval": {
+          "retrieval1": 13
+        },
+        "generation": {
+          "generation1": 13
+        }
+      },
+      "resources": {
+        "alloy": {
+          "cpu_percent_mean": 0.3,
+          "memory_mib_max": 88.4
+        },
+        "dev-control": {
+          "cpu_percent_mean": 12.7,
+          "memory_mib_max": 798.3
+        },
+        "document-embedding": {
+          "cpu_percent_mean": 0.4,
+          "memory_mib_max": 13.8
+        },
+        "gateway": {
+          "cpu_percent_mean": 0.8,
+          "memory_mib_max": 58.7
+        },
+        "generation": {
+          "cpu_percent_mean": 0.7,
+          "memory_mib_max": 57.6
+        },
+        "grafana": {
+          "cpu_percent_mean": 1.0,
+          "memory_mib_max": 272.0
+        },
+        "ingestion": {
+          "cpu_percent_mean": 0.9,
+          "memory_mib_max": 19.8
+        },
+        "lb": {
+          "cpu_percent_mean": 0.1,
+          "memory_mib_max": 22.2
+        },
+        "loki": {
+          "cpu_percent_mean": 0.6,
+          "memory_mib_max": 75.6
+        },
+        "prometheus": {
+          "cpu_percent_mean": 0.3,
+          "memory_mib_max": 50.8
+        },
+        "qdrant": {
+          "cpu_percent_mean": 0.4,
+          "memory_mib_max": 161.5
+        },
+        "query-embedding": {
+          "cpu_percent_mean": 1.0,
+          "memory_mib_max": 563.0
+        },
+        "retrieval": {
+          "cpu_percent_mean": 1.0,
+          "memory_mib_max": 102.1
+        }
+      },
+      "service_latency_ms": {
+        "query-embedding": 31.6,
+        "retrieval": 29.2,
+        "generation": 2586.6
+      }
+    },
+    {
+      "replicas": 1,
+      "users": 3,
+      "status": "executed",
+      "finished_at": "2026-12-10T09:51:16.652859+00:00",
+      "elapsed_s": 149.9,
+      "request_count": 10,
+      "failure_count": 1,
+      "requests_per_second": 0.06688201625255523,
+      "average_response_time_ms": 11046.401970499755,
+      "median_response_time_ms": 4100.0,
+      "p95_response_time_ms": 40928.0,
+      "error_rate_percent": 10.0,
+      "p99_response_time_ms": 40928.0,
+      "requests_by_replica": {
+        "gateway": {
+          "gateway1": 10
+        },
+        "query-embedding": {
+          "query-embedding1": 21
+        },
+        "retrieval": {
+          "retrieval1": 21
+        },
+        "generation": {
+          "generation1": 21
+        }
+      },
+      "resources": {
+        "alloy": {
+          "cpu_percent_mean": 0.3,
+          "memory_mib_max": 85.8
+        },
+        "dev-control": {
+          "cpu_percent_mean": 12.9,
+          "memory_mib_max": 800.5
+        },
+        "document-embedding": {
+          "cpu_percent_mean": 0.6,
+          "memory_mib_max": 14.7
+        },
+        "gateway": {
+          "cpu_percent_mean": 0.4,
+          "memory_mib_max": 58.0
+        },
+        "generation": {
+          "cpu_percent_mean": 1.1,
+          "memory_mib_max": 57.7
+        },
+        "grafana": {
+          "cpu_percent_mean": 0.8,
+          "memory_mib_max": 234.7
+        },
+        "ingestion": {
+          "cpu_percent_mean": 0.7,
+          "memory_mib_max": 17.5
+        },
+        "lb": {
+          "cpu_percent_mean": 0.1,
+          "memory_mib_max": 18.3
+        },
+        "loki": {
+          "cpu_percent_mean": 0.6,
+          "memory_mib_max": 73.1
+        },
+        "prometheus": {
+          "cpu_percent_mean": 0.4,
+          "memory_mib_max": 55.7
+        },
+        "qdrant": {
+          "cpu_percent_mean": 0.5,
+          "memory_mib_max": 163.5
+        },
+        "query-embedding": {
+          "cpu_percent_mean": 1.5,
+          "memory_mib_max": 524.4
+        },
+        "retrieval": {
+          "cpu_percent_mean": 0.9,
+          "memory_mib_max": 94.8
+        }
+      },
+      "service_latency_ms": {
+        "query-embedding": 34.8,
+        "retrieval": 39.4,
+        "generation": 12995.5
+      }
+    }
+  ],
+  "host": {
+    "os": "Linux-7.0.0-30-generic-x86_64-with-glibc2.43",
+    "python": "3.12.16",
+    "logical_cpus": 12,
+    "cpu": "AMD Ryzen 5 7430U with Radeon Graphics",
+    "memory_total_mb": 6816,
+    "memory_available_mb": 1970,
+    "swap_total_mb": 4095,
+    "swap_free_mb": 676
+  },
+  "settings": {
+    "llm_mode": "real",
+    "users": [
+      1,
+      3
+    ],
+    "replicas": [
+      1
+    ],
+    "duration": 120,
+    "min_wait": 30.0,
+    "max_wait": 40.0
+  }
+}

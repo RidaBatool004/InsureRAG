@@ -1,0 +1,74 @@
+{
+  "captured_at": "2026-12-10T08:40:29.070942+00:00",
+  "cause": "real LLM rate-limit rejections (HTTP 503) while evaluation answers were being collected",
+  "alerts": [
+    {
+      "labels": {
+        "alertname": "HighErrorRate",
+        "severity": "critical"
+      },
+      "annotations": {
+        "description": "Error rate has been 100% for 5 minutes.",
+        "summary": "Gateway query error rate is above 5%"
+      },
+      "state": "firing",
+      "activeAt": "2026-12-10T08:31:05.075193791Z",
+      "value": "1e+00"
+    }
+  ],
+  "rules": [
+    {
+      "name": "HighQueryLatency",
+      "health": "ok",
+      "state": "inactive",
+      "duration": 300
+    },
+    {
+      "name": "HighErrorRate",
+      "health": "ok",
+      "state": "firing",
+      "duration": 300
+    },
+    {
+      "name": "ServiceUnavailable",
+      "health": "ok",
+      "state": "inactive",
+      "duration": 120
+    }
+  ],
+  "alertmanagers": [],
+  "targets": [
+    {
+      "job": "document-embedding",
+      "health": "up"
+    },
+    {
+      "job": "gateway",
+      "health": "up"
+    },
+    {
+      "job": "generation",
+      "health": "up"
+    },
+    {
+      "job": "host",
+      "health": "up"
+    },
+    {
+      "job": "ingestion",
+      "health": "up"
+    },
+    {
+      "job": "qdrant",
+      "health": "up"
+    },
+    {
+      "job": "query-embedding",
+      "health": "up"
+    },
+    {
+      "job": "retrieval",
+      "health": "up"
+    }
+  ]
+}

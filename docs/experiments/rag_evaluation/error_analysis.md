@@ -1,17 +1,27 @@
 # Error analysis
 
-Run of 2026-12-10, 44 of 50 questions. Scores per question are in
+Run of 2026-12-10, all 50 questions. Scores per question are in
 [results.csv](results.csv).
 
-## What is missing
+## Coverage
 
-A015, A016, A017 and B014 (cross-document), A020 (exclusion) and A021
-(unanswerable) were not collected after the router fix: the LLM's daily token
-limit was reached. Their answers from **before** the fix are in
-`before_router_fix.jsonl` and are not scored. Cross-document results therefore
-rest on 6 of 10 questions and must not be read as final.
+44 questions were collected before the LLM's daily token limit was reached. The
+other six (A015, A016, A017, A020, A021, B014) were collected the same day with
+the same code, models and retrieval settings. The 44-question results are kept
+in [../history/2026-12-10_run1/rag_evaluation/](../history/2026-12-10_run1/rag_evaluation/).
 
-## Wrong abstentions (3 of 35 answerable)
+| Measure (answerable questions) | 44 of 50 | 50 of 50 | scored on |
+|---|---:|---:|---:|
+| answer relevancy | 0.793 | 0.799 | 40 |
+| faithfulness | 0.994 | 0.995 | 37 |
+| context precision | 0.862 | 0.864 | 37 |
+| context recall | 0.943 | 0.950 | 37 |
+| answer correctness | 0.817 | 0.821 | 40 |
+
+Relevancy and correctness include the three wrong abstentions as zero. The other
+three metrics are only defined for questions that were answered.
+
+## Wrong abstentions (3 of 40 answerable)
 
 | ID | What happened | Cause |
 |---|---|---|
@@ -28,9 +38,15 @@ rest on 6 of 10 questions and must not be read as final.
 Answers that abstain correctly or that are right but worded differently from the
 reference are not errors.
 
+A020 scored 0.54 correctness with faithfulness 1.00 and context recall 1.00. The
+answer says both things the reference says, then lists further exclusions from
+the same clause. They are supported by the context but absent from the short
+reference, so factual F1 counts them against it. This is a limit of the metric,
+not a wrong answer.
+
 ## Unanswerable and irrelevant questions
 
-All 9 collected were declined without citations. No unsupported answer was
+All 10 were declined without citations. No unsupported answer was
 produced. This is a small sample and does not show that the system cannot be
 led to answer an unsupported question.
 

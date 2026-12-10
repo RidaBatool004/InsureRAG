@@ -22,8 +22,9 @@ uv run python scripts/run_reliability_tests.py qdrant_down      # one scenario
 | graceful_shutdown | SIGTERM to Gateway, Retrieval, Generation | none |
 | qdrant_down | Qdrant stopped, alert observed, restarted | none |
 
-`irrelevant_question` and `missing_context` were not run (the LLM daily quota was
-used up); the evaluation covers both: 9 of 9 such questions were declined.
+All ten scenarios have been run: 31 of 31 checks passed. `irrelevant_question`
+and `missing_context` were added on 2026-12-10, after the first run, and both
+were declined with no citations by the real model.
 
 The scripts stop and reconfigure containers and then restore them. They never
 delete a volume or write to the production collection.

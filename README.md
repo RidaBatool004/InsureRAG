@@ -202,13 +202,14 @@ uv run python scripts/verify_qdrant.py
 
 - Answers depend on text extraction; scanned pages use OCR that no person has
   fully proofread.
-- Evaluation reference answers were checked by AI review, not signed off by a
-  person.
+- Human approval of the evaluation review is done (Rida and Khadija); one
+  reference answer (A013) still needs checking against its source.
 - Groq's free tier (8,000 tokens a minute, 200,000 a day for each model) limits
   how much real-LLM testing fits in a day.
 - Everything runs on one machine; Qdrant is a single node.
 - No authentication or TLS; all ports bind to localhost.
 - Alerts are visible in Prometheus only; no notification channel is configured.
+- Loki stops storing logs when the disk is more than 95% full, with no alert.
 
 See the [technical report](docs/technical-report.md) for what was and was not
 tested.

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-10T07:58:03.773429+00:00",
-  "base_commit": "3f2efdf",
+  "generated_at": "2026-12-10T09:09:30.723537+00:00",
+  "base_commit": "d8f7cb4",
   "dataset": "datasets/evaluation/evaluation_dataset.jsonl",
   "dataset_sha256": "2a3836d20dcf9697d121de58b3d367f18d3e5e2600449531c338105c8420932d",
   "generator_model": "openai/gpt-oss-20b",
@@ -13,9 +13,8 @@
     "chunk_overlap": 26
   },
   "status_counts": {
-    "judged": 32,
+    "judged": 37,
     "false_abstention": 3,
-    "not_collected": 6,
-    "correct_abstention": 9
+    "correct_abstention": 10
   }
 }

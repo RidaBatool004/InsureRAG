@@ -38,18 +38,10 @@ Tool: Locust (`load-testing/locustfile.py`), driven by
 | Users | 1, 10, 25, 50, 100 | 1, 3 |
 | Replicas of each stateless service | 1, 2, 4 | 1 |
 | Run length, wait between requests | 45 s, 1–3 s | 120 s, 30–40 s |
-| Status | **executed** | **not executed** |
+| Status | **executed** | **executed** (small) |
 
 The simulated LLM answers in under 1 ms, so the first column says nothing about
 answer quality or real response time.
-
-Real pipeline test: not executed because the provider's daily token limit
-(200,000) was used up by the evaluation. To run it:
-`uv run --group benchmark python scripts/run_scaling_benchmarks.py real`.
-The only real-LLM latency figures are from the evaluation's sequential,
-single-user requests (see the
-[evaluation summary](experiments/rag_evaluation/summary.md)); they are not a
-load test.
 
 Test machine: one laptop, 12 CPUs, 6.7 GiB RAM, which also ran Locust, the
 monitoring stack and an unrelated local Kubernetes node (about 0.8 GiB).
@@ -105,7 +97,25 @@ before any of these.
 - All four services were scaled together, so the effect of each one alone was not
   isolated.
 
-## 4. Earlier manual experiment
+## 4. Results (real LLM)
+
+| Users | Requests | Failed | req/s | p50 ms | p95 ms | Mean time in generation ms |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 4 | 0 | 0.03 | 2,900 | 3,300 | 2,587 |
+| 3 | 10 | 1 | 0.07 | 4,100 | 40,928 | 12,996 |
+
+One replica, 120 s per run, 30-40 s wait between a user's requests, run on
+2026-12-10. With three users, time in Generation rose five-fold while embedding
+and retrieval stayed under 40 ms, and one request returned 503. This fits the
+provider's 8,000 tokens-a-minute limit (an answer needs about 3,100), although
+the log for that request was lost to the Loki fault described in
+[monitoring](monitoring.md). Concurrency was not raised further.
+
+These runs have 4 and 10 requests: they show the behaviour, not reliable
+percentiles. They must not be compared with the simulated results above. Raw
+output: `experiments/load_testing/real/`.
+
+## 5. Earlier manual experiment
 
 Before this work: 20 requests in mock mode, average 1,531 ms, p95 5,792 ms, no
 failures. It used the mock pipeline and is not comparable with the tables above.

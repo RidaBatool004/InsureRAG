@@ -1,0 +1,104 @@
+{
+  "timestamp": "2026-12-07T21:24:28.803348+00:00",
+  "total_tests": 8,
+  "passed": 8,
+  "failed": 0,
+  "results": [
+    {
+      "test": "Dataset integrity",
+      "status": "PASS",
+      "details": {
+        "documents": 5,
+        "pages": 62
+      },
+      "duration_ms": 296.092
+    },
+    {
+      "test": "Document coverage",
+      "status": "PASS",
+      "details": {
+        "domestic_travel": 53,
+        "home": 39,
+        "motor": 24,
+        "personal_accident": 10,
+        "international_travel": 153
+      },
+      "duration_ms": 149.876
+    },
+    {
+      "test": "Structured table coverage",
+      "status": "PASS",
+      "details": {
+        "table_chunks": 121
+      },
+      "duration_ms": 12.319
+    },
+    {
+      "test": "Service readiness",
+      "status": "PASS",
+      "details": {
+        "embedding": {
+          "status": "ready",
+          "model": "BAAI/bge-small-en-v1.5"
+        },
+        "ingestion": {
+          "status": "ready"
+        },
+        "retrieval": {
+          "status": "ready"
+        }
+      },
+      "duration_ms": 542.93
+    },
+    {
+      "test": "Duplicate document prevention",
+      "status": "PASS",
+      "details": {
+        "points_before": 279,
+        "points_after": 279,
+        "ingestion_response": {
+          "document_id": "domestic_travel",
+          "filename": "Domestic-Air-Travel-Policy-Wording.pdf",
+          "status": "duplicate",
+          "pages": 19,
+          "chunks_indexed": 0,
+          "latency_ms": 765.1801560004969,
+          "pages_requiring_review": [
+            4
+          ]
+        }
+      },
+      "duration_ms": 800.947
+    },
+    {
+      "test": "Invalid PDF handling",
+      "status": "PASS",
+      "details": {
+        "invalid_upload_status": 400,
+        "service_alive": true,
+        "points_unchanged": true
+      },
+      "duration_ms": 13.696
+    },
+    {
+      "test": "Advanced retrieval API",
+      "status": "PASS",
+      "details": {
+        "retrieval_mode": "advanced",
+        "contexts": 6,
+        "retrieval_latency_ms": 41.07983399990189
+      },
+      "duration_ms": 890.58
+    },
+    {
+      "test": "Prometheus metrics",
+      "status": "PASS",
+      "details": {
+        "embedding": "metrics exposed",
+        "ingestion": "metrics exposed",
+        "retrieval": "metrics exposed"
+      },
+      "duration_ms": 39.343
+    }
+  ]
+}

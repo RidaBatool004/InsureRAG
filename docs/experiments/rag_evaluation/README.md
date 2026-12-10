@@ -22,8 +22,10 @@ Dataset: `datasets/evaluation/evaluation_dataset.jsonl`, 50 questions.
 | irrelevant | 5 |
 
 Reference answers were checked by AI review against the policy pages (twice:
-once when the dataset was built, once before this evaluation). **No person has
-signed them off**; the dataset records say `manually_verified: false`.
+once when the dataset was built, once before this evaluation). Rida and Khadija
+then approved 49 of them in the [review sheet](#human-review-approved); A013
+still needs checking against the source. The dataset's own
+`manually_verified: false` flags have not been changed.
 
 ## Metrics
 
@@ -58,6 +60,24 @@ Scored separately, because abstaining is not automatically right:
 - answerable questions: abstaining is a `false_abstention`, and scores 0 for
   answer relevancy and correctness. Faithfulness and the context metrics are
   left empty for it.
+
+## Human review (approved)
+
+[human_review.csv](human_review.csv) has one row per question: question,
+reference answer, generated answer, retrieved evidence, citations and ratings.
+**Human approved on 2026-12-10:** Rida approved A001 to A025 and Khadija
+approved B001 to B025. Approval includes the low ratings; it does not mean every
+answer is correct.
+
+| Rating (1 to 5, 50 rows) | Mean | Rows below 5 |
+|---|---:|---:|
+| correctness | 4.66 | 6 |
+| faithfulness | 4.94 | 3 |
+| relevancy | 4.74 | 4 |
+
+49 reference answers are marked acceptable and one (A013) as needing a check
+against the source document. The three wrong abstentions (A013, B015, B017) are
+rated 1 for correctness.
 
 ## Limitations
 

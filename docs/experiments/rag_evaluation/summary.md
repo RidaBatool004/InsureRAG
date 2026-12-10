@@ -1,6 +1,6 @@
 # RAG evaluation summary
 
-Generated 2026-12-10T07:58:03.773429+00:00 · generator `openai/gpt-oss-20b` · judge `openai/gpt-oss-120b`
+Generated 2026-12-10T09:09:30.723537+00:00 · generator `openai/gpt-oss-20b` · judge `openai/gpt-oss-120b`
 
 Method and how to reproduce: [README.md](README.md). Causes of failures: [error_analysis.md](error_analysis.md).
 
@@ -8,16 +8,15 @@ Method and how to reproduce: [README.md](README.md). Causes of failures: [error_
 
 | Status | Questions |
 |---|---:|
-| correct_abstention | 9 |
+| correct_abstention | 10 |
 | false_abstention | 3 |
-| judged | 32 |
-| not_collected | 6 |
+| judged | 37 |
 
 ## Overall (answerable questions)
 
 | scope | n | answer_relevancy | faithfulness | context_precision | context_recall | answer_correctness | latency ms |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| all answerable | 35 | 0.793 | 0.994 | 0.862 | 0.943 | 0.817 | 4035 |
+| all answerable | 40 | 0.799 | 0.995 | 0.864 | 0.950 | 0.821 | 3771 |
 
 ## By category
 
@@ -25,21 +24,21 @@ Method and how to reproduce: [README.md](README.md). Causes of failures: [error_
 |---|---:|---:|---:|---:|---:|---:|---:|
 | simple_factual | 15 | 0.904 | 1.000 | 0.934 | 1.000 | 0.938 | 2165 |
 | complex_conditional | 10 | 0.738 | 1.000 | 0.775 | 1.000 | 0.806 | 4425 |
-| cross_document | 6 | 0.551 | 1.000 | 0.811 | 0.792 | 0.530 | 9563 |
-| exclusions | 4 | 0.880 | 0.950 | 0.834 | 0.750 | 0.816 | 1784 |
+| cross_document | 10 | 0.666 | 1.000 | 0.829 | 0.896 | 0.688 | 6536 |
+| exclusions | 5 | 0.874 | 0.960 | 0.867 | 0.800 | 0.761 | 1753 |
 
 ## Abstention (scored separately)
 
 | Measure | Value |
 |---|---:|
-| answerable | 35 |
+| answerable | 40 |
 | false_abstentions | 3 |
-| unanswerable_or_irrelevant | 9 |
-| correct_abstentions | 9 |
+| unanswerable_or_irrelevant | 10 |
+| correct_abstentions | 10 |
 | unsupported_answers | 0 |
-| accuracy | 0.932 |
+| accuracy | 0.940 |
 
-Page recall of retrieved contexts: 0.929. Latency p50 1966 ms, p95 10204 ms.
+Page recall of retrieved contexts: 0.938. Latency p50 1873 ms, p95 10204 ms.
 
 ## Error analysis
 
@@ -48,12 +47,7 @@ Questions with a wrong abstention decision, correctness below 0.6 or faithfulnes
 | ID | Category | Status | Correctness | Faithfulness | Page recall |
 |---|---|---|---:|---:|---:|
 | A013 | complex_conditional | false_abstention | 0.00 | – | 1.00 |
-| A015 | cross_document | not_collected | – | – | – |
-| A016 | cross_document | not_collected | – | – | – |
-| A017 | cross_document | not_collected | – | – | – |
-| A020 | exclusions | not_collected | – | – | – |
-| A021 | unanswerable | not_collected | – | – | – |
-| B014 | cross_document | not_collected | – | – | – |
+| A020 | exclusions | judged | 0.54 | 1.00 | 1.00 |
 | B015 | cross_document | false_abstention | 0.00 | – | 0.50 |
 | B017 | cross_document | false_abstention | 0.00 | – | 1.00 |
 | B018 | exclusions | judged | 0.41 | 0.80 | 0.00 |

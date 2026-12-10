@@ -270,5 +270,39 @@
         "passed": true
       }
     ]
+  },
+  "irrelevant_question": {
+    "run_at": "2026-12-10T09:08:37.289307+00:00",
+    "checks": [
+      {
+        "check": "unrelated question",
+        "expected": "HTTP 200, abstained, no citations",
+        "actual": {
+          "status": 200,
+          "answer": "The available insurance policies do not provide sufficient information to answer this question.",
+          "abstained": true,
+          "citations": 0,
+          "simulated": false
+        },
+        "passed": true
+      }
+    ]
+  },
+  "missing_context": {
+    "run_at": "2026-12-10T09:08:38.933097+00:00",
+    "checks": [
+      {
+        "check": "topic absent from the corpus",
+        "expected": "HTTP 200, abstained, no citations",
+        "actual": {
+          "status": 200,
+          "answer": "The available insurance policies do not provide sufficient information to answer this question.",
+          "abstained": true,
+          "citations": 0,
+          "simulated": false
+        },
+        "passed": true
+      }
+    ]
   }
 }

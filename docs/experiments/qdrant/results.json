@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-10T07:10:38.992471+00:00",
+  "run_at": "2026-12-10T08:52:14.337712+00:00",
   "image": "qdrant/qdrant:v1.15.5",
   "production_single_node": {
     "volume": "insurerag_qdrant_data -> /qdrant/storage",

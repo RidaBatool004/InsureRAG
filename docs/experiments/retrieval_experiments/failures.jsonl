@@ -1,0 +1,2 @@
+{"at": "2026-12-10T09:25:22.441437+00:00", "config": "size1024_overlap10_k5", "question_id": "A014", "step": "generation", "error": "HTTP 502"}
+{"at": "2026-12-10T09:31:02.335460+00:00", "config": "size1024_overlap10_k5", "question_id": "A015", "step": "generation", "error": "HTTP 502"}

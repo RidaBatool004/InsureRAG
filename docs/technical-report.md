@@ -66,8 +66,8 @@ Full diagrams, including scaling and observability:
 
 Evaluation set: 50 questions (15 factual, 10 conditional, 10 cross-document,
 5 exclusion, 5 unanswerable, 5 irrelevant). Reference answers were checked
-against the pages by AI review; no person has signed them off. See
-[dataset.md](dataset.md).
+against the pages by AI review, and Rida and Khadija approved 49 of them; A013
+still needs checking against the source. See [dataset.md](dataset.md).
 
 ## 7. Offline pipeline (Tested)
 
@@ -117,12 +117,13 @@ on both nodes and reads returned identical results with one node stopped. The
 production collection stays single-shard, single-copy. Details:
 [Qdrant verification](experiments/qdrant/README.md).
 
-## 12. Monitoring (Tested; dashboards not reviewed visually)
+## 12. Monitoring (Tested)
 
 Prometheus scrapes every service, Qdrant and host metrics. Seven Grafana
 dashboards cover throughput, latency percentiles, errors, embedding, retrieval,
 generation, tokens, cost, ingestion, Qdrant, availability, CPU and memory. Every
-panel query was executed against the live Prometheus.
+panel query was executed against the live Prometheus, and all 85 panels were
+rendered with data ([screenshots](experiments/monitoring/dashboards/)).
 
 LLM cost is estimated from provider-reported tokens at USD 0.17 per million
 input and USD 0.36 per million output
@@ -134,15 +135,18 @@ tokens: about USD 0.026, or USD 0.0006 a query. The free tier charged nothing.
 
 Alloy ships application container logs to Loki and masks key-shaped strings. One
 request ID returned the matching events from Gateway, Query Embedding, Retrieval
-and Generation.
+and Generation. Loki was later found to have stopped ingesting for two hours
+because the disk was over its 90% limit, with no alert; the limit was raised and
+ingestion verified again ([details](monitoring.md)).
 
 ## 14. Alerting (Tested; no notifications)
 
 `HighQueryLatency`, `HighErrorRate` and `ServiceUnavailable` have `promtool` unit
-tests. `ServiceUnavailable` was observed firing when Qdrant was stopped. No
-notification channel is configured.
+tests. `ServiceUnavailable` was observed firing when Qdrant was stopped, and
+`HighErrorRate` when the LLM quota ran out. No notification channel is
+configured.
 
-## 15. Automated RAG evaluation (Tested; 44 of 50 questions)
+## 15. Automated RAG evaluation (Tested; all 50 questions)
 
 Real answers through the public API; metrics follow the Ragas definitions and are
 judged by `openai/gpt-oss-120b`. Method:
@@ -150,19 +154,23 @@ judged by `openai/gpt-oss-120b`. Method:
 
 | Scope | n | Answer relevancy | Faithfulness | Context precision | Context recall | Answer correctness |
 |---|---:|---:|---:|---:|---:|---:|
-| All answerable | 35 | 0.793 | 0.994 | 0.862 | 0.943 | 0.817 |
+| All answerable | 40 | 0.799 | 0.995 | 0.864 | 0.950 | 0.821 |
 | Simple factual | 15 | 0.904 | 1.000 | 0.934 | 1.000 | 0.938 |
 | Complex / conditional | 10 | 0.738 | 1.000 | 0.775 | 1.000 | 0.806 |
-| Cross-document | 6 | 0.551 | 1.000 | 0.811 | 0.792 | 0.530 |
-| Exclusions | 4 | 0.880 | 0.950 | 0.834 | 0.750 | 0.816 |
+| Cross-document | 10 | 0.666 | 1.000 | 0.829 | 0.896 | 0.688 |
+| Exclusions | 5 | 0.874 | 0.960 | 0.867 | 0.800 | 0.761 |
 
-Abstention: 9 of 9 unanswerable or irrelevant questions declined, no unsupported
-answers, 3 false abstentions in 35 answerable (accuracy 0.93). Latency p50
-1.97 s, p95 10.2 s (the tail includes waiting for the provider's rate limit).
+Abstention is scored separately: 10 of 10 unanswerable or irrelevant questions
+declined, no unsupported answers, 3 false abstentions in 40 answerable (accuracy
+0.94). Relevancy and correctness count the false abstentions as zero; the other
+three metrics cover the 37 answered questions. Page recall 0.94. Latency p50
+1.87 s, p95 10.2 s (the tail includes waiting for the provider's rate limit).
 
-Six questions were not collected because the daily token limit was reached; four
-of them are cross-document, so that row is the least reliable. Causes of the
-failures: [error analysis](experiments/rag_evaluation/error_analysis.md).
+The questions were collected in two sessions on 2026-12-10 (44, then 6 when the
+daily token limit allowed) with the same code and settings. The router had been
+extended after failures on this set, so these are not unseen-test scores.
+Cross-document comparison is the weakest category. Causes of the failures:
+[error analysis](experiments/rag_evaluation/error_analysis.md).
 
 ## 16. Retrieval experiments (Partial)
 
@@ -211,10 +219,23 @@ more context, which matters under an 8,000 token-a-minute limit. Overlap 0%
 scored slightly higher MRR; the difference (0.03 on 40 questions) is too small to
 justify reindexing.
 
-**Not tested:** answer relevancy, faithfulness and correctness per configuration,
-and judged context quality for 512 and 1024 tokens (daily limits). The commands
-are `run_parameter_experiments.py context` and `llm`. CPU
-use per configuration was not measured; peak process memory was 396–429 MB.
+**Answer quality by chunk size (partial).**
+
+| Chunk tokens | Answer relevancy | Faithfulness | Context precision | Context recall | Answer correctness | Input tokens | End-to-end ms |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 256 | 0.885 | 1.000 | 0.733 | 1.000 | 0.925 | 2,870 | 1,655 |
+| 512 | 0.855 | 1.000 | 0.625 | 1.000 | 0.832 | 3,584 | 1,959 |
+| 1024 | 0.885 | 1.000 | 0.800 | 1.000 | 0.892 | 4,185 | 1,812 |
+
+The run was stopped by choice after 20 of 24 answers (run of 2026-12-10). The
+table covers the 5 questions all three sizes answered (A001, A009, B001, B007,
+B011). Two 1024-token requests failed with HTTP 502 (A014, A015) and are in
+[failures.jsonl](experiments/retrieval_experiments/failures.jsonl); the upstream error was not recovered from the logs, so the
+cause is unconfirmed. Those two are therefore outside the comparison, which may
+flatter 1024. Five questions cannot separate these sizes on quality.
+
+**Not tested:** answer metrics for the overlap and top-k settings. CPU use per
+configuration was not measured; peak process memory was 396–429 MB.
 
 On the existing retrieval benchmark (E1), the router and ranking changes moved
 page recall from 0.838 to 0.913, hit rate from 0.925 to 0.950 and MRR from 0.854
@@ -238,9 +259,21 @@ replicas, no failed requests.
 ![throughput](experiments/load_testing/throughput.svg)
 ![p95](experiments/load_testing/p95_latency.svg)
 
-**Real LLM (Not tested):** the daily token limit was used up. A 100-user real-LLM
-test is **not feasible** on this account: one answer needs about 3,100 tokens, so
-8,000 tokens a minute allows under 3 answers a minute.
+**Real LLM (Tested, small):**
+
+| Users | Requests | Failed | req/s | p50 ms | p95 ms | Mean time in generation ms |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 4 | 0 | 0.03 | 2,900 | 3,300 | 2,587 |
+| 3 | 10 | 1 | 0.07 | 4,100 | 40,928 | 12,996 |
+
+One replica, 120 s per run, 30-40 s wait between a user's requests, run on
+2026-12-10. With three users, time in Generation rose five-fold while embedding
+and retrieval stayed under 40 ms, and one request returned 503. This fits the
+provider's 8,000 tokens-a-minute limit (an answer needs about 3,100), although
+the log for that request was lost to the Loki fault described in
+[monitoring](monitoring.md). Concurrency was not raised further.
+A 100-user real-LLM test is **not feasible** on this account: 8,000 tokens a
+minute allows under 3 answers a minute.
 
 CPU, memory, P50, P99 and per-replica counts:
 [load testing](load-testing.md).
@@ -258,15 +291,15 @@ CPU, memory, P50, P99 and per-replica counts:
 | One of two embedding replicas killed | 99 of 99 requests succeeded |
 | SIGTERM | exit code 0 |
 
-Irrelevant and missing-context questions are covered by the evaluation's 9 of 9
-abstentions; their dedicated script scenarios were not run (LLM quota). Details
-and limits: [reliability](experiments/reliability/README.md).
+An irrelevant question and a topic absent from the corpus were both declined
+with no citations. All ten scenarios passed, 31 of 31 checks. Details and
+limits: [reliability](experiments/reliability/README.md).
 
 ## 19. Results and analysis
 
 - Factual questions are answered well (correctness 0.94) and stay grounded
   (faithfulness 0.99 overall).
-- Comparisons are the weak point (0.53): they need the right chunk from two
+- Comparisons are the weak point (correctness 0.69): they need the right chunk from two
   documents, and fail through routing, chunk ranking or an over-cautious model.
 - The system errs toward abstaining: no unsupported answers, three missed ones.
 - Page-level retrieval metrics overstate success when the right page but the
@@ -285,26 +318,30 @@ Recommended here: 2 Query Embedding replicas, 1 of each other service.
 
 ## 21. Limitations
 
-- Evaluation: 44 of 50 collected, one run, LLM judge, no human sign-off; the
-  router was extended using failures seen on this set.
-- Experiments: no answer-quality metrics per configuration; page-level relevance.
-- Load tests: 45 s single runs, load generator on the same machine, simulated LLM.
-- The full end-to-end suite last ran before the final router change (8 of 9; the
-  failure was a spacing mismatch in the check, since fixed). Only the comparison
-  check was rerun afterwards.
+- Evaluation: one run, LLM judge; human approval of the
+  [review sheet](experiments/rag_evaluation/human_review.csv) is done (Rida and
+  Khadija); the router was
+  extended using failures seen on this set.
+- Experiments: answer quality only for chunk size, on 5 questions; retrieval
+  relevance is page-level.
+- Load tests: short single runs with the load generator on the same machine;
+  the real-LLM runs have only 4 and 10 requests.
+- The full end-to-end suite passed 9 of 9 on 2026-12-10, one run. An earlier 8
+  of 9 was a spacing mismatch in the comparison check, not a wrong answer.
 - One Qdrant node, one machine, no authentication or TLS, no alert delivery.
 - OCR text has not been fully proofread.
 
 ## 22. Future improvements
 
-Finish the six evaluation questions and the real-LLM load test when quota
-allows; rank chunks within retrieved pages; replace the router patterns with a
-classifier validated on new questions; batch embedding requests; run Qdrant with
-three nodes; add alert delivery; have a person review the reference answers.
+Complete the per-configuration answer scoring on more questions; rank chunks
+within retrieved pages; replace the router patterns with a classifier validated
+on new questions; batch embedding requests; run Qdrant with three nodes; add
+alert delivery and an alert for log ingestion failure; have a person complete the
+check the A013 reference answer against its source.
 
 ## 23. Conclusion
 
 The system answers factual policy questions accurately with checkable citations
 and declines unrelated ones. It scales its stateless services and recovers from
-the failures tested. Cross-document comparison and real-LLM load behaviour are
-the main open items.
+the failures tested. Cross-document comparison and fuller parameter scoring
+are the main open items.

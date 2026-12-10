@@ -16,6 +16,14 @@
 | 512 | 0 | – | – |
 | 1024 | 0 | – | – |
 
+## A_chunk_size: answer quality, fixed LLM subset
+
+| chunk_size | llm_questions | answer_relevancy | faithfulness | context_precision | context_recall | answer_correctness | input_tokens | end_to_end_ms |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 256 | 5 | 0.885 | 1.000 | 0.733 | 1.000 | 0.925 | 2870 | 1655 |
+| 512 | 5 | 0.855 | 1.000 | 0.625 | 1.000 | 0.832 | 3584 | 1959 |
+| 1024 | 5 | 0.885 | 1.000 | 0.800 | 1.000 | 0.892 | 4185 | 1812 |
+
 ![A_chunk_size](A_chunk_size.svg)
 
 ## B_chunk_overlap: retrieval, all 40 answerable questions
@@ -34,6 +42,14 @@
 | 10 | 5 | 0.698 | 0.900 |
 | 20 | 5 | 0.717 | 0.900 |
 
+## B_chunk_overlap: answer quality, fixed LLM subset
+
+| chunk_overlap_percent | llm_questions | answer_relevancy | faithfulness | context_precision | context_recall | answer_correctness | input_tokens | end_to_end_ms |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 0 | – | – | – | – | – | – | – |
+| 10 | 5 | 0.885 | 1.000 | 0.733 | 1.000 | 0.925 | 2870 | 1655 |
+| 20 | 0 | – | – | – | – | – | – | – |
+
 ![B_chunk_overlap](B_chunk_overlap.svg)
 
 ## C_top_k: retrieval, all 40 answerable questions
@@ -51,5 +67,13 @@
 | 3 | 5 | 0.660 | 0.900 |
 | 5 | 5 | 0.698 | 0.900 |
 | 10 | 5 | 0.698 | 0.933 |
+
+## C_top_k: answer quality, fixed LLM subset
+
+| top_k | llm_questions | answer_relevancy | faithfulness | context_precision | context_recall | answer_correctness | input_tokens | end_to_end_ms |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3 | 0 | – | – | – | – | – | – | – |
+| 5 | 5 | 0.885 | 1.000 | 0.733 | 1.000 | 0.925 | 2870 | 1655 |
+| 10 | 0 | – | – | – | – | – | – | – |
 
 ![C_top_k](C_top_k.svg)

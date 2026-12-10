@@ -114,6 +114,25 @@ Seven dashboards, in the `InsureRAG` folder, provisioned from
 Panels show data only after the matching activity. Counters are held in each
 process and restart at zero with it.
 
+### Visual check (2026-12-10)
+
+All seven dashboards were rendered in a headless browser with three hours of
+real data: 85 panels, no "No data" message and no query or data source error.
+Screenshots are in [experiments/monitoring/dashboards/](experiments/monitoring/dashboards/).
+The check used a temporary, read-only Grafana container with the same
+provisioning files, which was removed afterwards. The review led to these fixes:
+
+- Ingestion: "New Chunks Indexed", "OCR Pages Processed" and "Extraction
+  Failures" showed two zeros, from the metric and its `vector(0)` fallback.
+- Qdrant: "Failed REST requests per second" had the same extra fallback series.
+- Stat panels turned red for any value above 80 (token counts, vectors,
+  memory). They are now neutral, except error rates, which turn red above 5%.
+- LLM Operations: the cost panels were laid out in one row.
+
+Zero is the correct value for documents indexed, new chunks, OCR pages and
+extraction failures: the corpus was indexed before the ingestion service last
+started, and later uploads were duplicates or deliberately invalid files.
+
 ### Metric names
 
 | Area | Metrics |
@@ -154,9 +173,18 @@ docker run --rm --entrypoint promtool \
 ```
 
 Firing alerts are visible at `http://localhost:9090/alerts`. **No notification
-channel is configured**: nothing is sent by email, chat or pager. The live
-firing of `ServiceUnavailable` is part of the
-[reliability tests](experiments/reliability/report.md).
+channel is configured**: no Alertmanager and no Grafana contact point was set
+up, so nothing is sent by email, chat or pager, and delivery is untested.
+
+Two alerts have fired on the running system:
+
+- `ServiceUnavailable`, in the
+  [reliability tests](experiments/reliability/report.md).
+- `HighErrorRate`, on 2026-12-10, when the LLM's daily token limit made queries
+  return 503 during evaluation. This was not staged
+  ([record](experiments/monitoring/alert_firing_high_error_rate.json)).
+
+`HighQueryLatency` is covered by the `promtool` unit test only.
 
 ## 7. Centralized logs
 
@@ -180,13 +208,31 @@ In Grafana → Explore → Loki:
 ```
 
 Verified on 2026-12-10: one request ID returned the matching events from
-Gateway, Query Embedding, Retrieval and Generation.
+Gateway, Query Embedding, Retrieval and Generation, and no line stored in Loki
+matched the Groq key pattern ([record](experiments/monitoring/loki_check.json)).
+
+### Fault found: Loki silently stopped ingesting
+
+At 07:50 UTC on 2026-12-10 Loki began rejecting every log line
+(`Ingester is shutting down`) because the disk passed the write-ahead log's 90%
+limit. The container stayed up, no alert fired, and the logs of the following
+two hours are missing from Loki. The limit is now 95% in
+`infrastructure/monitoring/loki/loki.yml`. After a restart a new request was
+traced through four services again. A very full disk will still stop ingestion;
+check it with:
+
+```bash
+curl -s http://localhost:3100/metrics | grep loki_ingester_wal_disk
+```
 
 ## 8. Limitations
 
 - After the scaled deployment is removed, the `loadbalancer` target stays listed
   as down until Prometheus is restarted.
 - Interfaces are local only and have no TLS.
+- `GRAFANA_ADMIN_PASSWORD` applies only when the Grafana volume is first
+  created. Changing it later does not change the stored password.
 - No notification channel.
+- Nothing alerts when Loki stops accepting logs.
 - CPU and memory are per Python process; there is no per-container exporter.
 - No long-term retention or trend analysis has been done.
