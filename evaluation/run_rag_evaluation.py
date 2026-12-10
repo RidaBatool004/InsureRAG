@@ -228,7 +228,8 @@ def report():
               *METRICS, "page_recall", "latency_ms", "expected_references",
               "citations", "question", "reference_answer", "generated_answer"]
     with (OUTPUT / "results.csv").open("w", newline="", encoding="utf-8") as file:
-        writer = csv.DictWriter(file, fields, extrasaction="ignore")
+        writer = csv.DictWriter(file, fields, extrasaction="ignore",
+                                lineterminator="\n")
         writer.writeheader()
         for r in records:
             writer.writerow({

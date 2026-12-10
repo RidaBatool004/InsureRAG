@@ -34,7 +34,16 @@
       "fieldConfig": {
         "defaults": {
           "unit": "none",
-          "decimals": 0
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
         },
         "overrides": []
       },
@@ -77,7 +86,16 @@
       "fieldConfig": {
         "defaults": {
           "unit": "none",
-          "decimals": 0
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
         },
         "overrides": []
       },
@@ -120,7 +138,16 @@
       "fieldConfig": {
         "defaults": {
           "unit": "none",
-          "decimals": 0
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
         },
         "overrides": []
       },
@@ -339,7 +366,16 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "none"
+          "unit": "none",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
         },
         "overrides": []
       },
@@ -356,8 +392,8 @@
       "gridPos": {
         "x": 0,
         "y": 20,
-        "w": 8,
-        "h": 4
+        "w": 6,
+        "h": 5
       }
     },
     {
@@ -368,9 +404,9 @@
         "uid": "prometheus"
       },
       "gridPos": {
-        "x": 0,
-        "y": 24,
-        "w": 8,
+        "x": 6,
+        "y": 20,
+        "w": 6,
         "h": 5
       },
       "targets": [
@@ -386,7 +422,16 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "currencyUSD"
+          "unit": "currencyUSD",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
         },
         "overrides": []
       },
@@ -407,9 +452,9 @@
         "uid": "prometheus"
       },
       "gridPos": {
-        "x": 8,
-        "y": 24,
-        "w": 8,
+        "x": 12,
+        "y": 20,
+        "w": 6,
         "h": 5
       },
       "targets": [
@@ -425,7 +470,16 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "currencyUSD"
+          "unit": "currencyUSD",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
         },
         "overrides": []
       },
@@ -446,9 +500,9 @@
         "uid": "prometheus"
       },
       "gridPos": {
-        "x": 16,
-        "y": 24,
-        "w": 8,
+        "x": 18,
+        "y": 20,
+        "w": 6,
         "h": 5
       },
       "targets": [
@@ -464,7 +518,16 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "currencyUSD"
+          "unit": "currencyUSD",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
         },
         "overrides": []
       },
@@ -482,7 +545,7 @@
       "title": "",
       "gridPos": {
         "x": 0,
-        "y": 29,
+        "y": 25,
         "w": 24,
         "h": 4
       },
@@ -501,7 +564,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 33,
+        "y": 29,
         "w": 12,
         "h": 8
       },
@@ -533,7 +596,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 33,
+        "y": 29,
         "w": 12,
         "h": 8
       },

@@ -9,6 +9,7 @@ Environment:
 
 import json
 import os
+import re
 import time
 
 import httpx
@@ -87,7 +88,7 @@ def chat(client, messages, model=MODEL, max_tokens=3000):
         if response.status_code == 429:
             wait = float(response.headers.get("retry-after", 30))
             if wait > MAX_WAIT_SECONDS:
-                raise QuotaExhaustedError(response.text[:300])
+                raise QuotaExhaustedError(re.sub(r"org_\w+", "org_[redacted]", response.text)[:300])
             time.sleep(wait + 1)
             continue
         if response.status_code in (400, 500, 502, 503):

@@ -9,6 +9,7 @@ docs/experiments/retrieval_experiments/config.json.
     uv run --group rag python evaluation/run_parameter_experiments.py llm
     uv run --group rag python evaluation/run_parameter_experiments.py report
 
+`--experiment A_chunk_size` limits `context` and `llm` to one experiment.
 `retrieval` needs only the query-embedding service. `context` also needs a judge
 API key. `llm` also needs the generation service in real mode. The last two are
 resumable.
@@ -23,6 +24,7 @@ import resource
 import sys
 import time
 import uuid
+from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -230,13 +232,31 @@ def llm_cache():
             for r in map(json.loads, path.read_text().splitlines())}
 
 
-def run_llm():
+def selected(members, experiment):
+    """The configurations of one experiment, or all of them."""
+    return [(key, config) for key, config in members
+            if experiment is None or experiment in config["experiments"]]
+
+
+def record_failure(key, question_id, step, error):
+    """Keep failed requests, e.g. one too large for the provider, as data."""
+    with (OUTPUT / "failures.jsonl").open("a") as file:
+        file.write(json.dumps({
+            "at": datetime.now(UTC).isoformat(), "config": key,
+            "question_id": question_id, "step": step, "error": error}) + "\n")
+    print(key, question_id, f"{step} failed: {error}", flush=True)
+
+
+def run_llm(experiment=None):
     subset = [q for q in questions() if q["question_id"] in CONFIG["llm_subset"]]
     done = llm_cache()
     with httpx.Client(timeout=300) as client:
-        for db, _, _, members in indexes(client):
-            for key, config in members:
-                for q in subset:
+        built = [(db, members) for db, _, _, members in indexes(client)]
+        # Question by question, as in run_context, so a quota stop still leaves
+        # the configurations comparable.
+        for q in subset:
+            for db, members in built:
+                for key, config in selected(members, experiment):
                     if (key, q["question_id"]) in done:
                         continue
                     result, timing = retrieve(
@@ -249,8 +269,9 @@ def run_llm():
                             break
                         time.sleep(30)
                     if response.status_code != 200:
-                        sys.exit(f"Generation unavailable ({response.status_code}); "
-                                 "probably the daily quota. Rerun later.")
+                        record_failure(key, q["question_id"], "generation",
+                                       f"HTTP {response.status_code}")
+                        continue
                     answer = response.json()
                     if answer["simulated"]:
                         sys.exit("Generation is in mock mode.")
@@ -274,6 +295,10 @@ def run_llm():
                                 answer["answer"], contexts)
                         except judging.QuotaExhaustedError as error:
                             sys.exit(f"Judge quota exhausted; rerun later. {error}")
+                        except (httpx.HTTPStatusError, RuntimeError) as error:
+                            record_failure(key, q["question_id"], "judge",
+                                           str(error).splitlines()[0])
+                            continue
                         record["metrics"] = graded["metrics"]
                         judging.pace(graded["judge_tokens"])
                     with (OUTPUT / "llm_results.jsonl").open("a") as file:
@@ -281,7 +306,7 @@ def run_llm():
                     print(key, q["question_id"], record["metrics"], flush=True)
 
 
-def run_context():
+def run_context(experiment=None):
     """Judge-scored context precision and recall, without generating answers."""
     subset = [q for q in questions() if q["question_id"] in CONFIG["llm_subset"]]
     path = OUTPUT / "context_results.jsonl"
@@ -292,7 +317,7 @@ def run_context():
         # scored on the same questions.
         for q in subset:
             for db, members in built:
-                for key, config in members:
+                for key, config in selected(members, experiment):
                     if (key, q["question_id"]) in done:
                         continue
                     result, _ = retrieve(
@@ -303,6 +328,10 @@ def run_context():
                             result["chunks"])
                     except judging.QuotaExhaustedError as error:
                         sys.exit(f"Judge quota exhausted; rerun later. {error}")
+                    except (httpx.HTTPStatusError, RuntimeError) as error:
+                        record_failure(key, q["question_id"], "context judge",
+                                       str(error).splitlines()[0])
+                        continue
                     with path.open("a") as file:
                         file.write(json.dumps({
                             "config": key, "question_id": q["question_id"],
@@ -328,11 +357,15 @@ def report():
     common = set(CONFIG["llm_subset"])
     for key in {r["config"] for r in judged}:
         common &= {r["question_id"] for r in judged if r["config"] == key}
+    answered = set(CONFIG["llm_subset"])
+    for key in {config for config, _ in cache}:
+        answered &= {q for config, q in cache if config == key}
     rows = []
     for key, entry in retrieval.items():
         context = [r["metrics"] for r in judged
                    if r["config"] == key and r["question_id"] in common]
-        graded = [r for (config, _), r in cache.items() if config == key]
+        graded = [r for (config, q), r in cache.items()
+                  if config == key and q in answered]
         rows.append({
             "configuration": key,
             **{k: entry["config"][k] for k in CONFIG["baseline"]},
@@ -347,7 +380,7 @@ def report():
             "input_tokens": mean(r["input_tokens"] for r in graded),
         })
     with (OUTPUT / "summary.csv").open("w", newline="") as file:
-        writer = csv.DictWriter(file, list(rows[0]))
+        writer = csv.DictWriter(file, list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -434,7 +467,10 @@ def draw(name, parameter, rows):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("step", choices=["retrieval", "context", "llm", "report"])
-    {"retrieval": run_retrieval, "context": run_context, "llm": run_llm,
-     "report": report}[
-        parser.parse_args().step
-    ]()
+    parser.add_argument("--experiment", choices=list(CONFIG["experiments"]),
+                        help="limit context or llm to one experiment")
+    args = parser.parse_args()
+    if args.step in ("context", "llm"):
+        {"context": run_context, "llm": run_llm}[args.step](args.experiment)
+    else:
+        {"retrieval": run_retrieval, "report": report}[args.step]()
