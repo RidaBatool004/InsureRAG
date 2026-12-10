@@ -1,469 +1,310 @@
-# InsureRAG Technical Report
+# InsureRAG technical report
 
-## Insurance Policy Question Answering Using Retrieval-Augmented Generation
+Insurance policy question answering with Retrieval-Augmented Generation.
+Results are from 2026-12-10 on one laptop (12 CPUs, 6.7 GiB RAM).
+
+Status labels: **Tested** (implemented and tested), **Not tested** (implemented,
+not executed), **Not implemented**, **Not feasible here**.
 
 ## 1. Introduction
 
-InsureRAG is a Retrieval-Augmented Generation application designed to answer questions about insurance policy documents.
+InsureRAG answers questions about five insurance policy wordings and cites the
+document and page behind each answer. It runs as FastAPI microservices on Docker
+Compose with Qdrant for vector search and Prometheus, Grafana, Loki and Alloy for
+observability.
 
-Insurance policies often contain lengthy descriptions, coverage conditions, exclusions and numerical tables. Finding specific information manually can be time-consuming, especially when users need to compare details across multiple documents.
+## 2. Problem statement
 
-InsureRAG addresses this problem by combining document processing, semantic retrieval and language model-based answer generation.
+Policy wordings mix long prose, benefit tables and scanned pages. Users need a
+specific figure or condition, sometimes compared across two products, and must be
+able to check it. An ungrounded language model can state a wrong figure with
+confidence. The system must answer from the documents, show where, and decline
+otherwise.
 
-The system retrieves relevant policy information and uses it to generate answers supported by source citations.
+## 3. Objectives
 
-This report describes the system architecture, implementation, experiments, monitoring setup, results, limitations and possible improvements.
+Grounded, cited answers; abstention on unanswerable and unrelated questions;
+independently deployable and scalable services; measured quality, retrieval
+choices, load behaviour and failure handling.
 
-## 2. Project Objectives
+## 4. Technology selection
 
-The main objectives of the project are:
-
-- Develop a document-based insurance question-answering application.
-- Process insurance policy PDFs.
-- Extract textual and structured table information.
-- Generate embeddings for semantic retrieval.
-- Store document vectors in Qdrant.
-- Retrieve relevant information for user questions.
-- Generate context-grounded answers.
-- Provide document and page-level citations.
-- Prevent duplicate document indexing.
-- Evaluate application functionality.
-- Monitor service performance and application logs.
-
-## 3. System Architecture
-
-The application follows a modular architecture divided into three layers.
-
-### 3.1 Application Layer
-
-The application layer consists of:
-
-- API Gateway.
-- Generation service.
-
-The Gateway accepts user requests and coordinates the question-answering workflow.
-
-The Generation service uses retrieved context to generate answers through the configured LLM provider.
-
-### 3.2 Data Layer
-
-The data layer consists of:
-
-- Ingestion service.
-- Document Embedding service.
-- Query Embedding service.
-- Retrieval service.
-- Qdrant vector database.
-
-The Ingestion service processes policy documents and stores their embeddings in Qdrant.
-
-The Query Embedding service converts user questions into vectors, while the Retrieval service searches the vector database for relevant information.
-
-### 3.3 Monitoring Layer
-
-The monitoring layer consists of:
-
-- Prometheus.
-- Grafana.
-- Grafana Alloy.
-- Loki.
-
-Prometheus collects metrics, Grafana displays dashboards, Alloy collects container logs and Loki stores the collected logs.
-
-## 4. Technology Stack
-
-| Component | Technology |
+| Choice | Reason |
 |---|---|
-| Programming Language | Python |
-| API Framework | FastAPI |
-| Containerization | Docker |
-| Service Orchestration | Docker Compose |
-| Vector Database | Qdrant |
-| Embedding Model | BAAI/bge-small-en-v1.5 |
-| LLM Integration | Groq-compatible API |
-| Metrics Collection | Prometheus |
-| Dashboards | Grafana |
-| Log Collection | Grafana Alloy |
-| Log Storage | Loki |
-| Testing | Pytest and custom Python scripts |
+| FastAPI | typed request contracts and OpenAPI for each service |
+| Qdrant | single container, persistent volume, REST metrics, supports sharding and replication |
+| `BAAI/bge-small-en-v1.5` | small enough to run on CPU; 384 dimensions |
+| `openai/gpt-oss-20b` on Groq | hosted, so no local GPU; free tier |
+| HAProxy | health-checked round robin over replicas resolved through Docker DNS |
+| Locust | scripted users in Python, CSV output |
+| Docker Compose | the assignment's deployment target; no Kubernetes added |
 
-## 5. Dataset Description
+## 5. System architecture
 
-The application uses five insurance policy PDFs:
+```mermaid
+flowchart LR
+    U([User]) --> GW[Gateway] --> QE[Query Embedding]
+    GW --> RT[Retrieval] --> Q[(Qdrant)]
+    GW --> GN[Generation] --> LLM[[LLM API]]
+    PDF[PDFs] --> IN[Ingestion] --> DE[Document Embedding]
+    IN --> Q
+```
 
-1. Domestic Travel Insurance.
-2. Home Insurance.
-3. Motor Insurance.
-4. Personal Accident Insurance.
-5. International Travel Insurance.
+Full diagrams, including scaling and observability:
+[architecture.md](architecture.md).
 
-The dataset contains 62 pages.
+## 6. Dataset
 
-The data-pipeline acceptance test verified the following indexed chunk counts:
-
-| Document | Chunks |
+| Policy | Indexed chunks |
 |---|---:|
-| Domestic Travel Insurance | 53 |
-| Home Insurance | 39 |
-| Motor Insurance | 24 |
-| Personal Accident Insurance | 10 |
-| International Travel Insurance | 153 |
-| **Total** | **279** |
+| Domestic air travel | 53 |
+| Home | 39 |
+| Motor | 24 |
+| Personal accident | 10 |
+| International travel | 153 |
+| **Total** (62 pages, 121 of the chunks are table rows) | **279** |
 
-The acceptance test also verified 121 structured table chunks.
+Evaluation set: 50 questions (15 factual, 10 conditional, 10 cross-document,
+5 exclusion, 5 unanswerable, 5 irrelevant). Reference answers were checked
+against the pages by AI review; no person has signed them off. See
+[dataset.md](dataset.md).
 
-The Qdrant collection used by the application is:
+## 7. Offline pipeline (Tested)
 
-`insurance_policies_v1`
+PDF validation (type, size, header) → native text extraction, with OCR for
+scanned pages → removal of table regions that are replaced by reviewed table
+rows → cleaning → token chunking (256 tokens, 26 overlap) → one chunk per table
+row → document embedding → upsert into Qdrant. Chunk IDs are derived from the
+file hash and parser version, so a repeated upload is reported as a duplicate and
+adds nothing.
 
-The evaluation dataset contains 50 questions covering general policy information, exclusions, structured tables, comparisons and unanswerable questions.
+## 8. Online pipeline (Tested)
 
-## 6. Implementation
+The Gateway validates the question, embeds it, and sends vector and text to
+Retrieval. Retrieval identifies the policies named in the question, searches 20
+candidates in each, reranks with a lexical score, gives each named policy a share
+of the results, and adds neighbouring chunks. Generation prompts the model with
+those chunks only and asks for the chunk IDs it used. The Gateway abstains if the
+model abstains or cites nothing valid.
 
-### 6.1 Document Ingestion
+**Cross-policy comparison fix.** The end-to-end comparison of arm-loss benefits
+failed at the start of this work: the ranked results favoured one policy, and
+after the first fix the answer was still wrong because the policy names inflated
+the lexical score of general clauses. Each named policy now gets its own share of
+the results and reranking uses the question without the policy names. Phrases
+such as "insured car" or "home burglary endorsement" were then added to the
+router. The comparison check passes with all four percentages and citations from
+both policies.
 
-The Ingestion service accepts policy PDFs and processes their contents.
+## 9. Containerization (Tested)
 
-The processing workflow includes:
+Each service has its own Dockerfile (`docker build --check` reports no
+warnings). `docker-compose.yml` includes application, data and monitoring files:
+11 containers, health checks, restart policies, named volumes, ports bound to
+localhost. Command: `docker compose up --build -d`.
 
-- Document validation.
-- Text extraction.
-- Structured table extraction.
-- Chunk creation.
-- Embedding generation.
-- Vector storage.
-- Duplicate document detection.
+## 10. Independent scaling (Tested)
 
-### 6.2 Embedding Generation
+`docker-compose.scale.yml` runs 1, 2 or 4 replicas of Gateway, Query Embedding,
+Retrieval and Generation behind HAProxy. Replicas received equal shares of the
+requests. Prometheus discovers every replica through DNS.
 
-The configured embedding model is:
+## 11. Qdrant persistence (Tested)
 
-`BAAI/bge-small-en-v1.5`
+279 points, same sample IDs and settings before and after a container restart.
+On a temporary two-node cluster, 2 shards with replication factor 2 were active
+on both nodes and reads returned identical results with one node stopped. The
+production collection stays single-shard, single-copy. Details:
+[Qdrant verification](experiments/qdrant/README.md).
 
-The model generates vector representations of document chunks and user questions.
+## 12. Monitoring (Tested; dashboards not reviewed visually)
 
-These vectors support semantic similarity search.
+Prometheus scrapes every service, Qdrant and host metrics. Seven Grafana
+dashboards cover throughput, latency percentiles, errors, embedding, retrieval,
+generation, tokens, cost, ingestion, Qdrant, availability, CPU and memory. Every
+panel query was executed against the live Prometheus.
 
-### 6.3 Vector Storage and Retrieval
+LLM cost is estimated from provider-reported tokens at USD 0.17 per million
+input and USD 0.36 per million output
+([Groq](https://console.groq.com/docs/model/openai/gpt-oss-20b), read
+2026-12-10). The 44 evaluation queries used 119,901 input and 15,816 output
+tokens: about USD 0.026, or USD 0.0006 a query. The free tier charged nothing.
 
-Qdrant stores the document vectors and associated metadata.
+## 13. Centralized logging (Tested)
 
-When a user submits a question, the Retrieval service searches the collection and returns relevant information.
+Alloy ships application container logs to Loki and masks key-shaped strings. One
+request ID returned the matching events from Gateway, Query Embedding, Retrieval
+and Generation.
 
-The retrieved context is passed to the Generation service.
+## 14. Alerting (Tested; no notifications)
 
-### 6.4 Answer Generation
+`HighQueryLatency`, `HighErrorRate` and `ServiceUnavailable` have `promtool` unit
+tests. `ServiceUnavailable` was observed firing when Qdrant was stopped. No
+notification channel is configured.
 
-The Generation service uses the retrieved policy information to construct an answer.
+## 15. Automated RAG evaluation (Tested; 44 of 50 questions)
 
-The application is designed to ground answers in retrieved evidence and support abstention when sufficient evidence is unavailable.
+Real answers through the public API; metrics follow the Ragas definitions and are
+judged by `openai/gpt-oss-120b`. Method:
+[README](experiments/rag_evaluation/README.md).
 
-Available source citations help users identify the relevant policy document and page.
+| Scope | n | Answer relevancy | Faithfulness | Context precision | Context recall | Answer correctness |
+|---|---:|---:|---:|---:|---:|---:|
+| All answerable | 35 | 0.793 | 0.994 | 0.862 | 0.943 | 0.817 |
+| Simple factual | 15 | 0.904 | 1.000 | 0.934 | 1.000 | 0.938 |
+| Complex / conditional | 10 | 0.738 | 1.000 | 0.775 | 1.000 | 0.806 |
+| Cross-document | 6 | 0.551 | 1.000 | 0.811 | 0.792 | 0.530 |
+| Exclusions | 4 | 0.880 | 0.950 | 0.834 | 0.750 | 0.816 |
 
-## 7. Deployment
+Abstention: 9 of 9 unanswerable or irrelevant questions declined, no unsupported
+answers, 3 false abstentions in 35 answerable (accuracy 0.93). Latency p50
+1.97 s, p95 10.2 s (the tail includes waiting for the provider's rate limit).
 
-The application is deployed using Docker Compose.
+Six questions were not collected because the daily token limit was reached; four
+of them are cross-document, so that row is the least reliable. Causes of the
+failures: [error analysis](experiments/rag_evaluation/error_analysis.md).
 
-The deployment configuration is divided into:
+## 16. Retrieval experiments (Partial)
 
-- Application services.
-- Data services.
-- Monitoring services.
+One parameter varied at a time from chunk size 256, overlap 10%, top-k 5, each on
+a separate in-memory index. Retrieval metrics are page-level, over all 40
+answerable questions. 1024-token chunks exceed the embedding model's 512-token
+input, so their vector is the weighted mean of two windows.
 
-The main Compose file includes the three configuration groups.
+| Chunk | Overlap | Top-k | Chunks | Hit rate | MRR | Precision | Page recall | Context chars | Retrieval ms |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 256 | 10% | 5 | 279 | 0.950 | 0.822 | 0.433 | 0.938 | 9,374 | 19 |
+| 512 | 10% | 5 | 216 | 0.975 | 0.838 | 0.365 | 0.963 | 15,286 | 22 |
+| 1024 | 10% | 5 | 188 | 0.975 | 0.833 | 0.344 | 0.963 | 19,174 | 23 |
+| 256 | 0% | 5 | 272 | 0.950 | 0.856 | 0.402 | 0.938 | 9,326 | 19 |
+| 256 | 20% | 5 | 289 | 0.950 | 0.846 | 0.424 | 0.938 | 9,508 | 20 |
+| 256 | 10% | 3 | 279 | 0.925 | 0.817 | 0.489 | 0.887 | 8,083 | 19 |
+| 256 | 10% | 10 | 279 | 0.950 | 0.822 | 0.330 | 0.938 | 11,942 | 19 |
 
-The required deployment command is:
+![chunk size](experiments/retrieval_experiments/A_chunk_size.svg)
+![overlap](experiments/retrieval_experiments/B_chunk_overlap.svg)
+![top-k](experiments/retrieval_experiments/C_top_k.svg)
 
-```bash
-docker compose up --build -d
-```
+Judge-scored context quality on 5 of the questions (a small sample):
 
-The deployment includes 11 containers:
+| Configuration | Context precision | Context recall |
+|---|---:|---:|
+| overlap 0%, top-k 5 | 0.71 | 1.00 |
+| overlap 10%, top-k 5 | 0.70 | 0.90 |
+| overlap 20%, top-k 5 | 0.72 | 0.90 |
+| overlap 10%, top-k 3 | 0.66 | 0.90 |
+| overlap 10%, top-k 10 | 0.70 | 0.93 |
+| 512 and 1024 tokens | not scored | not scored |
 
-1. Gateway.
-2. Generation.
-3. Document Embedding.
-4. Query Embedding.
-5. Ingestion.
-6. Retrieval.
-7. Qdrant.
-8. Prometheus.
-9. Grafana.
-10. Loki.
-11. Alloy.
+The scores for 512 and 1024 tokens were discarded: the judge prompt had cut off
+22% and 51% of their text. The limit is fixed, but the judge's daily quota did
+not allow a rerun.
 
-The application and monitoring services were successfully started and verified.
+**Analysis.** Larger chunks raise page recall by 2.5 points but send 63% to 105%
+more text to the model and lower precision. Part of that gain is mechanical: a
+bigger chunk covers more of a page. Overlap changes little. Top-k 3 loses recall;
+top-k 10 adds text without adding recall.
 
-During the initial deployment, Docker Hub connectivity timeouts affected image downloads. The application/data services and monitoring services were subsequently started separately.
+**Recommended: chunk size 256, overlap 10%, top-k 5** (the current setting). It
+reaches the same recall as top-k 10 with 21% less context, and 512 would send 63%
+more context, which matters under an 8,000 token-a-minute limit. Overlap 0%
+scored slightly higher MRR; the difference (0.03 on 40 questions) is too small to
+justify reindexing.
 
-The existing Qdrant data volume was preserved.
+**Not tested:** answer relevancy, faithfulness and correctness per configuration,
+and judged context quality for 512 and 1024 tokens (daily limits). The commands
+are `run_parameter_experiments.py context` and `llm`. CPU
+use per configuration was not measured; peak process memory was 396–429 MB.
 
-## 8. Testing and Evaluation
+On the existing retrieval benchmark (E1), the router and ranking changes moved
+page recall from 0.838 to 0.913, hit rate from 0.925 to 0.950 and MRR from 0.854
+to 0.822
+([before](experiments/evaluation/retrieval_comparison.csv),
+[after](experiments/evaluation_final_router/retrieval_comparison.csv)).
 
-Several testing approaches were used to evaluate the application.
+## 17. Load testing
 
-### 8.1 Automated Unit and Integration Tests
+**Simulated LLM (Tested):** 15 combinations of 1–100 users and 1, 2, 4
+replicas, no failed requests.
 
-The test suite was executed using:
+| Users | req/s 1 / 2 / 4 replicas | p95 ms 1 / 2 / 4 replicas |
+|---:|---|---|
+| 1 | 0.50 / 0.48 / 0.52 | 190 / 190 / 270 |
+| 10 | 4.7 / 4.7 / 4.6 | 200 / 200 / 200 |
+| 25 | 11.3 / 11.2 / 11.7 | 300 / 240 / 220 |
+| 50 | 21.0 / 22.2 / 22.0 | 840 / 360 / 370 |
+| 100 | 23.9 / 33.4 / 33.5 | 3000 / 1400 / 3000 |
 
-```bash
-PYTHONPATH=. uv run --group rag python -m pytest tests/ -q
-```
+![throughput](experiments/load_testing/throughput.svg)
+![p95](experiments/load_testing/p95_latency.svg)
 
-**Result: 66 tests passed.**
+**Real LLM (Not tested):** the daily token limit was used up. A 100-user real-LLM
+test is **not feasible** on this account: one answer needs about 3,100 tokens, so
+8,000 tokens a minute allows under 3 answers a minute.
 
-This verifies the tested application components and integration behavior covered by the existing test suite.
+CPU, memory, P50, P99 and per-replica counts:
+[load testing](load-testing.md).
 
-### 8.2 Evaluation Dataset Validation
+## 18. Reliability testing (Tested)
 
-The evaluation dataset was validated using:
-
-```bash
-uv run python evaluation/validate_dataset.py
-```
-
-**Result: PASS**
-
-The validation covered:
-
-- 50 evaluation questions.
-- Question distribution.
-- Unique identifiers.
-- Reference ranges.
-- Answerability information.
-
-This validates dataset structure and metadata, not independent human approval of every reference answer.
-
-### 8.3 Data-Pipeline Acceptance Testing
-
-The acceptance test was executed using:
-
-```bash
-QUERY_EMBEDDING_URL=http://localhost:8005 \
-uv run --group rag python scripts/test_data_pipeline_acceptance.py
-```
-
-The results were:
-
-| Test | Result |
+| Scenario | Observed behaviour |
 |---|---|
-| Dataset integrity | PASS |
-| Document coverage | PASS |
-| Structured table coverage | PASS |
-| Service readiness | PASS |
-| Duplicate document prevention | PASS |
-| Invalid PDF handling | PASS |
-| Advanced retrieval API | PASS |
-| Prometheus metrics | PASS |
-
-**Overall Result: 8/8 tests passed.**
-
-### 8.4 End-to-End Testing
-
-The end-to-end test was executed using:
-
-```bash
-uv run --group rag python scripts/test_end_to_end.py
-```
-
-The recorded results were:
-
-| Test | Result |
-|---|---|
-| Frontend | PASS |
-| Invalid PDF | PASS |
-| Duplicate PDF | PASS |
-| General policy question | PASS |
-| Exclusion question | PASS |
-| Structured table question | PASS |
-| Cross-policy comparison | FAIL |
-| Unanswerable question | PASS |
-| Irrelevant question | PASS |
-
-**Overall Result: 8 passed, 1 failed.**
-
-The cross-policy comparison test did not return the expected answer and citations.
-
-This indicates that retrieval and context selection require further improvement for questions that combine information from multiple policy documents.
-
-## 9. Live Application Verification
-
-The Gateway readiness endpoint was tested:
-
-`http://localhost:8000/health/ready`
-
-The application returned:
-
-```json
-{
-  "status": "ready",
-  "pipeline_mode": "real"
-}
-```
-
-The interactive API documentation was also accessible:
-
-`http://localhost:8000/docs`
-
-A real question was submitted:
-
-"What is the maximum coverage provided under the international travel insurance policy?"
-
-The application returned:
-
-- A generated answer.
-- Citations from the international travel policy.
-- Eight retrieved results.
-- No abstention.
-- Real pipeline mode.
-- Approximately 6.76 seconds query latency.
-
-This demonstrates successful execution of the real question-answering workflow for the tested query.
-
-It does not establish that all generated answers are factually correct.
-
-## 10. Performance Experiments
-
-A manual experiment using 20 requests was previously conducted in mock mode.
-
-The recorded results were:
-
-| Metric | Result |
-|---|---:|
-| Total Requests | 20 |
-| Average Latency | 1,531 ms |
-| P95 Latency | 5,792 ms |
-| Failed Requests | 0 |
-| Error Rate | 0% |
-
-These measurements belong to the mock pipeline and must not be interpreted as real LLM pipeline performance.
-
-The real pipeline was separately verified through an individual question-answering request.
-
-A comprehensive real-pipeline load test remains necessary.
-
-## 11. Monitoring and Logging
-
-The monitoring stack includes Prometheus, Grafana, Grafana Alloy and Loki.
-
-### 11.1 Prometheus
-
-Prometheus collects metrics from the configured application targets.
-
-The query:
-
-```promql
-up
-```
-
-returned eight monitored target series with a value of `1`.
-
-This confirmed that the configured targets were reachable during verification.
-
-### 11.2 Grafana
-
-Seven dashboards were available under the `InsureRAG` folder:
-
-- RAG Overview.
-- Infrastructure.
-- Service Performance.
-- Ingestion.
-- Qdrant.
-- LLM Operations.
-- Load Testing.
-
-The RAG Overview dashboard displayed request counts, request rate, P95 latency, error rate, abstentions and retrieved chunks.
-
-The Ingestion dashboard displayed ingestion attempts, outcomes, indexed chunks, processing duration and extraction-related metrics.
-
-### 11.3 Centralized Logging
-
-Grafana Alloy collected container logs and forwarded them to Loki.
-
-Log queries were tested through Grafana Explore.
-
-Examples included:
-
-```logql
-{container=~".+"}
-```
-
-```logql
-{service="gateway"}
-```
-
-```logql
-{service="generation"}
-```
-
-The monitoring workflow was verified by observing logs from the application services.
-
-## 12. Observed Bottlenecks
-
-The experiments identified several areas that may affect system performance and answer quality.
-
-### 12.1 Retrieval and Context Selection
-
-The cross-policy comparison test failed even though relevant policy information existed in the vector database.
-
-This indicates that retrieving suitable evidence and selecting sufficient context for generation remain important challenges.
-
-### 12.2 LLM Response Time
-
-The real query took approximately 6.76 seconds.
-
-External LLM response time and network conditions can affect the total response latency.
-
-### 12.3 Structured Table Information
-
-Questions involving numerical values and comparisons depend on accurate table extraction and retrieval.
-
-Improving the representation of structured information could improve answer quality.
-
-### 12.4 Limited Evaluation Coverage
-
-The current evaluation dataset contains 50 questions.
-
-A larger and more diverse dataset would provide a stronger basis for evaluating system reliability.
-
-## 13. Limitations
-
-The current implementation has the following limitations:
-
-- The source dataset contains only five insurance policy documents.
-- The evaluation dataset contains a limited number of questions.
-- Cross-policy comparison requires further improvement.
-- Table-based retrieval can be challenging.
-- Real-pipeline load testing is not yet comprehensive.
-- Mock-mode performance measurements cannot represent real LLM latency.
-- Monitoring interfaces are configured for local access.
-- Long-term stability and resource utilization require further experiments.
-
-## 14. Future Improvements
-
-The following improvements are recommended:
-
-1. Improve retrieval for multi-document questions.
-2. Enhance structured table extraction and representation.
-3. Expand the insurance policy dataset.
-4. Increase the evaluation question set.
-5. Conduct human review of reference answers.
-6. Perform larger real-pipeline load tests.
-7. Optimize context selection and prompt construction.
-8. Improve response latency.
-9. Configure monitoring alerts and notifications.
-10. Evaluate application behavior under longer workloads.
-
-## 15. Conclusion
-
-InsureRAG demonstrates an integrated approach to insurance policy question answering using Retrieval-Augmented Generation.
-
-The application combines document ingestion, embedding generation, vector storage, semantic retrieval and LLM-based answer generation.
-
-The project successfully passed 66 automated tests and all eight data-pipeline acceptance tests. The evaluation dataset was structurally validated, and the monitoring stack was deployed and verified.
-
-The end-to-end evaluation passed eight of nine scenarios, identifying cross-policy comparison as an area requiring further improvement.
-
-A real question-answering request was also successfully executed.
-
-Overall, the project establishes a functional RAG application with automated testing, performance monitoring and centralized logging. Further improvements in retrieval quality, evaluation coverage and real-pipeline performance testing would strengthen the system.
+| Blank, oversized or missing question | 422 |
+| Corrupt or non-PDF upload | 400; collection unchanged |
+| Same PDF twice | `duplicate`, no new vectors |
+| LLM rejects the key; Generation stopped | 502; 503, short messages |
+| Qdrant stopped | 503 in 61 ms; alert fired; recovered with 279 points |
+| 100 simultaneous requests (simulated LLM) | 100 of 100 succeeded, max 5.2 s |
+| One of two embedding replicas killed | 99 of 99 requests succeeded |
+| SIGTERM | exit code 0 |
+
+Irrelevant and missing-context questions are covered by the evaluation's 9 of 9
+abstentions; their dedicated script scenarios were not run (LLM quota). Details
+and limits: [reliability](experiments/reliability/README.md).
+
+## 19. Results and analysis
+
+- Factual questions are answered well (correctness 0.94) and stay grounded
+  (faithfulness 0.99 overall).
+- Comparisons are the weak point (0.53): they need the right chunk from two
+  documents, and fail through routing, chunk ranking or an over-cautious model.
+- The system errs toward abstaining: no unsupported answers, three missed ones.
+- Page-level retrieval metrics overstate success when the right page but the
+  wrong chunk is retrieved.
+
+## 20. Bottlenecks
+
+1. **LLM rate limit** — bounds real throughput far below anything else.
+2. **Query embedding** — with one replica, time in the service rose from 177 ms
+   to 1,604 ms between 50 and 100 users. Each replica encodes one request at a
+   time on 2 threads. Two replicas gave 40% more throughput.
+3. **Machine memory** — four replicas filled swap; p99 reached 6.6 s with no
+   extra throughput.
+
+Recommended here: 2 Query Embedding replicas, 1 of each other service.
+
+## 21. Limitations
+
+- Evaluation: 44 of 50 collected, one run, LLM judge, no human sign-off; the
+  router was extended using failures seen on this set.
+- Experiments: no answer-quality metrics per configuration; page-level relevance.
+- Load tests: 45 s single runs, load generator on the same machine, simulated LLM.
+- The full end-to-end suite last ran before the final router change (8 of 9; the
+  failure was a spacing mismatch in the check, since fixed). Only the comparison
+  check was rerun afterwards.
+- One Qdrant node, one machine, no authentication or TLS, no alert delivery.
+- OCR text has not been fully proofread.
+
+## 22. Future improvements
+
+Finish the six evaluation questions and the real-LLM load test when quota
+allows; rank chunks within retrieved pages; replace the router patterns with a
+classifier validated on new questions; batch embedding requests; run Qdrant with
+three nodes; add alert delivery; have a person review the reference answers.
+
+## 23. Conclusion
+
+The system answers factual policy questions accurately with checkable citations
+and declines unrelated ones. It scales its stateless services and recovers from
+the failures tested. Cross-document comparison and real-LLM load behaviour are
+the main open items.

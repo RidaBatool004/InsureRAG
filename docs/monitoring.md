@@ -44,6 +44,10 @@ The monitored services include:
 - Retrieval
 - Qdrant
 - Alloy host metrics exporter
+- Load balancer (only while `docker-compose.scale.yml` is running)
+
+Gateway, Generation, Query Embedding and Retrieval are discovered through DNS,
+so every replica is scraped as its own target.
 
 Prometheus is available locally at:
 
@@ -94,206 +98,95 @@ Loki is available locally at:
 
 ## 4. Grafana Dashboards
 
-The project includes seven dashboards.
+Seven dashboards, in the `InsureRAG` folder, provisioned from
+`infrastructure/monitoring/grafana/dashboards/`.
 
-| Dashboard | Purpose |
+| Dashboard | Panels |
 |---|---|
-| RAG Overview | General application and query performance |
-| Infrastructure | Host and container resource monitoring |
-| Service Performance | Application service performance |
-| Ingestion | Document ingestion activity and outcomes |
-| Qdrant | Vector database monitoring |
-| LLM Operations | LLM-related application metrics |
-| Load Testing | Request and performance observations during testing |
+| RAG Overview | requests, success and failure counts, request rate, average / P95 / P99 latency, error rate, abstentions, retrieved chunks |
+| Service Performance | Gateway percentiles; embedding latency, throughput and failures; retrieval latency, stage latency, chunk count and failures |
+| LLM Operations | input / output / total tokens, generation rate, latency, errors, abstentions, estimated cost |
+| Ingestion | outcomes, documents indexed, duplicates, failures, chunks, duration, OCR pages, extraction failures |
+| Qdrant | availability, collections, vectors, memory, REST rate, duration, search latency, failures |
+| Infrastructure | availability of every service, host CPU and memory, per-service CPU and memory |
+| Load Testing | latency, rate and errors, healthy instances, requests per replica, load balancer sessions |
 
-All dashboards are organized under the `InsureRAG` folder in Grafana.
+Panels show data only after the matching activity. Counters are held in each
+process and restart at zero with it.
 
-## 5. RAG Overview Dashboard
+### Metric names
 
-The RAG Overview dashboard provides a summary of question-answering activity.
-
-Its panels include:
-
-- Total requests.
-- Request rate.
-- P95 query latency.
-- Query error rate.
-- Abstentions.
-- Average retrieved chunks.
-- Requests per second by status.
-
-During the initial live verification, the dashboard displayed:
-
-| Metric | Observed Value |
-|---|---:|
-| Total requests | 2 |
-| Request rate | 0.004 requests/second |
-| P95 query latency | 9.75 seconds |
-| Query error rate | 0% |
-| Abstentions | 0 |
-| Average retrieved chunks | 8 |
-
-These values represent an early monitoring snapshot with a small number of requests. They should not be interpreted as a representative performance benchmark.
-
-## 6. Ingestion Dashboard
-
-The Ingestion dashboard tracks document processing activity.
-
-Its panels include:
-
-- Document ingestion outcomes.
-- Total ingestion attempts.
-- Newly indexed chunks.
-- Average ingestion duration.
-- OCR pages processed.
-- Extraction failures.
-- Ingestion duration distribution.
-
-During verification, the dashboard displayed two ingestion attempts:
-
-- One duplicate document attempt.
-- One invalid document attempt.
-
-No new chunks were indexed during these attempts.
-
-This is expected because the submitted valid document was identified as a duplicate, while the invalid PDF was rejected.
-
-The zero newly indexed chunks value does not represent the total number of chunks already stored in Qdrant.
-
-## 7. Prometheus Verification
-
-The Prometheus targets were verified using the following query:
-
-```promql
-up
-```
-
-The monitoring setup returned eight target series with a value of `1`.
-
-These included:
-
-- Alloy host exporter.
-- Document Embedding.
-- Gateway.
-- Generation.
-- Ingestion.
-- Qdrant.
-- Query Embedding.
-- Retrieval.
-
-A value of `1` indicates that Prometheus successfully scraped the corresponding target.
-
-## 8. Centralized Log Verification
-
-Loki was verified through Grafana Explore.
-
-The following LogQL query was used to inspect available container logs:
-
-```logql
-{container=~".+"}
-```
-
-Service-specific queries included:
-
-```logql
-{service="gateway"}
-```
-
-```logql
-{service="generation"}
-```
-
-```logql
-{service="qdrant"}
-```
-
-After application activity was generated, logs became available for the application services.
-
-This verified the log collection and forwarding workflow.
-
-## 9. Useful Monitoring Queries
-
-### All Available Container Logs
-
-```logql
-{container=~".+"}
-```
-
-### Gateway Logs
-
-```logql
-{service="gateway"}
-```
-
-### Generation Service Logs
-
-```logql
-{service="generation"}
-```
-
-### Ingestion Service Logs
-
-```logql
-{service="ingestion"}
-```
-
-### Retrieval Service Logs
-
-```logql
-{service="retrieval"}
-```
-
-### Prometheus Target Availability
-
-```promql
-up
-```
-
-The availability of individual metrics depends on the configured instrumentation and whether the corresponding operations have occurred.
-
-## 10. Monitoring Verification Results
-
-The following monitoring components were verified:
-
-| Component | Verification |
+| Area | Metrics |
 |---|---|
-| Prometheus | Running and collecting configured targets |
-| Grafana | Accessible and displaying dashboards |
-| Loki | Receiving application logs |
-| Grafana Alloy | Running and collecting container logs |
-| Prometheus data source | Configured and working |
-| Loki data source | Configured and working |
-| RAG Overview dashboard | Displaying metrics |
-| Ingestion dashboard | Displaying ingestion metrics |
-| Other project dashboards | Available in Grafana |
+| Gateway | `rag_gateway_requests_total{status,mode}`, `rag_query_duration_seconds`, `rag_gateway_abstentions_total`, `rag_retrieved_chunks` |
+| Embedding | `rag_embedded_texts_total{input_type}`, `rag_embedding_duration_seconds`, `rag_embedding_errors_total` |
+| Retrieval | `rag_retrieval_requests_total{status}`, `rag_retrieval_duration_seconds`, `rag_retrieval_stage_duration_seconds{stage}`, `rag_retrieval_context_count`, `rag_retrieval_errors_total` |
+| Generation | `rag_generation_requests_total{status,mode}`, `rag_generation_duration_seconds`, `rag_llm_tokens_total{direction,model}`, `rag_generation_abstentions_total` |
+| Ingestion | `rag_ingestion_documents_total{status}`, `rag_ingestion_chunks_total`, `rag_ingestion_duration_seconds`, `rag_ocr_pages_total`, `rag_extraction_failures_total` |
+| Qdrant | `collections_total`, `collections_vector_total`, `rest_responses_*`, `memory_*_bytes` |
 
-## 11. Limitations
+## 5. LLM cost
 
-The current monitoring implementation has the following limitations:
+Estimated in Grafana as provider-reported tokens × list price: USD 0.17 per
+million input tokens and USD 0.36 per million output tokens for
+`openai/gpt-oss-20b`
+([Groq model page](https://console.groq.com/docs/model/openai/gpt-oss-20b),
+read 2026-12-10). Both prices are dashboard variables. The estimate ignores the
+cached-input discount, covers only the application (not the evaluation judge)
+and is not a bill.
 
-- Monitoring interfaces are configured for local access.
-- No external alert notification system is configured.
-- Dashboard values depend on the amount of application activity.
-- Some metrics remain zero until the corresponding operation occurs.
-- Initial observations are not sufficient to establish long-term performance trends.
-- The log collection configuration includes filtering of selected health and metrics requests.
+## 6. Alerts
 
-## 12. Future Improvements
+Rules are in `infrastructure/monitoring/prometheus/alerts.yml`.
 
-Potential improvements include:
+| Alert | Condition | For | Severity |
+|---|---|---|---|
+| `HighQueryLatency` | P95 query latency above 10 s | 5 min | warning |
+| `HighErrorRate` | more than 5% of Gateway queries fail | 5 min | critical |
+| `ServiceUnavailable` | an application service or Qdrant cannot be scraped, or has no instance | 2 min | critical |
 
-- Configuring alert rules for service failures.
-- Adding notification channels.
-- Monitoring longer-term resource usage.
-- Adding more detailed retrieval and generation metrics.
-- Improving dashboard annotations.
-- Establishing performance thresholds.
-- Conducting longer monitoring experiments.
+Unit tests (synthetic series, no load needed):
 
-## 13. Conclusion
+```bash
+docker run --rm --entrypoint promtool \
+  -v "$PWD/infrastructure/monitoring/prometheus:/rules:ro" -w /rules \
+  prom/prometheus:v3.16.0 test rules alerts.test.yml
+```
 
-The monitoring layer provides visibility into InsureRAG through metrics collection, dashboards and centralized logging.
+Firing alerts are visible at `http://localhost:9090/alerts`. **No notification
+channel is configured**: nothing is sent by email, chat or pager. The live
+firing of `ServiceUnavailable` is part of the
+[reliability tests](experiments/reliability/report.md).
 
-Prometheus collects service metrics, Grafana visualizes performance, Alloy collects container logs and Loki stores them for investigation.
+## 7. Centralized logs
 
-The monitoring components were successfully deployed and verified during application testing.
+Alloy reads the logs of this Compose project's application containers (not the
+monitoring containers), drops health and scrape lines, masks anything shaped
+like a Groq key, and sends the rest to Loki. Application logs are JSON.
+
+| Field | Where |
+|---|---|
+| `timestamp`, `event`, `service` | every application event |
+| `request_id` | every query and upload event |
+| `duration_ms` | completed operations |
+| `retrieved_chunk_ids`, `cited_chunk_ids`, `abstained`, `simulated` | query events |
+| `status`, `document_id` | ingestion events |
+
+In Grafana → Explore → Loki:
+
+```logql
+{service=~".+"} |= "<request_id from the response>"
+{service="gateway"} | json | event="upstream_unavailable"
+```
+
+Verified on 2026-12-10: one request ID returned the matching events from
+Gateway, Query Embedding, Retrieval and Generation.
+
+## 8. Limitations
+
+- After the scaled deployment is removed, the `loadbalancer` target stays listed
+  as down until Prometheus is restarted.
+- Interfaces are local only and have no TLS.
+- No notification channel.
+- CPU and memory are per Python process; there is no per-container exporter.
+- No long-term retention or trend analysis has been done.

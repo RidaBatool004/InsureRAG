@@ -73,6 +73,9 @@ The existing Qdrant data is stored using a persistent Docker volume named:
 
 `qdrant_dev_data`
 
+The name can be changed with `QDRANT_VOLUME` in `.env`, for an index held in
+another volume. A missing volume is created empty on first start.
+
 This allows indexed information to remain available across routine container restarts.
 
 ## 6. Embedding Model

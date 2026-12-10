@@ -44,7 +44,7 @@ For real question answering, ensure that the relevant LLM and pipeline settings 
 
 ## 4. Docker Compose Configuration
 
-The project contains four Compose configuration files:
+The project contains these Compose configuration files:
 
 | File | Purpose |
 |---|---|
@@ -52,10 +52,14 @@ The project contains four Compose configuration files:
 | `docker-compose.application.yml` | Gateway and Generation services |
 | `docker-compose.data.yml` | Qdrant, embeddings, Ingestion and Retrieval services |
 | `docker-compose.monitoring.yml` | Prometheus, Grafana, Loki and Alloy |
+| `docker-compose.scale.yml` | Optional: load balancer and replicas (see [load testing](load-testing.md)) |
 
 The data configuration uses the existing Qdrant Docker volume:
 
 `qdrant_dev_data`
+
+The name can be changed with `QDRANT_VOLUME` in `.env`, for an index held in
+another volume. A missing volume is created empty on first start.
 
 This volume preserves the existing indexed vector data.
 
@@ -100,6 +104,24 @@ The application should include the following services:
 - Grafana
 - Loki
 - Alloy
+
+### First run: load the documents
+
+The policy PDFs are not stored in Git. Put the five files named in
+`datasets/manifest.json` into `datasets/raw/`, start the stack, then run once:
+
+```bash
+uv run --group rag python scripts/index_dataset.py
+```
+
+The script checks each file's hash. Running it again changes nothing: the
+documents are reported as duplicates.
+
+### Failure behaviour
+
+All services use `restart: unless-stopped` and health checks. The
+[reliability report](experiments/reliability/report.md) shows what clients see
+when Qdrant, the LLM or a replica fails.
 
 ## 7. Network-Related Deployment Troubleshooting
 
@@ -257,7 +279,7 @@ The main application endpoints include:
 | GET | `/metrics` | Prometheus metrics |
 | GET | `/` | Root endpoint |
 | POST | `/api/v1/query` | Submit a question |
-| POST | `/api/v1/documents` | Document-related API operation |
+| POST | `/api/v1/documents` | Upload and index a policy PDF |
 
 For request and response details, refer to [API Contracts](api-contracts.md).
 
